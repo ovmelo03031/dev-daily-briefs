@@ -1,0 +1,446 @@
+{
+  "title": {
+    "es": "Backend & Fullstack Daily — 30 Nov 2026",
+    "en": "Backend & Fullstack Daily — 30 Nov 2026",
+    "fr": "Backend & Fullstack Daily — 30 nov. 2026"
+  },
+  "description": {
+    "es": "MikroORM 7.2.13 cierra cinco advisories (SQL injection en having, TLS ignorado en clientUrl), pnpm 12.25 trae fixes de seguridad y crates de Rust, AWS lanza IAM Credential Broker en la previa de re:Invent, S3 lee partes de multipart uploads en curso y better-auth 1.7.29 pide manejar null.",
+    "en": "MikroORM 7.2.13 closes five advisories (SQL injection via having, TLS ignored in clientUrl), pnpm 12.25 ships security fixes and Rust crates, AWS previews IAM Credential Broker ahead of re:Invent, S3 reads parts of in-progress multipart uploads, and better-auth 1.7.29 asks you to handle null.",
+    "fr": "MikroORM 7.2.13 corrige cinq advisories (injection SQL via having, TLS ignoré dans clientUrl), pnpm 12.25 apporte des correctifs de sécurité et les crates Rust, AWS lance IAM Credential Broker avant re:Invent, S3 lit les parties d'un upload multipart en cours et better-auth 1.7.29 demande de gérer null."
+  },
+  "pubDate": "2026-11-30",
+  "category": "backend-fullstack",
+  "highlights": [
+    {
+      "text": {
+        "es": "MikroORM: cinco advisories, actualizá YA",
+        "en": "MikroORM: five advisories, upgrade now",
+        "fr": "MikroORM : cinq advisories, mettez à jour"
+      },
+      "anchor": "mikro-orm-7-2-13-security",
+      "icon": "lucide:shield"
+    },
+    {
+      "text": {
+        "es": "MikroORM ignoraba sslmode: conexión sin TLS",
+        "en": "MikroORM ignored sslmode: no TLS on the wire",
+        "fr": "MikroORM ignorait sslmode : connexion sans TLS"
+      },
+      "anchor": "mikro-orm-clienturl-tls",
+      "icon": "lucide:shield"
+    },
+    {
+      "text": {
+        "es": "pnpm 12.25: fixes de seguridad + crates",
+        "en": "pnpm 12.25: security fixes + Rust crates",
+        "fr": "pnpm 12.25 : sécurité + crates Rust"
+      },
+      "anchor": "pnpm-12-25-0",
+      "icon": "lucide:package"
+    },
+    {
+      "text": {
+        "es": "AWS IAM Credential Broker en preview",
+        "en": "AWS IAM Credential Broker in preview",
+        "fr": "AWS IAM Credential Broker en preview"
+      },
+      "anchor": "aws-iam-credential-broker-preview",
+      "icon": "simple-icons:amazonwebservices"
+    },
+    {
+      "text": {
+        "es": "S3 GetPart: procesá mientras sube",
+        "en": "S3 GetPart: process while it uploads",
+        "fr": "S3 GetPart : traiter pendant l'upload"
+      },
+      "anchor": "s3-getpart-multipart",
+      "icon": "lucide:cloud"
+    },
+    {
+      "text": {
+        "es": "better-auth 1.7.29: manejá null",
+        "en": "better-auth 1.7.29: handle null",
+        "fr": "better-auth 1.7.29 : gérez null"
+      },
+      "anchor": "better-auth-1-7-29",
+      "icon": "lucide:server"
+    }
+  ],
+  "tools": [
+    {
+      "id": "top-stories",
+      "name": "Top Stories",
+      "theme": "top-stories",
+      "icon_emoji": "🔥",
+      "anchor": "mikro-orm-7-2-13-security",
+      "updates": [
+        {
+          "id": "mikro-orm-7-2-13-security",
+          "tag": "security",
+          "date": "27 Nov 2026",
+          "title": {
+            "es": "MikroORM 7.2.13 y 6.6.20: cinco advisories, tres high, incluida SQL injection por having",
+            "en": "MikroORM 7.2.13 and 6.6.20: five advisories, three high, including SQL injection via having",
+            "fr": "MikroORM 7.2.13 et 6.6.20 : cinq advisories, dont trois high et une injection SQL via having"
+          },
+          "body_html": {
+            "es": "<p>MikroORM publicó el fix y cinco advisories el mismo día. <strong>GHSA-3qjc</strong> (CVSS 7.6): la opción <code>having</code> de <code>em.find()</code>, <code>em.count()</code> y compañía está tipada como objeto de filtro, pero si en runtime le llega un <strong>string</strong>, se pegaba crudo en el <code>HAVING</code>. Si un valor del request llega ahí, tenés SQL injection. <strong>GHSA-m8gq</strong> (7.1, MongoDB): en <code>em.upsert()</code>, un valor con claves de operador como <code>$ne</code> se interpretaba como query y el upsert pisaba documentos existentes. <strong>GHSA-vrvp</strong> (6.5): los operadores de colección <code>$some</code>, <code>$none</code>, <code>$every</code> y <code>$size</code> compilan a un subquery que <strong>no aplica los <code>@Filter()</code></strong>, así que tu soft delete o tu filtro de tenant no corrían ahí. El quinto (low) arma un comentario SQL con <code>balance-?</code> y un valor negativo. Ojo con este: actualizá YA a <strong>7.2.13</strong> (o <strong>6.6.20</strong> en v6). La lección para tu arquitectura: un tipo de TypeScript no valida nada en runtime; validá el input en el borde.</p>",
+            "en": "<p>MikroORM shipped the fix and five advisories on the same day. <strong>GHSA-3qjc</strong> (CVSS 7.6): the <code>having</code> option of <code>em.find()</code>, <code>em.count()</code> and friends is typed as a filter object, but a <strong>string</strong> arriving at runtime was embedded raw into the <code>HAVING</code> clause. If a request value reaches it, that is SQL injection. <strong>GHSA-m8gq</strong> (7.1, MongoDB): in <code>em.upsert()</code>, a value with operator keys such as <code>$ne</code> was read as a query operator, so the upsert matched and overwrote existing documents. <strong>GHSA-vrvp</strong> (6.5): the collection operators <code>$some</code>, <code>$none</code>, <code>$every</code> and <code>$size</code> compile to a subquery that <strong>skips <code>@Filter()</code></strong>, so soft-delete and tenant filters did not run there. The fifth (low) turns <code>balance-?</code> plus a negative value into a SQL line comment. Upgrade to <strong>7.2.13</strong> (or <strong>6.6.20</strong> on v6) now. The architecture lesson: a TypeScript type validates nothing at runtime, so validate input at the edge.</p>",
+            "fr": "<p>MikroORM a publié le correctif et cinq advisories le même jour. <strong>GHSA-3qjc</strong> (CVSS 7.6) : l'option <code>having</code> de <code>em.find()</code>, <code>em.count()</code> et consorts est typée comme objet de filtre, mais une <strong>chaîne</strong> reçue à l'exécution était insérée telle quelle dans le <code>HAVING</code>. Si une valeur de requête y arrive, c'est une injection SQL. <strong>GHSA-m8gq</strong> (7.1, MongoDB) : dans <code>em.upsert()</code>, une valeur avec des clés d'opérateur comme <code>$ne</code> était lue comme opérateur, et l'upsert écrasait des documents existants. <strong>GHSA-vrvp</strong> (6.5) : les opérateurs de collection <code>$some</code>, <code>$none</code>, <code>$every</code> et <code>$size</code> compilent vers une sous-requête qui <strong>n'applique pas les <code>@Filter()</code></strong>, donc soft delete et filtres de tenant n'y tournaient pas. Le cinquième (low) transforme <code>balance-?</code> avec une valeur négative en commentaire SQL. Passez à <strong>7.2.13</strong> (ou <strong>6.6.20</strong> en v6) maintenant. La leçon d'architecture : un type TypeScript ne valide rien à l'exécution, validez l'entrée à la frontière.</p>"
+          },
+          "source": {
+            "url": "https://github.com/mikro-orm/mikro-orm/releases/tag/v7.2.13",
+            "label": "github.com/mikro-orm"
+          }
+        },
+        {
+          "id": "pnpm-12-25-0",
+          "tag": "release",
+          "date": "29 Nov 2026",
+          "title": {
+            "es": "pnpm 12.25.0: fixes de seguridad en el store y crates de Rust con pnx",
+            "en": "pnpm 12.25.0: store security fixes and Rust crates via pnx",
+            "fr": "pnpm 12.25.0 : correctifs de sécurité du store et crates Rust via pnx"
+          },
+          "body_html": {
+            "es": "<p>La release trae fixes de seguridad: pnpm ahora <strong>rechaza</strong> dependencias de tarball, git o directorio cuyo <code>package.json</code> tenga un <code>name</code> inválido, y en Unix abre los lock files del store relativos a un directory handle verificado, no a un path que alguien podría cambiar. Del lado de features, <code>pnpm add -g crate:ripgrep@14</code> compila un crate y lo linkea al bin global, y <code>pnx crate:&lt;name&gt;</code> lo corre con un toolchain de Rust guardado en el store, sin tocar <code>~/.rustup</code>. Además <code>pnpm pack</code> acepta specs como <code>npm pack</code> y <code>pnpm config set</code> acepta claves con puntos. El mismo fin de semana se publicaron dos advisories viejos de la línea v11 (ver Security). Si tu CI usa pnpm 12, subí a <strong>12.25.1</strong>.</p>",
+            "en": "<p>This release carries security fixes: pnpm now <strong>refuses</strong> tarball, git or directory dependencies whose <code>package.json</code> has an invalid <code>name</code>, and on Unix it opens store lock files relative to a verified directory handle instead of a path someone could swap. On the feature side, <code>pnpm add -g crate:ripgrep@14</code> builds a crate and links it into the global bin, and <code>pnx crate:&lt;name&gt;</code> runs it with a Rust toolchain kept in the store, leaving <code>~/.rustup</code> alone. <code>pnpm pack</code> also accepts package specs like <code>npm pack</code>, and <code>pnpm config set</code> takes dotted keys. Two older advisories for the v11 line went public the same weekend (see Security). If your CI runs pnpm 12, move to <strong>12.25.1</strong>.</p>",
+            "fr": "<p>Cette version apporte des correctifs de sécurité : pnpm <strong>refuse</strong> désormais les dépendances tarball, git ou répertoire dont le <code>package.json</code> a un <code>name</code> invalide, et sous Unix il ouvre les lock files du store par rapport à un descripteur de répertoire vérifié plutôt qu'à un chemin remplaçable. Côté fonctionnalités, <code>pnpm add -g crate:ripgrep@14</code> compile un crate et le lie au bin global, et <code>pnx crate:&lt;name&gt;</code> l'exécute avec une toolchain Rust stockée dans le store, sans toucher à <code>~/.rustup</code>. <code>pnpm pack</code> accepte aussi des specs comme <code>npm pack</code>, et <code>pnpm config set</code> prend des clés pointées. Deux anciens advisories de la ligne v11 ont été publiés le même week-end (voir Security). Si votre CI tourne sur pnpm 12, passez à <strong>12.25.1</strong>.</p>"
+          },
+          "source": {
+            "url": "https://github.com/pnpm/pnpm/releases/tag/v12.25.0",
+            "label": "github.com/pnpm"
+          }
+        },
+        {
+          "id": "aws-iam-credential-broker-preview",
+          "tag": "beta",
+          "date": "29 Nov 2026",
+          "title": {
+            "es": "AWS IAM Credential Broker (preview): tokens OAuth y API keys de terceros sin reescribir el manejo en cada app",
+            "en": "AWS IAM Credential Broker (preview): third-party OAuth tokens and API keys without rebuilding the handling in every app",
+            "fr": "AWS IAM Credential Broker (preview) : jetons OAuth et clés d'API tiers sans tout réécrire dans chaque app"
+          },
+          "body_html": {
+            "es": "<p>En la previa de re:Invent, AWS abrió la preview pública de <strong>IAM Credential Broker</strong>. Tus apps y agentes llegan a Snowflake, Databricks, Salesforce o servicios de Azure y GCP pidiendo credenciales a través del IdP que ya usás (Okta, Entra ID, Auth0), con una sola identidad para recursos de AWS y externos. Expone tokens OAuth y API keys con un solo set de APIs y soporta tres flujos: <strong>client credentials</strong> (máquina a máquina), <strong>authorization code</strong> (acceso delegado por el usuario) y <strong>token exchange</strong> (on-behalf-of). Si tenés un servicio que guarda refresh tokens de terceros en una tabla propia, esto te puede sacar ese código de encima. Ojo que es preview: no lo pongas en el camino crítico todavía.</p>",
+            "en": "<p>Ahead of re:Invent, AWS opened the public preview of <strong>IAM Credential Broker</strong>. Your apps and agents reach Snowflake, Databricks, Salesforce, or Azure and GCP services by getting credentials through the identity provider you already use (Okta, Entra ID, Auth0), with one identity for AWS and external resources. It serves OAuth access tokens and API keys through one set of APIs and supports three flows: <strong>client credentials</strong> (machine to machine), <strong>authorization code</strong> (user-delegated) and <strong>token exchange</strong> (on-behalf-of). If a service of yours stores third-party refresh tokens in its own table, this could remove that code. It is a preview, so keep it off your critical path for now.</p>",
+            "fr": "<p>Avant re:Invent, AWS a ouvert la preview publique d'<strong>IAM Credential Broker</strong>. Vos apps et agents accèdent à Snowflake, Databricks, Salesforce ou à des services Azure et GCP en obtenant leurs identifiants via le fournisseur d'identité que vous utilisez déjà (Okta, Entra ID, Auth0), avec une seule identité pour AWS et l'extérieur. Il fournit jetons OAuth et clés d'API via un seul ensemble d'API et prend en charge trois flux : <strong>client credentials</strong> (machine à machine), <strong>authorization code</strong> (accès délégué) et <strong>token exchange</strong> (on-behalf-of). Si un de vos services stocke des refresh tokens tiers dans sa propre table, ce code pourrait disparaître. C'est une preview : gardez-la hors du chemin critique pour l'instant.</p>"
+          },
+          "source": {
+            "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/aws-iam-credential-broker-preview/",
+            "label": "aws.amazon.com"
+          }
+        }
+      ]
+    },
+    {
+      "id": "runtimes",
+      "name": "Backend TypeScript & Runtimes",
+      "theme": "runtimes",
+      "icon_emoji": "⚡",
+      "anchor": "undici-8-14-0",
+      "updates": [
+        {
+          "id": "undici-8-14-0",
+          "tag": "minor",
+          "date": "27 Nov 2026",
+          "title": {
+            "es": "undici 8.14.0: el interceptor deduplicate ya no fusiona requests con body",
+            "en": "undici 8.14.0: the deduplicate interceptor no longer merges requests with a body",
+            "fr": "undici 8.14.0 : l'intercepteur deduplicate ne fusionne plus les requêtes avec body"
+          },
+          "body_html": {
+            "es": "<p>El fix importante: el interceptor <code>deduplicate</code> podía fusionar dos requests con <strong>body</strong> como si fueran el mismo, así que si lo usabas con POST un caller podía recibir la respuesta del otro. Ahora no deduplica requests con body. También: <code>decompress</code> suma la opción <code>preserveHeaders</code>, los sockets HTTP/1 se destruyen ante un error, los streams HTTP/2 abortados se resetean con <code>CANCEL</code> y se despachan hasta 100 requests antes de recibir <code>SETTINGS</code>. Es el cliente detrás del <code>fetch</code> de Node, así que vale revisar.</p>",
+            "en": "<p>The important fix: the <code>deduplicate</code> interceptor could merge two requests with a <strong>body</strong> as if they were the same, so with POST one caller could get the other's response. It no longer deduplicates requests with a body. Also: <code>decompress</code> gains a <code>preserveHeaders</code> option, HTTP/1 sockets are destroyed on error, aborted HTTP/2 streams are reset with <code>CANCEL</code>, and up to 100 requests are dispatched before <code>SETTINGS</code> arrives. This is the client behind Node's <code>fetch</code>, so it is worth a look.</p>",
+            "fr": "<p>Le correctif important : l'intercepteur <code>deduplicate</code> pouvait fusionner deux requêtes avec <strong>body</strong> comme si c'était la même, donc avec POST un appelant pouvait recevoir la réponse de l'autre. Il ne déduplique plus les requêtes avec body. Aussi : <code>decompress</code> gagne une option <code>preserveHeaders</code>, les sockets HTTP/1 sont détruites en cas d'erreur, les streams HTTP/2 annulés sont réinitialisés avec <code>CANCEL</code> et jusqu'à 100 requêtes partent avant la réception de <code>SETTINGS</code>. C'est le client derrière le <code>fetch</code> de Node, à regarder.</p>"
+          },
+          "source": {
+            "url": "https://github.com/nodejs/undici/releases/tag/v8.14.0",
+            "label": "github.com/nodejs"
+          }
+        }
+      ]
+    },
+    {
+      "id": "frameworks",
+      "name": "Frameworks & Libraries",
+      "theme": "frameworks",
+      "icon_emoji": "🧩",
+      "anchor": "mikro-orm-clienturl-tls",
+      "updates": [
+        {
+          "id": "mikro-orm-clienturl-tls",
+          "tag": "security",
+          "date": "27 Nov 2026",
+          "title": {
+            "es": "MikroORM GHSA-j4pj: sslmode y ssl en clientUrl no hacían nada, la conexión iba sin cifrar",
+            "en": "MikroORM GHSA-j4pj: sslmode and ssl in clientUrl did nothing, the connection ran unencrypted",
+            "fr": "MikroORM GHSA-j4pj : sslmode et ssl dans clientUrl n'avaient aucun effet, connexion non chiffrée"
+          },
+          "body_html": {
+            "es": "<p>Este merece su propia tarjeta. En los drivers de <strong>PostgreSQL, MySQL y MariaDB</strong>, <code>clientUrl</code> (o <code>MIKRO_ORM_CLIENT_URL</code>) se partía en host, puerto, usuario, password y base, pero el query string se ignoraba salvo <code>schema</code>. Resultado: <code>?sslmode=require</code>, <code>sslrootcert</code> o <code>ssl</code> <strong>no tenían efecto</strong> y la conexión iba sin TLS (CVSS 7.4). Si tu base está en otra red y confiabas en la URL, tus credenciales y datos viajaron en claro. Actualizá a 7.2.13 o 6.6.20 y verificá desde Postgres con <code>SELECT ssl FROM pg_stat_ssl WHERE pid = pg_backend_pid()</code>. Mejor todavía: forzá TLS del lado del servidor y no dependas del cliente.</p>",
+            "en": "<p>This one deserves its own card. In the <strong>PostgreSQL, MySQL and MariaDB</strong> drivers, <code>clientUrl</code> (or <code>MIKRO_ORM_CLIENT_URL</code>) was split into host, port, user, password and database, but the query string was ignored except for <code>schema</code>. So <code>?sslmode=require</code>, <code>sslrootcert</code> or <code>ssl</code> <strong>had no effect</strong> and the connection ran without TLS (CVSS 7.4). If your database sits on another network and you relied on the URL, credentials and data crossed it in plaintext. Upgrade to 7.2.13 or 6.6.20 and check from Postgres with <code>SELECT ssl FROM pg_stat_ssl WHERE pid = pg_backend_pid()</code>. Better still, enforce TLS on the server side instead of trusting the client.</p>",
+            "fr": "<p>Celui-ci mérite sa propre carte. Dans les drivers <strong>PostgreSQL, MySQL et MariaDB</strong>, <code>clientUrl</code> (ou <code>MIKRO_ORM_CLIENT_URL</code>) était découpé en hôte, port, utilisateur, mot de passe et base, mais la query string était ignorée sauf <code>schema</code>. Donc <code>?sslmode=require</code>, <code>sslrootcert</code> ou <code>ssl</code> <strong>n'avaient aucun effet</strong> et la connexion passait sans TLS (CVSS 7.4). Si votre base est sur un autre réseau et que vous comptiez sur l'URL, identifiants et données ont circulé en clair. Passez à 7.2.13 ou 6.6.20 et vérifiez depuis Postgres avec <code>SELECT ssl FROM pg_stat_ssl WHERE pid = pg_backend_pid()</code>. Mieux : imposez TLS côté serveur au lieu de faire confiance au client.</p>"
+          },
+          "source": {
+            "url": "https://github.com/mikro-orm/mikro-orm/security/advisories/GHSA-j4pj-2xg4-35f6",
+            "label": "github.com/mikro-orm"
+          }
+        }
+      ]
+    },
+    {
+      "id": "databases",
+      "name": "Databases & Data",
+      "theme": "databases",
+      "icon_emoji": "🗄️",
+      "anchor": "neptune-graph-sessions",
+      "updates": [
+        {
+          "id": "neptune-graph-sessions",
+          "tag": "ga",
+          "date": "27 Nov 2026",
+          "title": {
+            "es": "Amazon Neptune Graph Sessions: un grafo por agente o usuario que escala a cero",
+            "en": "Amazon Neptune Graph Sessions: one graph per agent or user that scales to zero",
+            "fr": "Amazon Neptune Graph Sessions : un graphe par agent ou utilisateur qui descend à zéro"
+          },
+          "body_html": {
+            "es": "<p>Nuevo modo de cómputo de Neptune que escala memoria y CPU solo y <strong>se apaga cuando está idle</strong>, para reanudar después. La idea es darle a cada agente, usuario o tarea su propio grafo sin pagar el mínimo de 16 m-NCU de un grafo provisionado. Arrancás en 4 u 8 s-NCU y tenés margen de memoria hasta el doble. Para GraphRAG o analytics por usuario, esto cambia el modelo: de un grafo multi-tenant enorme a muchos grafos chicos aislados por diseño.</p>",
+            "en": "<p>A new Neptune compute mode that scales memory and CPU automatically, <strong>scales to zero when idle</strong>, and resumes later. The point is to give each agent, user or task its own graph without paying the 16 m-NCU minimum of a provisioned graph. You start at 4 or 8 s-NCU with memory headroom up to twice that size. For GraphRAG or per-user analytics this changes the model: from one huge multi-tenant graph to many small graphs isolated by design.</p>",
+            "fr": "<p>Un nouveau mode de calcul Neptune qui ajuste mémoire et CPU automatiquement, <strong>descend à zéro au repos</strong> et reprend ensuite. L'idée : donner à chaque agent, utilisateur ou tâche son propre graphe sans payer le minimum de 16 m-NCU d'un graphe provisionné. On démarre à 4 ou 8 s-NCU avec une marge mémoire jusqu'au double. Pour GraphRAG ou l'analytique par utilisateur, le modèle change : d'un énorme graphe multi-tenant à beaucoup de petits graphes isolés par conception.</p>"
+          },
+          "source": {
+            "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-neptune-graph-sessions-generally-available",
+            "label": "aws.amazon.com"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cloud",
+      "name": "Cloud & DevOps",
+      "theme": "cloud",
+      "icon_emoji": "☁️",
+      "anchor": "s3-getpart-multipart",
+      "updates": [
+        {
+          "id": "s3-getpart-multipart",
+          "tag": "notable",
+          "date": "29 Nov 2026",
+          "title": {
+            "es": "Amazon S3 GetPart: leé cada parte de un multipart upload mientras el resto sigue subiendo",
+            "en": "Amazon S3 GetPart: read each part of a multipart upload while the rest is still uploading",
+            "fr": "Amazon S3 GetPart : lire chaque partie d'un upload multipart pendant que le reste arrive"
+          },
+          "body_html": {
+            "es": "<p>Cada parte de un multipart upload ahora es <strong>legible apenas llega</strong>, antes de que el objeto se complete. La nueva API <code>GetPart</code> lee una parte entera o un rango de bytes, durante el upload y después. Y el evento <code>s3:MultipartUpload:PartUploaded</code> te avisa cuándo cada parte está lista. Para pipelines de ingesta, transcoding o transcripción, esto es un golazo: upload y procesamiento en paralelo, sin cambiar cómo subís. Disponible en todas las regiones para buckets de uso general.</p>",
+            "en": "<p>Each part of a multipart upload is now <strong>readable as soon as it arrives</strong>, before the object completes. The new <code>GetPart</code> API reads a whole part or a byte range, during and after the upload, and the <code>s3:MultipartUpload:PartUploaded</code> event tells you when each part is ready. For ingest, transcoding or transcription pipelines this lets upload and processing run in parallel without changing how you upload. Available in all Regions for general purpose buckets.</p>",
+            "fr": "<p>Chaque partie d'un upload multipart est désormais <strong>lisible dès son arrivée</strong>, avant la fin de l'objet. La nouvelle API <code>GetPart</code> lit une partie entière ou une plage d'octets, pendant et après l'upload, et l'événement <code>s3:MultipartUpload:PartUploaded</code> signale quand chaque partie est prête. Pour l'ingestion, le transcodage ou la transcription, upload et traitement tournent en parallèle sans changer votre façon d'uploader. Disponible dans toutes les régions pour les buckets à usage général.</p>"
+          },
+          "source": {
+            "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-s3-supports-reading-parts-multipart-uploads/",
+            "label": "aws.amazon.com"
+          }
+        },
+        {
+          "id": "s3-intelligent-tiering-default",
+          "tag": "minor",
+          "date": "29 Nov 2026",
+          "title": {
+            "es": "S3 permite Intelligent-Tiering como storage class por defecto del bucket",
+            "en": "S3 lets you set Intelligent-Tiering as a bucket's default storage class",
+            "fr": "S3 permet de définir Intelligent-Tiering comme classe de stockage par défaut d'un bucket"
+          },
+          "body_html": {
+            "es": "<p>Un <code>PUT</code> sin header de storage class ahora puede caer en <strong>Intelligent-Tiering</strong> en vez de Standard, configurado a nivel bucket. Los requests que fijan la clase explícitamente siguen igual. Es un cambio de una línea de IaC para buckets donde nadie sabe el patrón de acceso, y te ahorra perseguir cada SDK que sube archivos.</p>",
+            "en": "<p>A <code>PUT</code> without a storage class header can now land in <strong>Intelligent-Tiering</strong> instead of Standard, configured per bucket. Requests that set a class explicitly behave as before. It is a one-line IaC change for buckets whose access pattern nobody knows, and it saves you from chasing every SDK call that uploads files.</p>",
+            "fr": "<p>Un <code>PUT</code> sans en-tête de classe de stockage peut désormais arriver en <strong>Intelligent-Tiering</strong> au lieu de Standard, configuré par bucket. Les requêtes qui fixent une classe explicitement ne changent pas. Une ligne d'IaC pour les buckets dont personne ne connaît le profil d'accès, sans traquer chaque appel SDK qui uploade.</p>"
+          },
+          "source": {
+            "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-s3-intelligent-tiering-default-storage-class/",
+            "label": "aws.amazon.com"
+          }
+        },
+        {
+          "id": "docker-compose-5-8-1",
+          "tag": "minor",
+          "date": "27 Nov 2026",
+          "title": {
+            "es": "Docker Compose 5.8.1: --wait espera todas las réplicas y pre_stop corre antes de parar",
+            "en": "Docker Compose 5.8.1: --wait waits for every replica and pre_stop runs before the stop",
+            "fr": "Docker Compose 5.8.1 : --wait attend toutes les répliques et pre_stop s'exécute avant l'arrêt"
+          },
+          "body_html": {
+            "es": "<p>Fixes que pegan en CI: <code>up --wait</code> y <code>service_completed_successfully</code> ahora esperan a <strong>todas las réplicas</strong>, no a la primera. Los hooks <code>pre_stop</code> corren antes de que el plan pare el container, y si el hook no puede correr el container igual se para o reinicia. Además, la resolución de proyecto tiene una sola regla de precedencia de nombre, no se traga errores de carga y valida servicios de forma estricta. Si tus tests de integración dependen de <code>--wait</code>, este update te puede sacar flakiness.</p>",
+            "en": "<p>Fixes that matter in CI: <code>up --wait</code> and <code>service_completed_successfully</code> now wait for <strong>every replica</strong>, not just the first. <code>pre_stop</code> hooks run before the plan stops a container, and a container whose hook cannot run still stops or restarts. Project resolution now has a single name-precedence rule, no longer swallows load errors, and validates services strictly. If your integration tests depend on <code>--wait</code>, this can remove flakiness.</p>",
+            "fr": "<p>Des correctifs qui comptent en CI : <code>up --wait</code> et <code>service_completed_successfully</code> attendent désormais <strong>toutes les répliques</strong>, pas seulement la première. Les hooks <code>pre_stop</code> s'exécutent avant l'arrêt du container, et un container dont le hook ne peut pas tourner s'arrête ou redémarre quand même. La résolution de projet suit une seule règle de priorité de nom, n'avale plus les erreurs de chargement et valide les services strictement. Si vos tests d'intégration dépendent de <code>--wait</code>, moins de flakiness.</p>"
+          },
+          "source": {
+            "url": "https://github.com/docker/compose/releases/tag/v5.8.1",
+            "label": "github.com/docker"
+          }
+        },
+        {
+          "id": "acm-essentials-pro-plans",
+          "tag": "minor",
+          "date": "29 Nov 2026",
+          "title": {
+            "es": "ACM Essentials y Pro: inventario de certificados de toda la organización en un solo lugar",
+            "en": "ACM Essentials and Pro: one certificate inventory across the whole organization",
+            "fr": "ACM Essentials et Pro : un inventaire des certificats pour toute l'organisation"
+          },
+          "body_html": {
+            "es": "<p>AWS Certificate Manager lanzó planes pagos que dan a los equipos de plataforma una vista de los certificados públicos, privados e importados de <strong>todas las cuentas y regiones</strong> de la organización, y permiten actuar sobre ellos sin loguearse en cada cuenta. El inventario muestra dónde se usa cada certificado gracias a la telemetría de AWS Workload Credentials Provider 4.0.1+. Si hoy tenés un script cross-account para encontrar certificados por vencer, esto lo reemplaza.</p>",
+            "en": "<p>AWS Certificate Manager launched paid plans that give platform teams one view of public, private and imported certificates across <strong>every account and Region</strong> in the organization, and let them act on those certificates without signing in to each account. The inventory shows where each certificate is in use, from AWS Workload Credentials Provider 4.0.1+ telemetry. If you run a cross-account script to find expiring certificates, this replaces it.</p>",
+            "fr": "<p>AWS Certificate Manager lance des offres payantes qui donnent aux équipes plateforme une vue des certificats publics, privés et importés de <strong>tous les comptes et régions</strong> de l'organisation, avec des actions sans se connecter à chaque compte. L'inventaire montre où chaque certificat est utilisé grâce à la télémétrie d'AWS Workload Credentials Provider 4.0.1+. Votre script cross-account pour trouver les certificats qui expirent peut disparaître.</p>"
+          },
+          "source": {
+            "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/aws-certificate-manager-essentials-pro-plans/",
+            "label": "aws.amazon.com"
+          }
+        }
+      ]
+    },
+    {
+      "id": "architecture",
+      "name": "Architecture & Best Practices",
+      "theme": "architecture",
+      "icon_emoji": "🏗️",
+      "anchor": "cloudwatch-otel-enrichment",
+      "updates": [
+        {
+          "id": "cloudwatch-otel-enrichment",
+          "tag": "notable",
+          "date": "27 Nov 2026",
+          "title": {
+            "es": "CloudWatch convierte las métricas de servicios AWS en datos OpenTelemetry consultables con PromQL, gratis",
+            "en": "CloudWatch turns AWS service metrics into OpenTelemetry data you can query with PromQL, at no cost",
+            "fr": "CloudWatch transforme les métriques des services AWS en données OpenTelemetry interrogeables en PromQL, sans surcoût"
+          },
+          "body_html": {
+            "es": "<p>El enrichment básico de OpenTelemetry convierte las métricas que publican los servicios de AWS en data points OTel que consultás con <strong>PromQL</strong>, sin costo extra. Cada métrica recibe atributos de recurso estándar (ARN, cloud provider, región, cuenta) y un instrumentation scope con el servicio de origen; tus dimensiones de CloudWatch pasan a ser atributos. Si querés tags de recursos como labels de PromQL, eso es el enrichment pago. Para observabilidad, esto acerca la infra de AWS al mismo modelo semántico que tus traces y métricas de app: un solo lenguaje de queries y convenciones OTel en vez de dimensiones propietarias.</p>",
+            "en": "<p>Basic OpenTelemetry enrichment turns the metrics AWS services publish into OTel data points you query with <strong>PromQL</strong>, at no additional cost. Each metric gets standard resource attributes (ARN, cloud provider, Region, account) and an instrumentation scope naming the source service, and your CloudWatch dimensions become data point attributes. Resource tags as PromQL labels are the paid tier. For observability, this brings AWS infrastructure onto the same semantic model as your app traces and metrics: one query language and OTel conventions instead of proprietary dimensions.</p>",
+            "fr": "<p>L'enrichissement OpenTelemetry de base transforme les métriques publiées par les services AWS en points OTel interrogeables en <strong>PromQL</strong>, sans surcoût. Chaque métrique reçoit des attributs de ressource standard (ARN, fournisseur cloud, région, compte) et un instrumentation scope qui nomme le service source ; vos dimensions CloudWatch deviennent des attributs. Les tags de ressources comme labels PromQL relèvent de l'offre payante. Côté observabilité, l'infra AWS rejoint le même modèle sémantique que vos traces et métriques applicatives : un seul langage de requête et les conventions OTel au lieu de dimensions propriétaires.</p>"
+          },
+          "source": {
+            "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-cloudwatch-opentelemetry-enrichment/",
+            "label": "aws.amazon.com"
+          }
+        }
+      ]
+    },
+    {
+      "id": "security",
+      "name": "Security",
+      "theme": "security",
+      "icon_emoji": "🔒",
+      "anchor": "pnpm-v11-lockfile-advisory",
+      "updates": [
+        {
+          "id": "pnpm-v11-lockfile-advisory",
+          "tag": "security",
+          "date": "28 Nov 2026",
+          "title": {
+            "es": "pnpm v11: publican un advisory high de ejecución de código vía lockfile, corregido desde 11.28.5",
+            "en": "pnpm v11: a high advisory for code execution via the lockfile goes public, fixed since 11.28.5",
+            "fr": "pnpm v11 : un advisory high d'exécution de code via le lockfile est publié, corrigé depuis 11.28.5"
+          },
+          "body_html": {
+            "es": "<p>Ojo, esto es una <strong>divulgación tardía</strong>, no un agujero nuevo. <strong>GHSA-vhr2</strong> (CVSS 7.5) afecta a la línea v11 en TypeScript, de 11.5.3 a 11.28.4: un wrapper <code>variations</code> dentro de un <code>pnpm-lock.yaml</code> manipulado escapaba al verificador que ata la URL del tarball, así que un lockfile commiteado podía hacerse pasar por un paquete aprobado como <code>esbuild</code> y correr lifecycle scripts cuando CI ejecuta <code>pnpm install</code>. El fix salió en <strong>11.28.5 el 6 de octubre</strong>; el advisory recién se publicó el 28 de noviembre. El mismo día salió <strong>GHSA-8phr</strong> (4.3), una bomba de descompresión gzip en tarballs, corregida en 11.28.1. Si algún pipeline todavía fija pnpm 11 viejo, revisalo; en pnpm 12 no aplica.</p>",
+            "en": "<p>This is a <strong>late disclosure</strong>, not a new hole. <strong>GHSA-vhr2</strong> (CVSS 7.5) affects the v11 TypeScript line from 11.5.3 to 11.28.4: a <code>variations</code> wrapper inside a crafted <code>pnpm-lock.yaml</code> escaped the verifier that binds the tarball URL, so a committed lockfile could impersonate an approved package such as <code>esbuild</code> and run lifecycle scripts when CI runs <code>pnpm install</code>. The fix shipped in <strong>11.28.5 on October 6</strong>; the advisory only went public on November 28. The same day brought <strong>GHSA-8phr</strong> (4.3), a gzip decompression bomb in tarballs, fixed in 11.28.1. If a pipeline still pins an old pnpm 11, check it; pnpm 12 is not affected.</p>",
+            "fr": "<p>C'est une <strong>divulgation tardive</strong>, pas une nouvelle faille. <strong>GHSA-vhr2</strong> (CVSS 7.5) touche la ligne v11 en TypeScript de 11.5.3 à 11.28.4 : un wrapper <code>variations</code> dans un <code>pnpm-lock.yaml</code> forgé échappait au vérificateur qui lie l'URL du tarball, donc un lockfile commité pouvait se faire passer pour un paquet approuvé comme <code>esbuild</code> et exécuter des lifecycle scripts lors du <code>pnpm install</code> en CI. Le correctif est sorti en <strong>11.28.5 le 6 octobre</strong> ; l'advisory n'a été publié que le 28 novembre. Le même jour, <strong>GHSA-8phr</strong> (4.3), une bombe de décompression gzip dans les tarballs, corrigée en 11.28.1. Si un pipeline fige encore un vieux pnpm 11, vérifiez-le ; pnpm 12 n'est pas concerné.</p>"
+          },
+          "source": {
+            "url": "https://github.com/pnpm/pnpm/security/advisories/GHSA-vhr2-359g-qgjm",
+            "label": "github.com/pnpm"
+          }
+        },
+        {
+          "id": "i18next-cve-2026-63402",
+          "tag": "security",
+          "date": "23 Nov 2026",
+          "title": {
+            "es": "i18next CVE-2026-63402: deepExtend podía corromper built-ins compartidos de todo el proceso",
+            "en": "i18next CVE-2026-63402: deepExtend could corrupt shared built-ins process-wide",
+            "fr": "i18next CVE-2026-63402 : deepExtend pouvait corrompre des built-ins partagés dans tout le processus"
+          },
+          "body_html": {
+            "es": "<p><code>deepExtend</code>, alcanzable por la API pública <code>addResourceBundle(lng, ns, data, deep, overwrite)</code>, chequeaba claves con el operador <code>in</code>, que recorre la cadena de prototipos. Una clave como <code>hasOwnProperty</code> hacía que recursara sobre el objeto compartido de <code>Object.prototype</code>, y con <code>overwrite: true</code> podía pisar, por ejemplo, <code>Object.prototype.hasOwnProperty.call</code>: el proceso entero queda roto (DoS). Solo te afecta si cargás bundles de traducción desde una fuente no confiable, pero en un SSR multi-tenant pasa más seguido de lo que creés. Fix en <strong>26.3.4</strong>.</p>",
+            "en": "<p><code>deepExtend</code>, reachable through the public <code>addResourceBundle(lng, ns, data, deep, overwrite)</code> API, checked keys with the <code>in</code> operator, which walks the prototype chain. A key such as <code>hasOwnProperty</code> made it recurse into the shared object on <code>Object.prototype</code>, and with <code>overwrite: true</code> it could overwrite, for example, <code>Object.prototype.hasOwnProperty.call</code>, breaking the whole process (DoS). It only matters if you load translation bundles from an untrusted source, which happens more often than you think in multi-tenant SSR. Fixed in <strong>26.3.4</strong>.</p>",
+            "fr": "<p><code>deepExtend</code>, accessible via l'API publique <code>addResourceBundle(lng, ns, data, deep, overwrite)</code>, testait les clés avec l'opérateur <code>in</code>, qui parcourt la chaîne de prototypes. Une clé comme <code>hasOwnProperty</code> le faisait descendre dans l'objet partagé de <code>Object.prototype</code>, et avec <code>overwrite: true</code> il pouvait écraser par exemple <code>Object.prototype.hasOwnProperty.call</code>, cassant tout le processus (DoS). Ne concerne que le chargement de bundles de traduction non fiables, plus fréquent qu'on ne croit en SSR multi-tenant. Corrigé en <strong>26.3.4</strong>.</p>"
+          },
+          "source": {
+            "url": "https://github.com/advisories/GHSA-6jcc-5g8w-32mx",
+            "label": "github.com/advisories"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fullstack",
+      "name": "Fullstack",
+      "theme": "fullstack",
+      "icon_emoji": "🔗",
+      "anchor": "better-auth-1-7-29",
+      "updates": [
+        {
+          "id": "better-auth-1-7-29",
+          "tag": "notable",
+          "date": "28 Nov 2026",
+          "title": {
+            "es": "better-auth 1.7.29: los hooks de verification ahora pueden bloquear de verdad, y hay que manejar null",
+            "en": "better-auth 1.7.29: verification hooks can now really block, and you must handle null",
+            "fr": "better-auth 1.7.29 : les hooks de vérification bloquent vraiment, et il faut gérer null"
+          },
+          "body_html": {
+            "es": "<p>Viene con <strong>acción requerida</strong>: si tenés plugins o código que usan el resultado de <code>updateVerificationByIdentifier</code> o <code>createVerificationValue</code>, manejá <code>null</code>, que significa que un hook bloqueó la operación o el valor ya no existe. El motivo son fixes serios: email OTP, magic link, reset de password, borrado de cuenta y 2FA ya no entregan códigos o links que un hook <code>verification.create.before</code> impidió guardar, un código reenviado durante un intento fallido ya no queda pisado por el viejo, y las fallas del secondary storage se loguean <strong>sin los tokens de sesión</strong>. Si tu auth depende de hooks, actualizá y revisá esos call sites.</p>",
+            "en": "<p>This one comes with <strong>action required</strong>: if plugins or code use the result of <code>updateVerificationByIdentifier</code> or <code>createVerificationValue</code>, handle <code>null</code>, which means a hook blocked the operation or the value is gone. The reason is a set of serious fixes: email OTP, magic link, password reset, account deletion and 2FA no longer hand out codes or links that a <code>verification.create.before</code> hook kept from being stored, a code resent during a wrong guess is no longer replaced by the old one, and secondary storage failures are logged <strong>without the session tokens</strong>. If your auth relies on hooks, upgrade and review those call sites.</p>",
+            "fr": "<p>Avec <strong>action requise</strong> : si des plugins ou du code utilisent le résultat de <code>updateVerificationByIdentifier</code> ou <code>createVerificationValue</code>, gérez <code>null</code>, qui signifie qu'un hook a bloqué l'opération ou que la valeur a disparu. La raison : des correctifs sérieux. Email OTP, magic link, réinitialisation de mot de passe, suppression de compte et 2FA ne remettent plus de codes ou liens qu'un hook <code>verification.create.before</code> a empêché d'enregistrer, un code renvoyé après une mauvaise saisie n'est plus remplacé par l'ancien, et les échecs du secondary storage sont journalisés <strong>sans les jetons de session</strong>. Si votre auth repose sur des hooks, mettez à jour et revoyez ces appels.</p>"
+          },
+          "source": {
+            "url": "https://github.com/better-auth/better-auth/releases/tag/v1.7.29",
+            "label": "github.com/better-auth"
+          }
+        },
+        {
+          "id": "tanstack-start-vitest",
+          "tag": "notable",
+          "date": "28 Nov 2026",
+          "title": {
+            "es": "TanStack Start: el plugin de Vite ahora funciona dentro de Vitest y compila createServerFn en tus tests",
+            "en": "TanStack Start: the Vite plugin now works inside Vitest and compiles createServerFn in your tests",
+            "fr": "TanStack Start : le plugin Vite fonctionne dans Vitest et compile createServerFn dans vos tests"
+          },
+          "body_html": {
+            "es": "<p>Con <code>@tanstack/start-plugin-core</code> 1.173.0, el plugin de Vite de Start se puede usar en una config de Vitest. Compila el código igual que en la app (<code>createServerFn</code>, <code>createIsomorphicFn</code>, <code>createServerOnlyFn</code>, <code>createClientOnlyFn</code>): para el cliente en browser mode, jsdom o happy-dom, y para el servidor en el entorno Node. No levanta el dev server. Un paquete que solo usa las APIs de compile-time ya no necesita router entry ni rutas. Para testear server functions sin mocks raros, esto es exactamente lo que faltaba.</p>",
+            "en": "<p>With <code>@tanstack/start-plugin-core</code> 1.173.0, Start's Vite plugin can be used in a Vitest config. It compiles code the same way the app does (<code>createServerFn</code>, <code>createIsomorphicFn</code>, <code>createServerOnlyFn</code>, <code>createClientOnlyFn</code>): for the client in browser mode, jsdom or happy-dom, and for the server in the Node environment. It does not start the dev server. A package that only uses the compile-time APIs no longer needs a router entry or routes. For testing server functions without awkward mocks, this is exactly what was missing.</p>",
+            "fr": "<p>Avec <code>@tanstack/start-plugin-core</code> 1.173.0, le plugin Vite de Start s'utilise dans une config Vitest. Il compile le code comme l'app (<code>createServerFn</code>, <code>createIsomorphicFn</code>, <code>createServerOnlyFn</code>, <code>createClientOnlyFn</code>) : côté client en browser mode, jsdom ou happy-dom, et côté serveur dans l'environnement Node. Il ne lance pas le serveur de dev. Un paquet qui n'utilise que les API de compilation n'a plus besoin de router entry ni de routes. Pour tester des server functions sans mocks bancals, c'est ce qui manquait.</p>"
+          },
+          "source": {
+            "url": "https://github.com/TanStack/router/releases/tag/%40tanstack/start-plugin-core%401.173.0",
+            "label": "github.com/TanStack"
+          }
+        }
+      ]
+    }
+  ],
+  "notable_trends": [
+    {
+      "es": "El tipo no es validación: MikroORM aceptaba un string crudo en having y operadores Mongo en upsert porque el runtime no chequeaba lo que el tipo prometía. Validá en el borde con un schema.",
+      "en": "A type is not validation: MikroORM accepted a raw string in having and Mongo operators in upsert because the runtime never checked what the type promised. Validate at the edge with a schema.",
+      "fr": "Un type n'est pas une validation : MikroORM acceptait une chaîne brute dans having et des opérateurs Mongo dans upsert car l'exécution ne vérifiait pas ce que le type promettait. Validez à la frontière avec un schéma."
+    },
+    {
+      "es": "Pre:Invent arrancó con identidad y datos: IAM Credential Broker, ACM para toda la organización y S3 GetPart apuntan a menos código de plumbing propio en tus servicios.",
+      "en": "Pre:Invent opened with identity and data: IAM Credential Broker, organization-wide ACM and S3 GetPart all point to less home-grown plumbing in your services.",
+      "fr": "Le pré-re:Invent s'ouvre sur l'identité et les données : IAM Credential Broker, ACM à l'échelle de l'organisation et S3 GetPart réduisent la plomberie maison dans vos services."
+    },
+    {
+      "es": "Las divulgaciones tardías siguen: el advisory de pnpm v11 salió siete semanas después del fix. Mirá la fecha de la versión parcheada antes de entrar en pánico.",
+      "en": "Late disclosures keep coming: the pnpm v11 advisory went public seven weeks after the fix. Check the patched version's release date before panicking.",
+      "fr": "Les divulgations tardives continuent : l'advisory pnpm v11 est sorti sept semaines après le correctif. Vérifiez la date de la version corrigée avant de paniquer."
+    }
+  ]
+}

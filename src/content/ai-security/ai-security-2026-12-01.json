@@ -1,0 +1,258 @@
+{
+  "title": {
+    "es": "AI Security — 01 Dic 2026",
+    "en": "AI Security — 01 Dec 2026",
+    "fr": "AI Security — 01 déc. 2026"
+  },
+  "description": {
+    "es": "ThreatBook mata CyberStrikeAI tras el abuso por atacantes, pickle RCE sin auth en GPT-SoVITS, SSRF en Gemini Enterprise Agent Studio y una tanda de CVEs en servidores MCP.",
+    "en": "ThreatBook pulls CyberStrikeAI after attacker abuse, unauthenticated pickle RCE in GPT-SoVITS, SSRF in Gemini Enterprise Agent Studio and a batch of MCP server CVEs.",
+    "fr": "ThreatBook retire CyberStrikeAI après son détournement, RCE pickle sans authentification dans GPT-SoVITS, SSRF dans Gemini Enterprise Agent Studio et une série de CVE sur des serveurs MCP."
+  },
+  "pubDate": "2026-12-01",
+  "category": "ai-security",
+  "highlights": [
+    {
+      "text": {
+        "es": "CyberStrikeAI retirada tras abuso real",
+        "en": "CyberStrikeAI pulled after real-world abuse",
+        "fr": "CyberStrikeAI retiré après abus réel"
+      },
+      "anchor": "top-incidents",
+      "icon": "lucide:siren"
+    },
+    {
+      "text": {
+        "es": "GPT-SoVITS: RCE por pickle sin auth",
+        "en": "GPT-SoVITS: unauthenticated pickle RCE",
+        "fr": "GPT-SoVITS : RCE pickle sans auth"
+      },
+      "anchor": "cve-2026-140281",
+      "icon": "lucide:skull"
+    },
+    {
+      "text": {
+        "es": "SSRF en Gemini Enterprise Agent Studio",
+        "en": "SSRF in Gemini Enterprise Agent Studio",
+        "fr": "SSRF dans Gemini Enterprise Agent Studio"
+      },
+      "anchor": "cve-2026-93329",
+      "icon": "lucide:shield-alert"
+    },
+    {
+      "text": {
+        "es": "Weight2Shell: backdoors según el hardware",
+        "en": "Weight2Shell: hardware-triggered backdoors",
+        "fr": "Weight2Shell : backdoors selon le matériel"
+      },
+      "anchor": "weight2shell",
+      "icon": "lucide:radiation"
+    },
+    {
+      "text": {
+        "es": "Servidores MCP: SSRF, allowlist y git injection",
+        "en": "MCP servers: SSRF, allowlist and git injection",
+        "fr": "Serveurs MCP : SSRF, allowlist et injection git"
+      },
+      "anchor": "llm-attacks",
+      "icon": "lucide:bug"
+    }
+  ],
+  "tools": [
+    {
+      "id": "top-incidents",
+      "name": "Top Incidents",
+      "theme": "top-incidents",
+      "icon_emoji": "🚨",
+      "anchor": "top-incidents",
+      "updates": [
+        {
+          "id": "cyberstrikeai-discontinued",
+          "tag": "advisory",
+          "title": {
+            "es": "ThreatBook mata el CyberStrikeAI open source después de que atacantes lo usaran",
+            "en": "ThreatBook kills open-source CyberStrikeAI after attackers abuse it",
+            "fr": "ThreatBook abandonne CyberStrikeAI open source après son détournement"
+          },
+          "body_html": {
+            "es": "<p>ThreatBook, que adquirió la plataforma open source de pentesting con IA <strong>CyberStrikeAI</strong> a fines de septiembre, anunció que la discontinúa de inmediato por el abuso de actores maliciosos que la usaron para automatizar ataques. Según la empresa, la plataforma y los proyectos relacionados fueron removidos de GitHub y otras comunidades. Ojo con esto: si tenés forks o clones internos, sacalos del pipeline y revisá los logs por tráfico generado con la herramienta.</p>",
+            "en": "<p>ThreatBook, which acquired the open-source AI penetration-testing platform <strong>CyberStrikeAI</strong> in late September, says it is discontinuing it immediately after threat actors abused it to automate attacks. The company says the platform and related projects were removed from GitHub and other open-source communities. If you keep internal forks or clones, pull them from pipelines and review logs for traffic generated with the tool.</p>",
+            "fr": "<p>ThreatBook, qui a racheté la plateforme open source de pentest IA <strong>CyberStrikeAI</strong> fin septembre, l'abandonne immédiatement après son détournement par des attaquants pour automatiser leurs attaques. La plateforme et les projets associés ont été retirés de GitHub et d'autres communautés. Retirez les forks internes et vérifiez vos logs.</p>"
+          },
+          "date": "30 Nov 2026",
+          "source": {
+            "url": "https://thehackernews.com/2026/11/threatbook-kills-open-source-version-of.html",
+            "label": "thehackernews.com"
+          }
+        }
+      ]
+    },
+    {
+      "id": "framework-cves",
+      "name": "Framework CVEs",
+      "theme": "framework-cves",
+      "icon_emoji": "🛡️",
+      "anchor": "framework-cves",
+      "updates": [
+        {
+          "id": "cve-2026-140281",
+          "tag": "high",
+          "title": {
+            "es": "CVE-2026-140281: GPT-SoVITS deserializa pickle sin autenticación en /set_model",
+            "en": "CVE-2026-140281: GPT-SoVITS unauthenticated pickle deserialization in /set_model",
+            "fr": "CVE-2026-140281 : GPT-SoVITS désérialise du pickle sans authentification sur /set_model"
+          },
+          "body_html": {
+            "es": "<p>El endpoint <code>/set_model</code> de <code>api.py</code> en GPT-SoVITS (hasta 20250606v2pro) deja que un atacante sin autenticar apunte <code>gpt_model_path</code> o <code>sovits_model_path</code> a un pickle armado, y lo carga con <code>torch.load(weights_only=False)</code>: <strong>RCE</strong> con los permisos del servidor. CVSS v3 8.1 (v4 9.2). Sin versión parcheada listada; no expongas la API a red y restringí los paths legibles.</p>",
+            "en": "<p>The <code>/set_model</code> endpoint in GPT-SoVITS <code>api.py</code> (through 20250606v2pro) lets an unauthenticated attacker point <code>gpt_model_path</code> or <code>sovits_model_path</code> at a crafted pickle, loaded with <code>torch.load(weights_only=False)</code>: <strong>RCE</strong> as the server user. CVSS v3 8.1 (v4 9.2). No patched version is listed; keep the API off the network and restrict readable paths.</p>",
+            "fr": "<p>L'endpoint <code>/set_model</code> de <code>api.py</code> dans GPT-SoVITS (jusqu'à 20250606v2pro) permet à un attaquant non authentifié de charger un pickle piégé via <code>torch.load(weights_only=False)</code> : <strong>RCE</strong>. CVSS v3 8.1 (v4 9.2). Aucun correctif listé ; n'exposez pas l'API.</p>"
+          },
+          "date": "01 Dec 2026",
+          "source": {
+            "url": "https://github.com/advisories/GHSA-v5f2-3jr7-gqg5",
+            "label": "github.com/advisories"
+          }
+        },
+        {
+          "id": "cve-2026-139818",
+          "tag": "medium",
+          "title": {
+            "es": "CVE-2026-139818: vLLM verifica mal el uuid en el procesamiento multimodal",
+            "en": "CVE-2026-139818: vLLM insufficient uuid verification in multimodal processing",
+            "fr": "CVE-2026-139818 : vLLM vérification insuffisante de l'uuid en traitement multimodal"
+          },
+          "body_html": {
+            "es": "<p>En vLLM hasta 0.34.0, <code>ProcessorInputs.get_mm_hashes</code> (<code>vllm/multimodal/processing/inputs.py</code>) no verifica la autenticidad del argumento <code>uuid</code>, y se puede explotar de forma remota. CVSS v3 4.3 (v4 5.3). Arreglado en <strong>0.34.1rc0</strong>.</p>",
+            "en": "<p>In vLLM up to 0.34.0, <code>ProcessorInputs.get_mm_hashes</code> (<code>vllm/multimodal/processing/inputs.py</code>) does not verify the authenticity of the <code>uuid</code> argument and is remotely reachable. CVSS v3 4.3 (v4 5.3). Fixed in <strong>0.34.1rc0</strong>.</p>",
+            "fr": "<p>Dans vLLM jusqu'à 0.34.0, <code>ProcessorInputs.get_mm_hashes</code> ne vérifie pas l'authenticité de l'argument <code>uuid</code>, exploitable à distance. CVSS v3 4.3. Corrigé dans <strong>0.34.1rc0</strong>.</p>"
+          },
+          "date": "30 Nov 2026",
+          "source": {
+            "url": "https://github.com/advisories/GHSA-73vm-hrfq-9rf9",
+            "label": "github.com/advisories"
+          }
+        }
+      ]
+    },
+    {
+      "id": "llm-attacks",
+      "name": "LLM Attacks & Research",
+      "theme": "llm-attacks",
+      "icon_emoji": "🎯",
+      "anchor": "llm-attacks",
+      "updates": [
+        {
+          "id": "weight2shell",
+          "tag": "research",
+          "title": {
+            "es": "Weight2Shell: backdoors en pesos que se activan solo en cierto hardware",
+            "en": "Weight2Shell: AI backdoors that activate only on specific hardware",
+            "fr": "Weight2Shell : backdoors IA activées sur un matériel précis"
+          },
+          "body_html": {
+            "es": "<p>CertiK detalló <strong>Weight2Shell</strong>, una técnica con la que dos máquinas que cargan pesos idénticos del mismo modelo se comportan distinto. Rompe la suposición de que mismos pesos implican mismo modelo, así que verificar el hash de los pesos no alcanza como control de supply chain.</p>",
+            "en": "<p>CertiK detailed <strong>Weight2Shell</strong>, a technique that makes two machines loading identical weights of the same model behave differently. It breaks the assumption that same weights means same model, so hashing weights alone is not enough as a supply-chain control.</p>",
+            "fr": "<p>CertiK détaille <strong>Weight2Shell</strong> : deux machines chargeant des poids identiques se comportent différemment. Vérifier le hash des poids ne suffit donc pas comme contrôle de supply chain.</p>"
+          },
+          "date": "30 Nov 2026",
+          "source": {
+            "url": "https://thehackernews.com/2026/11/new-weight2shell-attack-hides-ai.html",
+            "label": "thehackernews.com"
+          }
+        },
+        {
+          "id": "cve-2026-137188",
+          "tag": "medium",
+          "title": {
+            "es": "CVE-2026-137188: SSRF en @pinepaper.studio/mcp-server",
+            "en": "CVE-2026-137188: SSRF in @pinepaper.studio/mcp-server",
+            "fr": "CVE-2026-137188 : SSRF dans @pinepaper.studio/mcp-server"
+          },
+          "body_html": {
+            "es": "<p>En las versiones 1.6.13 a 1.6.21, las tools que bajan una URL pasada por argumento no bloqueaban destinos internos, loopback ni link-local, seguían redirects sin revalidar y no trataban <code>64:ff9b:1::/48</code> como interno. El contenido volvía a la conversación. CVSS v3 6.1. Arreglado en <strong>1.6.22</strong>.</p>",
+            "en": "<p>In versions 1.6.13 through 1.6.21, tools that fetch a URL from their arguments did not refuse internal, loopback or link-local destinations, followed redirects without re-checking, and did not treat <code>64:ff9b:1::/48</code> as internal. Fetched content could return to the conversation. CVSS v3 6.1. Fixed in <strong>1.6.22</strong>.</p>",
+            "fr": "<p>Dans les versions 1.6.13 à 1.6.21, les tools récupérant une URL n'écartaient pas les destinations internes et suivaient les redirections sans contrôle. CVSS v3 6.1. Corrigé dans <strong>1.6.22</strong>.</p>"
+          },
+          "date": "01 Dec 2026",
+          "source": {
+            "url": "https://github.com/advisories/GHSA-r32g-3hfv-h4jj",
+            "label": "github.com/advisories"
+          }
+        },
+        {
+          "id": "cve-2026-137187",
+          "tag": "medium",
+          "title": {
+            "es": "CVE-2026-137187: @zereight/mcp-gitlab saltea la allowlist de proyectos",
+            "en": "CVE-2026-137187: @zereight/mcp-gitlab skips the project allowlist",
+            "fr": "CVE-2026-137187 : @zereight/mcp-gitlab contourne l'allowlist de projets"
+          },
+          "body_html": {
+            "es": "<p>La tool <code>gitlab_api_request</code> tiene una allowlist de proyectos, pero si no se puede extraer un project ID del path, el chequeo se saltea en silencio y el agente llega a cualquier ruta de <code>/api/v4</code>. CVSS v3 5.4. Arreglado en <strong>2.3.7</strong>.</p>",
+            "en": "<p>The <code>gitlab_api_request</code> tool has a per-project allowlist, but when no project ID can be parsed from the path the check is silently skipped, so the agent can reach any <code>/api/v4</code> route. CVSS v3 5.4. Fixed in <strong>2.3.7</strong>.</p>",
+            "fr": "<p>L'outil <code>gitlab_api_request</code> a une allowlist de projets, mais sans project ID extractible le contrôle est ignoré. CVSS v3 5.4. Corrigé dans <strong>2.3.7</strong>.</p>"
+          },
+          "date": "01 Dec 2026",
+          "source": {
+            "url": "https://github.com/advisories/GHSA-5xhm-p3jx-2fmc",
+            "label": "github.com/advisories"
+          }
+        },
+        {
+          "id": "cve-2026-114496",
+          "tag": "medium",
+          "title": {
+            "es": "CVE-2026-114496 y otros 4: codebase-memory-mcp 0.9.0 corrige git option injection y memoria",
+            "en": "CVE-2026-114496 and 4 more: codebase-memory-mcp 0.9.0 fixes git option injection and memory bugs",
+            "fr": "CVE-2026-114496 et 4 autres : codebase-memory-mcp 0.9.0 corrige injection d'option git et bugs mémoire"
+          },
+          "body_html": {
+            "es": "<p>Antes de 0.9.0, <code>base_branch</code> en <code>detect_changes</code> no rechazaba un guion inicial, así que <code>--output=&lt;path&gt;</code> hacía que git escribiera su diff en un archivo elegido por quien llama. La misma tanda incluye heap overflow al importar artefactos, stack write fuera de rango en <code>query_graph</code>, backtracking catastrófico en globs de <code>.gitignore</code> y una ruta de kill de procesos sin chequeo de dueño en Windows. CVSS v3 5.5 para el caso git.</p>",
+            "en": "<p>Before 0.9.0, <code>base_branch</code> in <code>detect_changes</code> was checked for shell metacharacters but not a leading dash, so <code>--output=&lt;path&gt;</code> made git write its diff to a caller-chosen file. The same batch covers a heap overflow on artifact import, an out-of-bounds stack write in <code>query_graph</code>, catastrophic backtracking in <code>.gitignore</code> globs, and a process-kill route missing an ownership check on Windows. CVSS v3 5.5 for the git case.</p>",
+            "fr": "<p>Avant 0.9.0, <code>base_branch</code> dans <code>detect_changes</code> acceptait un tiret initial : <code>--output=&lt;path&gt;</code> écrit le diff git vers un fichier choisi. Le lot inclut aussi un heap overflow, une écriture hors limites dans <code>query_graph</code>, un backtracking catastrophique et une route de kill sans contrôle sous Windows.</p>"
+          },
+          "date": "01 Dec 2026",
+          "source": {
+            "url": "https://github.com/advisories/GHSA-2vj2-hwgx-6f23",
+            "label": "github.com/advisories"
+          }
+        }
+      ]
+    },
+    {
+      "id": "advisories",
+      "name": "Vendor Advisories",
+      "theme": "advisories",
+      "icon_emoji": "📢",
+      "anchor": "advisories",
+      "updates": [
+        {
+          "id": "cve-2026-93329",
+          "tag": "high",
+          "title": {
+            "es": "CVE-2026-93329: confused deputy y SSRF en Gemini Enterprise Agent Platform — Agent Studio",
+            "en": "CVE-2026-93329: confused deputy and SSRF in Gemini Enterprise Agent Platform Agent Studio",
+            "fr": "CVE-2026-93329 : confused deputy et SSRF dans Gemini Enterprise Agent Platform Agent Studio"
+          },
+          "body_html": {
+            "es": "<p>El endpoint <code>/api-proxy</code> de App Builder (Agent Studio) en Cloud Run, en versiones anteriores a 2026-09-02, permite a quien accede a una app desplegada leer objetos privados de Cloud Storage del proyecto host con un proxy request armado. CVSS v4 8.7. Redeployá las apps con la versión corregida.</p>",
+            "en": "<p>The <code>/api-proxy</code> endpoint of App Builder (Agent Studio) on Cloud Run, in versions prior to 2026-09-02, lets someone with access to a deployed app read private Cloud Storage objects in the hosting project via a crafted proxy request. CVSS v4 8.7. Redeploy apps on the fixed version.</p>",
+            "fr": "<p>L'endpoint <code>/api-proxy</code> d'App Builder (Agent Studio) sur Cloud Run, avant 2026-09-02, permet de lire des objets Cloud Storage privés via une requête proxy forgée. CVSS v4 8.7. Redéployez les apps.</p>"
+          },
+          "date": "30 Nov 2026",
+          "source": {
+            "url": "https://github.com/advisories/GHSA-hh7c-x2pq-9g5m",
+            "label": "github.com/advisories"
+          }
+        }
+      ]
+    }
+  ],
+  "notable_trends": [
+    {
+      "es": "Los servidores MCP siguen repitiendo los mismos errores clásicos: SSRF, allowlists que se saltean y option injection en git. Tratalos como superficie de ataque, no como plomería.",
+      "en": "MCP servers keep repeating classic bugs: SSRF, allowlists that get skipped and git option injection. Treat them as attack surface, not plumbing.",
+      "fr": "Les serveurs MCP répètent les mêmes bugs classiques : SSRF, allowlists contournées et injection d'options git. Traitez-les comme une surface d'attaque."
+    }
+  ]
+}

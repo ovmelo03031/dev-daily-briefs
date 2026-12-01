@@ -1,0 +1,427 @@
+{
+  "title": {
+    "es": "Backend & Fullstack Daily — 1 Dic 2026",
+    "en": "Backend & Fullstack Daily — 1 Dec 2026",
+    "fr": "Backend & Fullstack Daily — 1 déc. 2026"
+  },
+  "description": {
+    "es": "cross-spawn cierra tres inyecciones en Windows y el fix bueno es 7.1.2, no 7.1.0; EBS suma volúmenes multi-AZ con RPO cero y Adaptive Volumes; GitHub va a rechazar redirect URIs con fragmento; Node 24.23 LTS y 26.14; tRPC depreca createTRPCClient<AppRouter>() y OpenFGA deja una lección sobre timeouts que conceden acceso.",
+    "en": "cross-spawn closes three Windows injections and the fix to take is 7.1.2, not 7.1.0; EBS adds multi-AZ volumes with zero RPO and Adaptive Volumes; GitHub will reject redirect URIs with a fragment; Node 24.23 LTS and 26.14; tRPC deprecates createTRPCClient<AppRouter>() and OpenFGA leaves a lesson about timeouts that grant access.",
+    "fr": "cross-spawn corrige trois injections sous Windows et la bonne version est 7.1.2, pas 7.1.0 ; EBS ajoute des volumes multi-AZ avec un RPO nul et les Adaptive Volumes ; GitHub va refuser les redirect URIs avec fragment ; Node 24.23 LTS et 26.14 ; tRPC déprécie createTRPCClient<AppRouter>() et OpenFGA rappelle qu'un timeout peut accorder l'accès."
+  },
+  "pubDate": "2026-12-01",
+  "category": "backend-fullstack",
+  "highlights": [
+    {
+      "text": {
+        "es": "cross-spawn en Windows: subí a 7.1.2, no a 7.1.0",
+        "en": "cross-spawn on Windows: go to 7.1.2, not 7.1.0",
+        "fr": "cross-spawn sous Windows : passez à 7.1.2, pas 7.1.0"
+      },
+      "anchor": "cross-spawn-windows-injection",
+      "icon": "lucide:shield"
+    },
+    {
+      "text": {
+        "es": "EBS multi-AZ: RPO cero sin replicar vos",
+        "en": "EBS multi-AZ: zero RPO without your own replication",
+        "fr": "EBS multi-AZ : RPO nul sans réplication maison"
+      },
+      "anchor": "ebs-multi-az-volumes",
+      "icon": "simple-icons:amazonwebservices"
+    },
+    {
+      "text": {
+        "es": "GitHub rechaza redirect URIs con # desde febrero",
+        "en": "GitHub rejects redirect URIs with # from February",
+        "fr": "GitHub refuse les redirect URIs avec # dès février"
+      },
+      "anchor": "github-oauth-redirect-fragments",
+      "icon": "simple-icons:github"
+    },
+    {
+      "text": {
+        "es": "Node 24.23 LTS: Buffer.stringLength y headers válidos",
+        "en": "Node 24.23 LTS: Buffer.stringLength and header validators",
+        "fr": "Node 24.23 LTS : Buffer.stringLength et validation des headers"
+      },
+      "anchor": "node-24-23-0",
+      "icon": "simple-icons:nodedotjs"
+    },
+    {
+      "text": {
+        "es": "OpenFGA: un timeout podía conceder acceso",
+        "en": "OpenFGA: a timeout could grant access",
+        "fr": "OpenFGA : un timeout pouvait accorder l'accès"
+      },
+      "anchor": "openfga-timeout-authz",
+      "icon": "lucide:shield"
+    },
+    {
+      "text": {
+        "es": "tRPC depreca createTRPCClient<AppRouter>()",
+        "en": "tRPC deprecates createTRPCClient<AppRouter>()",
+        "fr": "tRPC déprécie createTRPCClient<AppRouter>()"
+      },
+      "anchor": "trpc-11-35",
+      "icon": "lucide:blocks"
+    }
+  ],
+  "tools": [
+    {
+      "id": "top-stories",
+      "name": "Top Stories",
+      "theme": "top-stories",
+      "icon_emoji": "🔥",
+      "anchor": "cross-spawn-windows-injection",
+      "updates": [
+        {
+          "id": "cross-spawn-windows-injection",
+          "tag": "security",
+          "date": "28 Nov 2026",
+          "title": {
+            "es": "cross-spawn: tres advisories de inyección en Windows en un día, y el primer fix no alcanza",
+            "en": "cross-spawn: three Windows injection advisories in one day, and the first fix is not enough",
+            "fr": "cross-spawn : trois advisories d'injection sous Windows en un jour, et le premier correctif ne suffit pas"
+          },
+          "body_html": {
+            "es": "<p><code>cross-spawn</code> está debajo de medio ecosistema (npm scripts, CLIs, herramientas de build). El 28 de noviembre salieron tres advisories, todos <strong>solo en Windows</strong>. <strong>GHSA-ghv9</strong>: los argumentos que le pasás a un <code>.bat</code>/<code>.cmd</code> fuera de <code>node_modules/.bin</code> (por ejemplo <code>npm.cmd</code> o un shim global) podían escaparse de sus comillas y ejecutar comandos; GitHub lo puntúa <strong>CVSS 4.0 9.2</strong>, los maintainers lo marcan high. <strong>GHSA-m6qr</strong> (medium): desde 7.0.4 las barras invertidas antes de una comilla se duplicaban mal. Horas después, <strong>GHSA-w3gc</strong> (high) mostró que el fix de 7.1.0 se salteaba si el comando tenía comillas o espacios. Y 7.1.0 además rompió batch files que buscan su propio directorio con <code>%~dp0</code>, como el de Gradle. Conclusión: el target real es <strong>7.1.2</strong> (o <strong>6.0.10</strong> en v6), no 7.1.0. Si corrés CI o devs en Windows, actualizá YA y revisá el lockfile, porque suele venir transitivo.</p>",
+            "en": "<p><code>cross-spawn</code> sits under half the ecosystem (npm scripts, CLIs, build tools). Three advisories landed on 28 November, all <strong>Windows only</strong>. <strong>GHSA-ghv9</strong>: arguments passed to a <code>.bat</code>/<code>.cmd</code> outside <code>node_modules/.bin</code> (for example <code>npm.cmd</code> or a global shim) could break out of their quotes and run commands; GitHub scores it <strong>CVSS 4.0 9.2</strong>, the maintainers rate it high. <strong>GHSA-m6qr</strong> (medium): since 7.0.4, backslashes before a double quote were doubled incorrectly. Hours later, <strong>GHSA-w3gc</strong> (high) showed the 7.1.0 fix was skipped when the command contained quotes or spaces. And 7.1.0 also broke batch files that locate their own directory with <code>%~dp0</code>, such as Gradle's. Bottom line: the real target is <strong>7.1.2</strong> (or <strong>6.0.10</strong> on v6), not 7.1.0. If you run CI or developer machines on Windows, upgrade now and check the lockfile, since it usually arrives transitively.</p>",
+            "fr": "<p><code>cross-spawn</code> est sous la moitié de l'écosystème (scripts npm, CLIs, outils de build). Trois advisories sont sortis le 28 novembre, tous <strong>uniquement sous Windows</strong>. <strong>GHSA-ghv9</strong> : les arguments passés à un <code>.bat</code>/<code>.cmd</code> hors de <code>node_modules/.bin</code> (par exemple <code>npm.cmd</code> ou un shim global) pouvaient sortir de leurs guillemets et exécuter des commandes ; GitHub le note <strong>CVSS 4.0 9.2</strong>, les mainteneurs le classent high. <strong>GHSA-m6qr</strong> (medium) : depuis 7.0.4, les antislashs avant un guillemet étaient mal doublés. Quelques heures plus tard, <strong>GHSA-w3gc</strong> (high) a montré que le correctif de 7.1.0 était ignoré si la commande contenait des guillemets ou des espaces. Et 7.1.0 a aussi cassé les fichiers batch qui retrouvent leur dossier via <code>%~dp0</code>, comme celui de Gradle. En clair : la cible réelle est <strong>7.1.2</strong> (ou <strong>6.0.10</strong> en v6), pas 7.1.0. Si votre CI ou vos postes tournent sous Windows, mettez à jour maintenant et vérifiez le lockfile, car la dépendance arrive souvent en transitif.</p>"
+          },
+          "source": {
+            "url": "https://github.com/moxystudio/node-cross-spawn/releases/tag/v7.1.1",
+            "label": "github.com/moxystudio"
+          }
+        },
+        {
+          "id": "ebs-multi-az-volumes",
+          "tag": "ga",
+          "date": "30 Nov 2026",
+          "title": {
+            "es": "Amazon EBS multi-AZ: escritura síncrona en dos zonas, RPO cero y failover con una llamada",
+            "en": "Amazon EBS multi-AZ: synchronous writes to two zones, zero RPO and failover with one call",
+            "fr": "Amazon EBS multi-AZ : écriture synchrone sur deux zones, RPO nul et bascule en un appel"
+          },
+          "body_html": {
+            "es": "<p>En la previa de re:Invent, EBS deja de ser un disco atado a una sola AZ: elegís una <strong>AZ standby</strong> y EBS replica en forma síncrona. Seguís usando las mismas APIs, disparás el <strong>failover con una sola llamada</strong> y obtenés <strong>RPO cero</strong>, con 10 nueves de durabilidad en <code>io2</code> y 6 en <code>gp3</code>. Para el Postgres autogestionado en EC2 que mantenías con replicación a mano o con un standby caro, esto cambia la cuenta. Ojo: el failover lo iniciás vos, no es automático, así que tu runbook sigue existiendo.</p>",
+            "en": "<p>Ahead of re:Invent, EBS stops being a disk tied to a single AZ: you pick a <strong>standby AZ</strong> and EBS replicates synchronously. You keep the same APIs, trigger <strong>failover with a single call</strong> and get <strong>zero RPO</strong>, with 10 nines of durability on <code>io2</code> and 6 on <code>gp3</code>. For the self-managed Postgres on EC2 you kept alive with hand-rolled replication or an expensive standby, this changes the math. Note that you initiate the failover yourself, it is not automatic, so your runbook still exists.</p>",
+            "fr": "<p>Juste avant re:Invent, EBS cesse d'être un disque lié à une seule AZ : vous choisissez une <strong>AZ standby</strong> et EBS réplique de façon synchrone. Mêmes APIs, <strong>bascule en un seul appel</strong> et <strong>RPO nul</strong>, avec 10 neuf de durabilité en <code>io2</code> et 6 en <code>gp3</code>. Pour le Postgres autogéré sur EC2 maintenu par réplication maison ou un standby coûteux, le calcul change. Attention : c'est vous qui déclenchez la bascule, elle n'est pas automatique, votre runbook reste nécessaire.</p>"
+          },
+          "source": {
+            "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/ebs-multi-az-volumes",
+            "label": "aws.amazon.com"
+          }
+        },
+        {
+          "id": "github-oauth-redirect-fragments",
+          "tag": "deprecation",
+          "date": "30 Nov 2026",
+          "title": {
+            "es": "GitHub rechazará desde el 1 de febrero los redirect URIs de OAuth con fragmento",
+            "en": "GitHub will reject OAuth redirect URIs with a fragment from 1 February",
+            "fr": "GitHub refusera dès le 1er février les redirect URIs OAuth avec fragment"
+          },
+          "body_html": {
+            "es": "<p>A partir del <strong>1 de febrero de 2027</strong>, GitHub va a rechazar autorizaciones OAuth cuyo callback tenga un <code>#fragmento</code>, tanto en OAuth Apps como en GitHub Apps. No está permitido por <strong>RFC 6749 §3.1.2</strong> y un fragmento puede servir para interceptar el code o el token durante el redirect. Mientras tanto vas a ver un warning en la configuración de la app y tus usuarios un aviso al loguearse. Si tu SPA usa routing con hash en el callback, migralo ahora a una ruta real.</p>",
+            "en": "<p>Starting <strong>1 February 2027</strong>, GitHub will reject OAuth authorization requests whose callback contains a <code>#fragment</code>, for both OAuth Apps and GitHub Apps. It is not allowed by <strong>RFC 6749 §3.1.2</strong>, and a fragment can be used to intercept the code or token during the redirect. Until then you get a warning in the app settings and your users see a caution message at sign-in. If your SPA uses hash routing for the callback, move it to a real path now.</p>",
+            "fr": "<p>À partir du <strong>1er février 2027</strong>, GitHub refusera les autorisations OAuth dont le callback contient un <code>#fragment</code>, pour les OAuth Apps comme pour les GitHub Apps. Ce n'est pas permis par la <strong>RFC 6749 §3.1.2</strong> et un fragment peut servir à intercepter le code ou le token pendant la redirection. D'ici là, un avertissement apparaît dans les réglages de l'app et vos utilisateurs voient un message à la connexion. Si votre SPA utilise un routage par hash pour le callback, passez maintenant à un vrai chemin.</p>"
+          },
+          "source": {
+            "url": "https://github.blog/changelog/2026-11-30-deprecating-redirect-uri-fragments-for-oauth-and-github-apps",
+            "label": "github.blog/changelog"
+          }
+        },
+        {
+          "id": "node-24-23-0",
+          "tag": "release",
+          "date": "30 Nov 2026",
+          "title": {
+            "es": "Node.js 24.23.0 LTS: Buffer.stringLength(), validadores de headers y process.ref estable",
+            "en": "Node.js 24.23.0 LTS: Buffer.stringLength(), header validators and stable process.ref",
+            "fr": "Node.js 24.23.0 LTS : Buffer.stringLength(), validateurs de headers et process.ref stable"
+          },
+          "body_html": {
+            "es": "<p>La LTS que probablemente tenés en producción suma <code>http.isValidHeaderName()</code> y <code>isValidHeaderValue()</code>: validás headers que vienen de config o de usuarios sin esperar a que <code>setHeader</code> explote. También <code>Buffer.stringLength()</code> y <code>isLatin1</code>, <code>histogram.diff()</code>/<code>snapshot()</code> en <code>perf_hooks</code> para medir latencias por ventana, <code>process.ref</code>/<code>unref</code> sale de experimental y el test runner gana <code>--test-coverage-include-all</code> para contar archivos que ningún test toca. Alpine Linux sube a tier 2, buena noticia para tus imágenes de container.</p>",
+            "en": "<p>The LTS you probably run in production adds <code>http.isValidHeaderName()</code> and <code>isValidHeaderValue()</code>: validate headers that come from config or users without waiting for <code>setHeader</code> to throw. It also brings <code>Buffer.stringLength()</code> and <code>isLatin1</code>, <code>histogram.diff()</code>/<code>snapshot()</code> in <code>perf_hooks</code> to measure latency per window, <code>process.ref</code>/<code>unref</code> leave experimental, and the test runner gains <code>--test-coverage-include-all</code> to count files no test touches. Alpine Linux moves to tier 2, good news for your container images.</p>",
+            "fr": "<p>La LTS que vous avez probablement en production ajoute <code>http.isValidHeaderName()</code> et <code>isValidHeaderValue()</code> : validez les headers issus de la config ou des utilisateurs sans attendre que <code>setHeader</code> lève une erreur. Aussi <code>Buffer.stringLength()</code> et <code>isLatin1</code>, <code>histogram.diff()</code>/<code>snapshot()</code> dans <code>perf_hooks</code> pour mesurer la latence par fenêtre, <code>process.ref</code>/<code>unref</code> sortent de l'expérimental et le test runner gagne <code>--test-coverage-include-all</code> pour compter les fichiers qu'aucun test ne touche. Alpine Linux passe en tier 2, bonne nouvelle pour vos images de container.</p>"
+          },
+          "source": {
+            "url": "https://github.com/nodejs/node/releases/tag/v24.23.0",
+            "label": "github.com/nodejs"
+          }
+        }
+      ]
+    },
+    {
+      "id": "runtimes",
+      "name": "Backend TypeScript & Runtimes",
+      "theme": "runtimes",
+      "icon_emoji": "⚡",
+      "anchor": "node-26-14-0",
+      "updates": [
+        {
+          "id": "node-26-14-0",
+          "tag": "release",
+          "date": "30 Nov 2026",
+          "title": {
+            "es": "Node.js 26.14.0: fs.mkstemp(), subprocess.timedOut y AbortSignal más rápido",
+            "en": "Node.js 26.14.0: fs.mkstemp(), subprocess.timedOut and a faster AbortSignal",
+            "fr": "Node.js 26.14.0 : fs.mkstemp(), subprocess.timedOut et un AbortSignal plus rapide"
+          },
+          "body_html": {
+            "es": "<p>En la Current llega <code>fs.mkstemp()</code> para crear archivos temporales con nombre único de forma atómica (adiós a las race conditions con <code>tmp</code> casero) y <code>subprocess.timedOut</code>, que te dice si un child process murió por la opción <code>timeout</code> en vez de adivinarlo por la señal. También: <code>AbortSignal</code> más rápido, <code>zlib.crc32c</code>, <code>mockReturnValue</code> y helpers de promesas en <code>node:test</code>, spans de body HTTP agrupados por ejecución del parser y <code>createHmac()</code> que reutiliza contextos. Y vuelve a entrar la carga síncrona de la mayoría de los ES modules.</p>",
+            "en": "<p>The Current line gets <code>fs.mkstemp()</code> to create uniquely named temp files atomically (no more race conditions with a hand-rolled <code>tmp</code>) and <code>subprocess.timedOut</code>, which tells you whether a child process died from the <code>timeout</code> option instead of guessing from the signal. Also: a faster <code>AbortSignal</code>, <code>zlib.crc32c</code>, <code>mockReturnValue</code> and promise helpers in <code>node:test</code>, HTTP body spans batched per parser execution, and <code>createHmac()</code> reusing contexts. Synchronous loading of most ES modules is reapplied too.</p>",
+            "fr": "<p>La ligne Current reçoit <code>fs.mkstemp()</code> pour créer des fichiers temporaires au nom unique de façon atomique (fini les race conditions avec un <code>tmp</code> maison) et <code>subprocess.timedOut</code>, qui indique si un processus enfant est mort à cause de l'option <code>timeout</code> au lieu de le deviner via le signal. Aussi : un <code>AbortSignal</code> plus rapide, <code>zlib.crc32c</code>, <code>mockReturnValue</code> et des helpers de promesses dans <code>node:test</code>, des spans de body HTTP groupés par exécution du parser et <code>createHmac()</code> qui réutilise ses contextes. Le chargement synchrone de la plupart des ES modules revient également.</p>"
+          },
+          "source": {
+            "url": "https://github.com/nodejs/node/releases/tag/v26.14.0",
+            "label": "github.com/nodejs"
+          }
+        }
+      ]
+    },
+    {
+      "id": "frameworks",
+      "name": "Frameworks & Libraries",
+      "theme": "frameworks",
+      "icon_emoji": "🧩",
+      "anchor": "trpc-11-35",
+      "updates": [
+        {
+          "id": "trpc-11-35",
+          "tag": "deprecation",
+          "date": "30 Nov 2026",
+          "title": {
+            "es": "tRPC 11.33 a 11.35.1: router: routerType<AppRouter>() reemplaza el genérico y los links declaran su context",
+            "en": "tRPC 11.33 to 11.35.1: router: routerType<AppRouter>() replaces the generic and links declare their context",
+            "fr": "tRPC 11.33 à 11.35.1 : router: routerType<AppRouter>() remplace le générique et les links déclarent leur context"
+          },
+          "body_html": {
+            "es": "<p>Cuatro releases en un día. El cliente ahora recibe el tipo del router como valor, <code>createTRPCClient({ router: routerType&lt;AppRouter&gt;(), links })</code>, y <code>createTRPCClient&lt;AppRouter&gt;()</code> queda <strong>deprecado</strong> (lo mismo en <code>createTRPCContext</code> de TanStack React Query). La ganancia: los links declaran el <code>context</code> que leen, así que las opciones por llamada quedan tipadas, incluido un <code>context.retry</code> por llamada y el <code>revalidate</code> de los links de Next.js. En el server, 11.35.1 acepta trailing slash en el adapter de Express y cuenta los controllers jsonl abiertos en vez de recorrerlos. Esto es un golazo para la DX: el error de tipo te avisa antes que el runtime.</p>",
+            "en": "<p>Four releases in one day. The client now takes the router type as a value, <code>createTRPCClient({ router: routerType&lt;AppRouter&gt;(), links })</code>, and <code>createTRPCClient&lt;AppRouter&gt;()</code> is <strong>deprecated</strong> (same for TanStack React Query's <code>createTRPCContext</code>). The payoff: links declare the <code>context</code> they read, so per-call options are typed, including a per-call <code>context.retry</code> and the Next.js links' <code>revalidate</code>. On the server, 11.35.1 accepts a trailing slash in the Express adapter and counts open jsonl controllers instead of rescanning them. A real DX win: the type error warns you before the runtime does.</p>",
+            "fr": "<p>Quatre releases en un jour. Le client reçoit maintenant le type du router comme valeur, <code>createTRPCClient({ router: routerType&lt;AppRouter&gt;(), links })</code>, et <code>createTRPCClient&lt;AppRouter&gt;()</code> est <strong>déprécié</strong> (idem pour <code>createTRPCContext</code> de TanStack React Query). Le gain : les links déclarent le <code>context</code> qu'ils lisent, donc les options par appel sont typées, y compris un <code>context.retry</code> par appel et le <code>revalidate</code> des links Next.js. Côté serveur, 11.35.1 accepte un slash final dans l'adapter Express et compte les controllers jsonl ouverts au lieu de les reparcourir.</p>"
+          },
+          "source": {
+            "url": "https://github.com/trpc/trpc/releases/tag/v11.35.0",
+            "label": "github.com/trpc"
+          }
+        },
+        {
+          "id": "cross-spawn-8-0-0",
+          "tag": "breaking",
+          "date": "29 Nov 2026",
+          "title": {
+            "es": "cross-spawn 8.0.0: solo ESM, Node 22.13+, spawnSync() y nada de comandos con argumentos pegados",
+            "en": "cross-spawn 8.0.0: ESM only, Node 22.13+, spawnSync() and no more commands with glued-on arguments",
+            "fr": "cross-spawn 8.0.0 : ESM uniquement, Node 22.13+, spawnSync() et fini les commandes avec arguments collés"
+          },
+          "body_html": {
+            "es": "<p>Al día siguiente de los advisories, la major. <strong>Node 22.13 o más</strong>, ES module con <strong>exports nombrados únicamente</strong> (<code>import { spawn, spawnSync }</code>; <code>require()</code> sigue andando) y <code>spawn.sync()</code> pasa a ser <code>spawnSync()</code>. Trae sus tipos, así que podés borrar <code>@types/cross-spawn</code>. En Windows, <code>spawn('npm install')</code> ahora falla con ENOENT: pasá los argumentos separados. Los comandos que no se pueden correr seguro por <code>cmd.exe</code> (con <code>^</code>, <code>%</code> o comillas) tiran <code>TypeError</code>. Si no podés migrar, la línea 7.x sigue recibiendo fixes de seguridad.</p>",
+            "en": "<p>The day after the advisories, the major. <strong>Node 22.13 or later</strong>, an ES module with <strong>named exports only</strong> (<code>import { spawn, spawnSync }</code>; <code>require()</code> still works) and <code>spawn.sync()</code> becomes <code>spawnSync()</code>. Types ship in the package, so you can drop <code>@types/cross-spawn</code>. On Windows, <code>spawn('npm install')</code> now fails with ENOENT: pass the arguments separately. Commands that cannot run safely through <code>cmd.exe</code> (containing <code>^</code>, <code>%</code> or double quotes) throw a <code>TypeError</code>. If you cannot migrate yet, the 7.x line still gets security fixes.</p>",
+            "fr": "<p>Le lendemain des advisories, la majeure. <strong>Node 22.13 ou plus</strong>, un ES module avec <strong>exports nommés uniquement</strong> (<code>import { spawn, spawnSync }</code> ; <code>require()</code> fonctionne toujours) et <code>spawn.sync()</code> devient <code>spawnSync()</code>. Les types sont inclus, vous pouvez retirer <code>@types/cross-spawn</code>. Sous Windows, <code>spawn('npm install')</code> échoue désormais avec ENOENT : passez les arguments séparément. Les commandes qui ne peuvent pas passer sans risque par <code>cmd.exe</code> (avec <code>^</code>, <code>%</code> ou des guillemets) lèvent un <code>TypeError</code>. Si vous ne pouvez pas migrer, la ligne 7.x reçoit encore les correctifs de sécurité.</p>"
+          },
+          "source": {
+            "url": "https://github.com/moxystudio/node-cross-spawn/releases/tag/v8.0.0",
+            "label": "github.com/moxystudio"
+          }
+        },
+        {
+          "id": "apollo-server-5-5-3",
+          "tag": "patch",
+          "date": "01 Dec 2026",
+          "title": {
+            "es": "Apollo Server 5.5.3: cierra un memory leak en ApolloServerPluginDrainHttpServer",
+            "en": "Apollo Server 5.5.3: fixes a memory leak in ApolloServerPluginDrainHttpServer",
+            "fr": "Apollo Server 5.5.3 : corrige une fuite mémoire dans ApolloServerPluginDrainHttpServer"
+          },
+          "body_html": {
+            "es": "<p>Si usás Apollo Server con Express o tu propio <code>http.Server</code>, casi seguro tenés <code>ApolloServerPluginDrainHttpServer</code> para cerrar conexiones limpio en el shutdown. Ese plugin perdía memoria (issue #8222). Patch chico, pero si ves el heap crecer despacio en pods de larga vida, este puede ser el culpable.</p>",
+            "en": "<p>If you run Apollo Server with Express or your own <code>http.Server</code>, you almost certainly use <code>ApolloServerPluginDrainHttpServer</code> to close connections cleanly on shutdown. That plugin was leaking memory (issue #8222). A small patch, but if you see the heap grow slowly in long-lived pods, this may be the culprit.</p>",
+            "fr": "<p>Si vous utilisez Apollo Server avec Express ou votre propre <code>http.Server</code>, vous avez presque sûrement <code>ApolloServerPluginDrainHttpServer</code> pour fermer proprement les connexions à l'arrêt. Ce plugin fuyait de la mémoire (issue #8222). Petit patch, mais si le heap grossit lentement dans des pods de longue durée, c'est peut-être lui.</p>"
+          },
+          "source": {
+            "url": "https://github.com/apollographql/apollo-server/releases/tag/%40apollo%2Fserver%405.5.3",
+            "label": "github.com/apollographql"
+          }
+        }
+      ]
+    },
+    {
+      "id": "databases",
+      "name": "Databases & Data",
+      "theme": "databases",
+      "icon_emoji": "🗄️",
+      "anchor": "ebs-adaptive-volumes",
+      "updates": [
+        {
+          "id": "ebs-adaptive-volumes",
+          "tag": "notable",
+          "date": "30 Nov 2026",
+          "title": {
+            "es": "EBS Adaptive Volumes (gp3a, io2a): pagás los datos que guardás, no el tamaño que aprovisionás",
+            "en": "EBS Adaptive Volumes (gp3a, io2a): you pay for the data you store, not the size you provision",
+            "fr": "EBS Adaptive Volumes (gp3a, io2a) : vous payez les données stockées, pas la taille provisionnée"
+          },
+          "body_html": {
+            "es": "<p>El otro anuncio de EBS separa almacenamiento de performance. Con <code>gp3a</code> e <code>io2a</code> dimensionás el volumen pensando en el crecimiento y solo pagás los GB escritos (TRIM viene activado). AWS promete hasta <strong>50% menos que gp3</strong> en volúmenes de más de 250 GB y hasta 25% menos que io2, con un precio por GB hasta 28% menor pasados los 500 GB. Ojo con el detalle: <code>gp3a</code> <strong>no incluye IOPS ni throughput base</strong>, los aprovisionás y pagás aparte. Para la base de datos de una sola instancia que vive redimensionando discos, hacé la cuenta antes de migrar.</p>",
+            "en": "<p>The other EBS announcement separates storage from performance. With <code>gp3a</code> and <code>io2a</code> you size the volume for future growth and pay only for the GB written (TRIM is on). AWS claims up to <strong>50% less than gp3</strong> on volumes over 250 GB and up to 25% less than io2, with a per-GB price up to 28% lower past 500 GB. Mind the detail: <code>gp3a</code> <strong>includes no baseline IOPS or throughput</strong>, you provision and pay for them separately. For the single-instance database that keeps getting its disk resized, do the math before migrating.</p>",
+            "fr": "<p>L'autre annonce EBS sépare stockage et performance. Avec <code>gp3a</code> et <code>io2a</code>, vous dimensionnez le volume pour la croissance et payez seulement les Go écrits (TRIM activé). AWS annonce jusqu'à <strong>50 % de moins que gp3</strong> au-delà de 250 Go et jusqu'à 25 % de moins que io2, avec un prix par Go jusqu'à 28 % plus bas après 500 Go. Attention : <code>gp3a</code> <strong>n'inclut ni IOPS ni débit de base</strong>, ils sont provisionnés et facturés à part. Pour la base mono-instance dont on redimensionne sans cesse le disque, faites le calcul avant de migrer.</p>"
+          },
+          "source": {
+            "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/ebs-adaptive-volumes",
+            "label": "aws.amazon.com"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cloud",
+      "name": "Cloud & DevOps",
+      "theme": "cloud",
+      "icon_emoji": "☁️",
+      "anchor": "npm-staged-batch-approval",
+      "updates": [
+        {
+          "id": "npm-staged-batch-approval",
+          "tag": "notable",
+          "date": "30 Nov 2026",
+          "title": {
+            "es": "npm: los Publishing Plans aprueban todo el release de un monorepo con un solo 2FA",
+            "en": "npm: Publishing Plans approve a whole monorepo release with a single 2FA",
+            "fr": "npm : les Publishing Plans approuvent toute la release d'un monorepo avec un seul 2FA"
+          },
+          "body_html": {
+            "es": "<p>El staged publishing de npm pedía un challenge de 2FA por paquete y versión, y mientras tanto quedaban publicados unos paquetes y sus hermanos no, rompiendo installs a mitad del release. Ahora agrupás hasta una versión por paquete en un batch y lo liberás con <strong>una sola aprobación</strong>, atada al set exacto de paquetes y versiones que viste. GitHub lo presenta como un paso para que el staged publishing sea el fallback obligatorio de los monorepos que hoy publican con tokens que saltean el 2FA. Si tu CI publica con uno de esos tokens, ponete las pilas.</p>",
+            "en": "<p>npm staged publishing used to issue one 2FA challenge per package and version, and in the meantime some packages were live while their siblings were not, breaking installs mid-release. Now you group up to one version per package into a batch and release it with <strong>a single approval</strong>, bound to the exact set of packages and versions you saw. GitHub frames it as a step toward making staged publishing the mandatory fallback for monorepos that publish today with tokens that bypass 2FA. If your CI publishes with one of those tokens, get ready.</p>",
+            "fr": "<p>Le staged publishing de npm exigeait un challenge 2FA par paquet et version, et pendant ce temps certains paquets étaient publiés sans leurs voisins, cassant les installations en pleine release. Désormais, vous regroupez jusqu'à une version par paquet dans un batch et le publiez avec <strong>une seule approbation</strong>, liée à l'ensemble exact de paquets et versions affiché. GitHub y voit un pas vers un staged publishing obligatoire pour les monorepos qui publient aujourd'hui avec des tokens contournant le 2FA. Si votre CI publie avec un tel token, préparez-vous.</p>"
+          },
+          "source": {
+            "url": "https://github.blog/changelog/2026-11-30-npm-batch-approval-releases-for-staged-packages",
+            "label": "github.blog/changelog"
+          }
+        },
+        {
+          "id": "vercel-connect-aws",
+          "tag": "notable",
+          "date": "30 Nov 2026",
+          "title": {
+            "es": "Vercel Connect suma un conector AWS: OIDC a credenciales STS, sin access keys guardadas",
+            "en": "Vercel Connect adds an AWS connector: OIDC to STS credentials, no stored access keys",
+            "fr": "Vercel Connect ajoute un connecteur AWS : OIDC vers des identifiants STS, sans clés stockées"
+          },
+          "body_html": {
+            "es": "<p>Tus funciones en Vercel pueden llamar a Bedrock, S3, DynamoDB o Aurora canjeando su identidad <strong>OIDC</strong> por credenciales temporales de <strong>STS</strong> en runtime: nada de <code>AWS_ACCESS_KEY_ID</code> en variables de entorno ni rotaciones. Hasta 100 roles IAM por conector, así que podés dar permisos por app o por agente. Además recibe eventos de SNS verificando la firma de cada mensaje. Es el mismo patrón de identidad federada que ya deberías usar en GitHub Actions, ahora del lado del runtime.</p>",
+            "en": "<p>Your Vercel functions can call Bedrock, S3, DynamoDB or Aurora by exchanging their <strong>OIDC</strong> identity for temporary <strong>STS</strong> credentials at runtime: no <code>AWS_ACCESS_KEY_ID</code> in environment variables and no rotation. Up to 100 IAM roles per connector, so you can scope permissions per app or per agent. It also receives SNS events, verifying each message signature. It is the same federated-identity pattern you should already use in GitHub Actions, now on the runtime side.</p>",
+            "fr": "<p>Vos fonctions Vercel peuvent appeler Bedrock, S3, DynamoDB ou Aurora en échangeant leur identité <strong>OIDC</strong> contre des identifiants <strong>STS</strong> temporaires à l'exécution : plus de <code>AWS_ACCESS_KEY_ID</code> en variables d'environnement ni de rotation. Jusqu'à 100 rôles IAM par connecteur, pour des permissions par app ou par agent. Il reçoit aussi des événements SNS en vérifiant la signature de chaque message. C'est le même schéma d'identité fédérée que dans GitHub Actions, côté runtime.</p>"
+          },
+          "source": {
+            "url": "https://vercel.com/changelog/vercel-connect-adds-a-managed-aws-connector",
+            "label": "vercel.com/changelog"
+          }
+        }
+      ]
+    },
+    {
+      "id": "architecture",
+      "name": "Architecture & Best Practices",
+      "theme": "architecture",
+      "icon_emoji": "🏗️",
+      "anchor": "cloudwatch-profiles",
+      "updates": [
+        {
+          "id": "cloudwatch-profiles",
+          "tag": "beta",
+          "date": "29 Nov 2026",
+          "title": {
+            "es": "CloudWatch profiles: profiling continuo nativo de OpenTelemetry, con diff entre deploys",
+            "en": "CloudWatch profiles: OpenTelemetry-native continuous profiling, with a diff between deploys",
+            "fr": "CloudWatch profiles : profiling continu natif OpenTelemetry, avec comparaison entre déploiements"
+          },
+          "body_html": {
+            "es": "<p>El cuarto pilar de la observabilidad llega a CloudWatch en preview y sin costo: instrumentás con <strong>cualquier profiler compatible con OpenTelemetry</strong> y ves qué funciones consumen CPU y memoria en un flame graph, filtrado por atributos OTel. Lo valioso para tu práctica: <strong>comparar dos rangos de tiempo</strong> para ver si un deploy metió una regresión, en vez de discutir sobre benchmarks sintéticos. Como es OTel, el profiler no te ata a AWS. Si ya tenés trazas OTel, agregá profiles y vas a poder pasar de un span lento a la función exacta.</p>",
+            "en": "<p>Observability's fourth pillar reaches CloudWatch in a free preview: instrument with <strong>any OpenTelemetry-compatible profiler</strong> and see which functions burn CPU and memory in a flame graph, filtered by OTel attributes. The valuable part for your practice: <strong>compare two time ranges</strong> to see whether a deploy introduced a regression, instead of arguing over synthetic benchmarks. Since it is OTel, the profiler does not lock you into AWS. If you already emit OTel traces, add profiles and you can go from a slow span to the exact function.</p>",
+            "fr": "<p>Le quatrième pilier de l'observabilité arrive dans CloudWatch en preview gratuite : instrumentez avec <strong>n'importe quel profiler compatible OpenTelemetry</strong> et voyez quelles fonctions consomment CPU et mémoire dans un flame graph, filtré par attributs OTel. Le point utile : <strong>comparer deux plages de temps</strong> pour savoir si un déploiement a introduit une régression, plutôt que débattre de benchmarks synthétiques. Comme c'est OTel, le profiler ne vous enferme pas chez AWS. Si vous émettez déjà des traces OTel, ajoutez les profils pour passer d'un span lent à la fonction exacte.</p>"
+          },
+          "source": {
+            "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-cloudwatch-profiles-preview/",
+            "label": "aws.amazon.com"
+          }
+        }
+      ]
+    },
+    {
+      "id": "security",
+      "name": "Security",
+      "theme": "security",
+      "icon_emoji": "🔒",
+      "anchor": "openfga-timeout-authz",
+      "updates": [
+        {
+          "id": "openfga-timeout-authz",
+          "tag": "security",
+          "date": "01 Dec 2026",
+          "title": {
+            "es": "OpenFGA GHSA-637h: un Check que vencía o se cancelaba podía devolver, y cachear, un resultado incorrecto",
+            "en": "OpenFGA GHSA-637h: a Check that timed out or was cancelled could return, and cache, a wrong result",
+            "fr": "OpenFGA GHSA-637h : un Check expiré ou annulé pouvait renvoyer, et mettre en cache, un résultat erroné"
+          },
+          "body_html": {
+            "es": "<p>Divulgado ahora, con fix desde el 20 de noviembre en <strong>OpenFGA 1.23.0</strong> (CVSS 4.0 7.1). Si tu modelo usa relaciones con <code>and</code>, <code>or</code> o <code>but not</code>, un <code>Check</code>, <code>BatchCheck</code> o <code>ListObjects</code> que llegaba al deadline podía devolver un resultado incorrecto, o sea conceder acceso. Con <code>--check-query-cache-enabled</code>, un check cancelado (por el cliente, el deadline o la poda interna de ramas) podía <strong>guardar en cache</strong> ese resultado y que lo reusaran otros requests. La lección vale para cualquier motor de autorización que armes: un timeout falla cerrado y lo que no terminó de evaluarse nunca entra al cache.</p>",
+            "en": "<p>Disclosed now, fixed since 20 November in <strong>OpenFGA 1.23.0</strong> (CVSS 4.0 7.1). If your model uses relations with <code>and</code>, <code>or</code> or <code>but not</code>, a <code>Check</code>, <code>BatchCheck</code> or <code>ListObjects</code> that hit its deadline could return a wrong result, meaning it could grant access. With <code>--check-query-cache-enabled</code>, a cancelled check (by the client, the deadline or internal branch pruning) could <strong>cache</strong> that result for other requests to reuse. The lesson applies to any authorization engine you build: a timeout fails closed, and anything that did not finish evaluating never enters the cache.</p>",
+            "fr": "<p>Divulgué maintenant, corrigé depuis le 20 novembre dans <strong>OpenFGA 1.23.0</strong> (CVSS 4.0 7.1). Si votre modèle utilise des relations avec <code>and</code>, <code>or</code> ou <code>but not</code>, un <code>Check</code>, <code>BatchCheck</code> ou <code>ListObjects</code> atteignant son délai pouvait renvoyer un résultat erroné, donc accorder l'accès. Avec <code>--check-query-cache-enabled</code>, un check annulé (par le client, le délai ou l'élagage interne des branches) pouvait <strong>mettre en cache</strong> ce résultat, réutilisé par d'autres requêtes. La leçon vaut pour tout moteur d'autorisation : un timeout échoue fermé, et ce qui n'a pas fini d'être évalué n'entre jamais dans le cache.</p>"
+          },
+          "source": {
+            "url": "https://github.com/advisories/GHSA-637h-v79h-mvqf",
+            "label": "github.com/advisories"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fullstack",
+      "name": "Fullstack",
+      "theme": "fullstack",
+      "icon_emoji": "🔗",
+      "anchor": "aws-amplify-reintroduced",
+      "updates": [
+        {
+          "id": "aws-amplify-reintroduced",
+          "tag": "notable",
+          "date": "30 Nov 2026",
+          "title": {
+            "es": "AWS relanza Amplify: hosting, PostgreSQL, auth y una Data API en un solo plan",
+            "en": "AWS relaunches Amplify: hosting, PostgreSQL, auth and a Data API in one plan",
+            "fr": "AWS relance Amplify : hébergement, PostgreSQL, auth et une Data API dans une seule offre"
+          },
+          "body_html": {
+            "es": "<p>AWS va de frente contra Vercel + Supabase: Amplify ahora junta hosting con SSR para Next.js, SvelteKit y Astro, una base <strong>PostgreSQL</strong>, autenticación y una <strong>Data API autogenerada</strong>, todo en un plan mensual sin cobro por asiento. Despliega frontend y backend juntos, aplica los cambios de base antes de que la versión nueva salga, y cada preview environment tiene su propia base, así las features no tocan datos de producción. Las apps de Amplify existentes siguen andando sin cambios. Para un fullstack TypeScript que quiere quedarse en AWS sin armar cinco servicios, vale probarlo.</p>",
+            "en": "<p>AWS goes straight at Vercel plus Supabase: Amplify now bundles hosting with SSR for Next.js, SvelteKit and Astro, a <strong>PostgreSQL</strong> database, authentication and an <strong>autogenerated Data API</strong>, all in one monthly plan with no per-seat fees. It deploys frontend and backend together, applies database changes before the new version goes live, and gives each preview environment its own database so feature work stays off production data. Existing Amplify apps keep running unchanged. For a fullstack TypeScript team that wants to stay on AWS without wiring five services, it is worth a try.</p>",
+            "fr": "<p>AWS vise directement Vercel plus Supabase : Amplify regroupe désormais l'hébergement avec SSR pour Next.js, SvelteKit et Astro, une base <strong>PostgreSQL</strong>, l'authentification et une <strong>Data API générée automatiquement</strong>, le tout dans une offre mensuelle sans frais par siège. Frontend et backend sont déployés ensemble, les changements de base sont appliqués avant la mise en ligne, et chaque environnement de preview a sa propre base, loin des données de production. Les apps Amplify existantes continuent sans changement. Pour une équipe fullstack TypeScript qui veut rester sur AWS sans assembler cinq services, ça vaut un essai.</p>"
+          },
+          "source": {
+            "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/reintroducing-aws-amplify-for-web-apps/",
+            "label": "aws.amazon.com"
+          }
+        }
+      ]
+    }
+  ],
+  "notable_trends": [
+    {
+      "es": "El primer fix no siempre es el bueno: cross-spawn necesitó tres releases en un día para cerrar la inyección en Windows. Cuando salga un advisory, fijate la última versión de la línea, no la que nombra el primer aviso.",
+      "en": "The first fix is not always the right one: cross-spawn needed three releases in one day to close the Windows injection. When an advisory lands, pin the latest version of the line, not the one the first notice names.",
+      "fr": "Le premier correctif n'est pas toujours le bon : cross-spawn a eu besoin de trois releases en un jour pour fermer l'injection Windows. Face à un advisory, visez la dernière version de la ligne, pas celle du premier avis."
+    },
+    {
+      "es": "Credenciales que no se guardan: Vercel Connect canjea OIDC por STS, npm empuja el staged publishing contra los tokens que saltean 2FA y GitHub cierra el agujero del fragmento en OAuth. El secreto de larga vida se está quedando sin lugar.",
+      "en": "Credentials that are never stored: Vercel Connect swaps OIDC for STS, npm pushes staged publishing against 2FA-bypassing tokens and GitHub closes the OAuth fragment hole. The long-lived secret is running out of places to live.",
+      "fr": "Des identifiants jamais stockés : Vercel Connect échange OIDC contre STS, npm pousse le staged publishing face aux tokens qui contournent le 2FA et GitHub ferme la faille du fragment OAuth. Le secret de longue durée n'a plus où vivre."
+    },
+    {
+      "es": "La previa de re:Invent apunta al storage de las bases autogestionadas: EBS multi-AZ con RPO cero y Adaptive Volumes que cobran por dato escrito reabren la discusión entre RDS y Postgres propio en EC2.",
+      "en": "The re:Invent run-up targets storage for self-managed databases: EBS multi-AZ with zero RPO and Adaptive Volumes billed per byte written reopen the RDS versus your-own-Postgres-on-EC2 debate.",
+      "fr": "L'avant-re:Invent vise le stockage des bases autogérées : EBS multi-AZ avec RPO nul et Adaptive Volumes facturés à la donnée écrite relancent le débat RDS contre Postgres maison sur EC2."
+    }
+  ]
+}

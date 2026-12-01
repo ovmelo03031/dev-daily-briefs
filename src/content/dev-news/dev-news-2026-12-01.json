@@ -1,0 +1,291 @@
+{
+  "title": {
+    "es": "Dev News: cross-spawn crítico, Node.js 26.14 y pnpm 12.25",
+    "en": "Dev News: critical cross-spawn bug, Node.js 26.14 and pnpm 12.25",
+    "fr": "Dev News : faille critique dans cross-spawn, Node.js 26.14 et pnpm 12.25"
+  },
+  "description": {
+    "es": "cross-spawn parchea una inyección de comandos en Windows, Node.js saca 26.14 y 24.23 LTS, pnpm 12.25 trae fixes de seguridad y TanStack Start ya corre dentro de Vitest.",
+    "en": "cross-spawn patches a Windows command injection, Node.js ships 26.14 and 24.23 LTS, pnpm 12.25 carries security fixes and TanStack Start now runs inside Vitest.",
+    "fr": "cross-spawn corrige une injection de commandes sous Windows, Node.js publie 26.14 et 24.23 LTS, pnpm 12.25 apporte des correctifs de sécurité et TanStack Start tourne désormais dans Vitest."
+  },
+  "pubDate": "2026-12-01",
+  "category": "dev-news",
+  "highlights": [
+    {
+      "text": {
+        "es": "cross-spawn: inyección de comandos en Windows",
+        "en": "cross-spawn: command injection on Windows",
+        "fr": "cross-spawn : injection de commandes sous Windows"
+      },
+      "anchor": "cross-spawn-cve-2026-137199",
+      "icon": "lucide:shield"
+    },
+    {
+      "text": {
+        "es": "Node.js 26.14: fs.mkstemp() y zlib crc32c",
+        "en": "Node.js 26.14: fs.mkstemp() and zlib crc32c",
+        "fr": "Node.js 26.14 : fs.mkstemp() et zlib crc32c"
+      },
+      "anchor": "node-26-14",
+      "icon": "simple-icons:nodedotjs"
+    },
+    {
+      "text": {
+        "es": "pnpm 12.25: fixes de seguridad y crates de Rust",
+        "en": "pnpm 12.25: security fixes and Rust crates",
+        "fr": "pnpm 12.25 : correctifs de sécurité et crates Rust"
+      },
+      "anchor": "pnpm-12-25",
+      "icon": "lucide:package"
+    },
+    {
+      "text": {
+        "es": "TanStack Start compila tus tests en Vitest",
+        "en": "TanStack Start compiles your Vitest tests",
+        "fr": "TanStack Start compile vos tests Vitest"
+      },
+      "anchor": "tanstack-start-vitest",
+      "icon": "simple-icons:tanstack"
+    },
+    {
+      "text": {
+        "es": "Vitest 5.2 beta: tests con seed reproducible",
+        "en": "Vitest 5.2 beta: reproducible test seeds",
+        "fr": "Vitest 5.2 beta : seeds de test reproductibles"
+      },
+      "anchor": "vitest-5-2-beta",
+      "icon": "lucide:code"
+    }
+  ],
+  "tools": [
+    {
+      "id": "top-stories",
+      "name": "Top Stories",
+      "theme": "top-stories",
+      "icon_emoji": "🔥",
+      "anchor": "top-stories",
+      "updates": [
+        {
+          "id": "cross-spawn-cve-2026-137199",
+          "tag": "security",
+          "date": "28 Nov 2026",
+          "title": {
+            "es": "cross-spawn 7.1.0 y 6.0.7: inyección de comandos en Windows (CVE-2026-137199, CVSS 9.2)",
+            "en": "cross-spawn 7.1.0 and 6.0.7: Windows command injection (CVE-2026-137199, CVSS 9.2)",
+            "fr": "cross-spawn 7.1.0 et 6.0.7 : injection de commandes sous Windows (CVE-2026-137199, CVSS 9.2)"
+          },
+          "body_html": {
+            "es": "<p>En Windows, <code>cross-spawn</code> corre los <code>.bat</code> y <code>.cmd</code> a través de <code>cmd.exe</code>, y solo contemplaba el doble parseo de argumentos para los shims de <code>node_modules/.bin</code>. Con cualquier otro batch (<code>npm.cmd</code>, shims globales, scripts propios) un argumento armado podía escaparse de las comillas y ejecutar comandos. Esto es ENORME: <code>cross-spawn</code> está en el árbol de dependencias de medio ecosistema. Ojo con esto: corré <code>pnpm why cross-spawn</code> y forzá <strong>7.1.0</strong> o <strong>6.0.7</strong> con un override si hace falta.</p>",
+            "en": "<p>On Windows, <code>cross-spawn</code> runs <code>.bat</code> and <code>.cmd</code> files through <code>cmd.exe</code> and only accounted for the second argument parse for npm shims in <code>node_modules/.bin</code>. With any other batch file (<code>npm.cmd</code>, global shims, user scripts) a crafted argument could break out of its quotes and run arbitrary commands. <code>cross-spawn</code> sits in a huge share of JavaScript dependency trees: check with <code>pnpm why cross-spawn</code> and force <strong>7.1.0</strong> or <strong>6.0.7</strong> with an override if needed.</p>",
+            "fr": "<p>Sous Windows, <code>cross-spawn</code> exécute les fichiers <code>.bat</code> et <code>.cmd</code> via <code>cmd.exe</code> et ne gérait le second parsing des arguments que pour les shims npm de <code>node_modules/.bin</code>. Avec tout autre batch (<code>npm.cmd</code>, shims globaux, scripts maison), un argument forgé pouvait sortir de ses guillemets et lancer des commandes arbitraires. <code>cross-spawn</code> est présent dans une grande partie des arbres de dépendances : vérifiez avec <code>pnpm why cross-spawn</code> et forcez <strong>7.1.0</strong> ou <strong>6.0.7</strong> via un override si besoin.</p>"
+          },
+          "source": {
+            "url": "https://github.com/advisories/GHSA-ghv9-86vm-4v8m",
+            "label": "github.com/advisories"
+          }
+        },
+        {
+          "id": "node-26-14",
+          "tag": "release",
+          "date": "30 Nov 2026",
+          "title": {
+            "es": "Node.js 26.14.0: fs.mkstemp(), zlib crc32c y carga síncrona de ESM",
+            "en": "Node.js 26.14.0: fs.mkstemp(), zlib crc32c and synchronous ESM loading",
+            "fr": "Node.js 26.14.0 : fs.mkstemp(), zlib crc32c et chargement ESM synchrone"
+          },
+          "body_html": {
+            "es": "<p>La línea Current suma <code>fs.mkstemp()</code> para archivos temporales seguros, <code>zlib.crc32c</code>, <code>subprocess.timedOut</code>, <code>mockReturnValue</code> en el test runner y el flag <code>--experimental-strip-private-modules</code>. Además vuelve a entrar el cambio que <strong>carga la mayoría de los módulos ES de forma síncrona</strong> y <code>AbortSignal</code> se acelera. Si tenés loaders custom, probalo antes de subir.</p>",
+            "en": "<p>The Current line adds <code>fs.mkstemp()</code> for safe temp files, <code>zlib.crc32c</code>, <code>subprocess.timedOut</code>, <code>mockReturnValue</code> in the test runner and the <code>--experimental-strip-private-modules</code> flag. It also re-lands the change that <strong>loads most ES modules synchronously</strong> and speeds up <code>AbortSignal</code>. If you rely on custom loaders, test before upgrading.</p>",
+            "fr": "<p>La ligne Current ajoute <code>fs.mkstemp()</code> pour des fichiers temporaires sûrs, <code>zlib.crc32c</code>, <code>subprocess.timedOut</code>, <code>mockReturnValue</code> dans le test runner et le flag <code>--experimental-strip-private-modules</code>. Elle réintègre aussi le changement qui <strong>charge la plupart des modules ES de façon synchrone</strong> et accélère <code>AbortSignal</code>. Si vous utilisez des loaders personnalisés, testez avant de migrer.</p>"
+          },
+          "source": {
+            "url": "https://github.com/nodejs/node/releases/tag/v26.14.0",
+            "label": "github.com/nodejs/node"
+          }
+        },
+        {
+          "id": "pnpm-12-25",
+          "tag": "security",
+          "date": "29 Nov 2026",
+          "title": {
+            "es": "pnpm 12.25: nombres de dependencia validados, lockfiles más estrictos y crates de Rust",
+            "en": "pnpm 12.25: validated dependency names, stricter lockfiles and Rust crates",
+            "fr": "pnpm 12.25 : noms de dépendances validés, lockfiles plus stricts et crates Rust"
+          },
+          "body_html": {
+            "es": "<p>La parte de seguridad es la que importa: pnpm ahora rechaza dependencias tarball, git o de directorio con un <code>name</code> inválido (<code>ERR_PNPM_INVALID_DEPENDENCY_NAME</code>), porque un nombre como <code>esbuild@0.20.0(</code> podía hacerse pasar por un paquete del registry en el lockfile y en <code>allowBuilds</code>. También corrige colisiones de directorios del virtual store entre dependencias por URL y rechaza specifiers <code>jsr:</code> con guiones bajos. De yapa: <code>pnpm add -g crate:ripgrep</code> y <code>pnx crate:&lt;name&gt;</code> compilan crates de Rust, y <code>pnpm pack</code> acepta specs como <code>npm pack</code>.</p>",
+            "en": "<p>The security part is what matters: pnpm now refuses tarball, git or directory dependencies whose <code>name</code> is invalid (<code>ERR_PNPM_INVALID_DEPENDENCY_NAME</code>), since a name like <code>esbuild@0.20.0(</code> could pass for a registry package in the lockfile and in <code>allowBuilds</code>. It also fixes virtual store directory collisions between URL dependencies and rejects <code>jsr:</code> specifiers with underscores. On top of that, <code>pnpm add -g crate:ripgrep</code> and <code>pnx crate:&lt;name&gt;</code> build Rust crates, and <code>pnpm pack</code> accepts package specs like <code>npm pack</code>.</p>",
+            "fr": "<p>La partie sécurité est l'essentiel : pnpm refuse désormais les dépendances tarball, git ou répertoire dont le <code>name</code> est invalide (<code>ERR_PNPM_INVALID_DEPENDENCY_NAME</code>), car un nom comme <code>esbuild@0.20.0(</code> pouvait se faire passer pour un paquet du registry dans le lockfile et dans <code>allowBuilds</code>. Il corrige aussi des collisions de répertoires du virtual store entre dépendances URL et rejette les specifiers <code>jsr:</code> avec des underscores. En prime, <code>pnpm add -g crate:ripgrep</code> et <code>pnx crate:&lt;name&gt;</code> compilent des crates Rust, et <code>pnpm pack</code> accepte des specs comme <code>npm pack</code>.</p>"
+          },
+          "source": {
+            "url": "https://github.com/pnpm/pnpm/releases/tag/v12.25.0",
+            "label": "github.com/pnpm/pnpm"
+          }
+        }
+      ]
+    },
+    {
+      "id": "react",
+      "name": "React",
+      "theme": "react",
+      "icon_emoji": "⚛️",
+      "anchor": "react",
+      "updates": [
+        {
+          "id": "tanstack-start-vitest",
+          "tag": "notable",
+          "date": "28 Nov 2026",
+          "title": {
+            "es": "TanStack Start: el plugin de Vite ahora funciona dentro de Vitest",
+            "en": "TanStack Start: the Vite plugin now works inside Vitest",
+            "fr": "TanStack Start : le plugin Vite fonctionne désormais dans Vitest"
+          },
+          "body_html": {
+            "es": "<p><code>@tanstack/start-plugin-core</code> 1.173.0 compila <code>createServerFn</code>, <code>createIsomorphicFn</code> y las opciones server-only de las rutas igual que en la app, tanto para jsdom/happy-dom y browser mode como para el entorno Node. Un paquete que solo usa las APIs de compilación ya no necesita router entry ni rutas, y un test nunca escribe archivos de rutas. Requiere Vitest 5.1.1 o superior. Por fin se puede testear un server function sin hacks.</p>",
+            "en": "<p><code>@tanstack/start-plugin-core</code> 1.173.0 compiles <code>createServerFn</code>, <code>createIsomorphicFn</code> and server-only route options the same way the app does, for jsdom/happy-dom and browser mode as well as the Node environment. A package that only uses the compile-time APIs no longer needs a router entry or routes, and a test run never writes route files. Requires Vitest 5.1.1 or later.</p>",
+            "fr": "<p><code>@tanstack/start-plugin-core</code> 1.173.0 compile <code>createServerFn</code>, <code>createIsomorphicFn</code> et les options de route server-only comme dans l'application, pour jsdom/happy-dom et le browser mode comme pour l'environnement Node. Un paquet qui n'utilise que les API de compilation n'a plus besoin de router entry ni de routes, et un test n'écrit jamais de fichiers de routes. Nécessite Vitest 5.1.1 ou plus.</p>"
+          },
+          "source": {
+            "url": "https://github.com/TanStack/router/releases/tag/%40tanstack%2Fstart-plugin-core%401.173.0",
+            "label": "github.com/TanStack/router"
+          }
+        }
+      ]
+    },
+    {
+      "id": "js-frameworks",
+      "name": "JS Frameworks",
+      "theme": "js-frameworks",
+      "icon_emoji": "🧩",
+      "anchor": "js-frameworks",
+      "updates": [
+        {
+          "id": "nuxt-4-7-1",
+          "tag": "patch",
+          "date": "30 Nov 2026",
+          "title": {
+            "es": "Nuxt 4.7.1: builds de Vite en paralelo y fixes de compat con Nitro",
+            "en": "Nuxt 4.7.1: concurrent Vite builds and Nitro compat fixes",
+            "fr": "Nuxt 4.7.1 : builds Vite en parallèle et correctifs de compat Nitro"
+          },
+          "body_html": {
+            "es": "<p>Patch con laburo de performance: los entornos de Vite se buildean en paralelo y el head estático se reutiliza entre requests. También arregla un montón de casos de la capa de compatibilidad de Nitro v2, restaura el <code>modulepreload</code> del entry script y evita un throw de <code>useAsyncData</code>/<code>useFetch</code> en WebKit 26. Si saltaste a 4.7, actualizá.</p>",
+            "en": "<p>A patch with real performance work: Vite environments now build concurrently and the static app head is reused across requests. It also fixes many Nitro v2 compatibility cases, restores the entry script <code>modulepreload</code> and stops <code>useAsyncData</code>/<code>useFetch</code> from throwing on WebKit 26. If you moved to 4.7, upgrade.</p>",
+            "fr": "<p>Un patch avec de vrais gains de performance : les environnements Vite sont buildés en parallèle et le head statique est réutilisé entre les requêtes. Il corrige aussi de nombreux cas de la couche de compatibilité Nitro v2, restaure le <code>modulepreload</code> du script d'entrée et empêche <code>useAsyncData</code>/<code>useFetch</code> de lever une erreur sur WebKit 26. Si vous êtes passé à 4.7, mettez à jour.</p>"
+          },
+          "source": {
+            "url": "https://github.com/nuxt/nuxt/releases/tag/v4.7.1",
+            "label": "github.com/nuxt/nuxt"
+          }
+        },
+        {
+          "id": "astro-november-2026",
+          "tag": "minor",
+          "date": "30 Nov 2026",
+          "title": {
+            "es": "What's new in Astro, noviembre: Starlight 0.43",
+            "en": "What's new in Astro, November: Starlight 0.43",
+            "fr": "Quoi de neuf dans Astro, novembre : Starlight 0.43"
+          },
+          "body_html": {
+            "es": "<p>El resumen mensual destaca Starlight 0.43: soporte para cualquier estrategia de scoping de estilos de Astro, más control sobre el indexado de Pagefind, un theme select más simple e i18next 27. Mes tranquilo para el core.</p>",
+            "en": "<p>The monthly roundup highlights Starlight 0.43: support for any Astro style scoping strategy, more control over Pagefind indexing, a simpler theme select and i18next 27. A quiet month for core.</p>",
+            "fr": "<p>Le récapitulatif mensuel met en avant Starlight 0.43 : prise en charge de toute stratégie de scoping des styles d'Astro, plus de contrôle sur l'indexation Pagefind, un sélecteur de thème simplifié et i18next 27. Mois calme pour le core.</p>"
+          },
+          "source": {
+            "url": "https://astro.build/blog/whats-new-november-2026/",
+            "label": "astro.build"
+          }
+        }
+      ]
+    },
+    {
+      "id": "build-tools",
+      "name": "Build Tools & Runtimes",
+      "theme": "build-tools",
+      "icon_emoji": "🔧",
+      "anchor": "build-tools",
+      "updates": [
+        {
+          "id": "node-24-23-lts",
+          "tag": "release",
+          "date": "30 Nov 2026",
+          "title": {
+            "es": "Node.js 24.23.0 LTS: Buffer.stringLength() y process.ref estable",
+            "en": "Node.js 24.23.0 LTS: Buffer.stringLength() and stable process.ref",
+            "fr": "Node.js 24.23.0 LTS : Buffer.stringLength() et process.ref stable"
+          },
+          "body_html": {
+            "es": "<p>La LTS recibe <code>Buffer.stringLength()</code>, <code>isLatin1</code>, <code>http.isValidHeaderName()</code>/<code>isValidHeaderValue()</code>, <code>histogram.diff()</code> y <code>snapshot()</code>, gradúa <code>process.ref</code>/<code>unref</code> y suma <code>--test-coverage-include-all</code>. Alpine Linux pasa a soporte tier 2: buena noticia si tus imágenes Docker son <code>node:*-alpine</code>.</p>",
+            "en": "<p>The LTS line gets <code>Buffer.stringLength()</code>, <code>isLatin1</code>, <code>http.isValidHeaderName()</code>/<code>isValidHeaderValue()</code>, <code>histogram.diff()</code> and <code>snapshot()</code>, graduates <code>process.ref</code>/<code>unref</code> and adds <code>--test-coverage-include-all</code>. Alpine Linux is promoted to tier 2 support, good news for <code>node:*-alpine</code> images.</p>",
+            "fr": "<p>La ligne LTS reçoit <code>Buffer.stringLength()</code>, <code>isLatin1</code>, <code>http.isValidHeaderName()</code>/<code>isValidHeaderValue()</code>, <code>histogram.diff()</code> et <code>snapshot()</code>, stabilise <code>process.ref</code>/<code>unref</code> et ajoute <code>--test-coverage-include-all</code>. Alpine Linux passe en support tier 2, une bonne nouvelle pour les images <code>node:*-alpine</code>.</p>"
+          },
+          "source": {
+            "url": "https://github.com/nodejs/node/releases/tag/v24.23.0",
+            "label": "github.com/nodejs/node"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dev-tools",
+      "name": "Developer Tools",
+      "theme": "dev-tools",
+      "icon_emoji": "🛠️",
+      "anchor": "dev-tools",
+      "updates": [
+        {
+          "id": "vitest-5-2-beta",
+          "tag": "beta",
+          "date": "30 Nov 2026",
+          "title": {
+            "es": "Vitest 5.2.0-beta.1: seeds reproducibles y tickMode en fake timers",
+            "en": "Vitest 5.2.0-beta.1: reproducible seeds and fake-timer tickMode",
+            "fr": "Vitest 5.2.0-beta.1 : seeds reproductibles et tickMode pour les fake timers"
+          },
+          "body_html": {
+            "es": "<p>La beta trae (en experimental) una opción <code>seed</code> con <code>context.random</code>, <code>vi.useFakeRandom</code> y <code>--replay-seed</code> para reproducir exactamente un run que falló, con el seed visible en los reportes y la UI. Suma <code>tickMode</code> en fake timers y trackea la tarea actual con <code>AsyncLocalStorage</code>. Ideal para cazar tests flaky.</p>",
+            "en": "<p>The beta brings experimental <code>seed</code> support with <code>context.random</code>, <code>vi.useFakeRandom</code> and <code>--replay-seed</code> to replay a failed run exactly, with the seed shown in reports and the UI. It also adds <code>tickMode</code> to fake timers and tracks the current task with <code>AsyncLocalStorage</code>. Handy for hunting flaky tests.</p>",
+            "fr": "<p>La beta apporte en expérimental une option <code>seed</code> avec <code>context.random</code>, <code>vi.useFakeRandom</code> et <code>--replay-seed</code> pour rejouer exactement un run en échec, avec le seed affiché dans les rapports et l'UI. Elle ajoute aussi <code>tickMode</code> aux fake timers et suit la tâche courante avec <code>AsyncLocalStorage</code>. Pratique pour traquer les tests flaky.</p>"
+          },
+          "source": {
+            "url": "https://github.com/vitest-dev/vitest/releases/tag/v5.2.0-beta.1",
+            "label": "github.com/vitest-dev/vitest"
+          }
+        },
+        {
+          "id": "oxlint-1-96",
+          "tag": "minor",
+          "date": "30 Nov 2026",
+          "title": {
+            "es": "oxlint 1.96: reglas de padding para Jest/Vitest y autofixes más seguros",
+            "en": "oxlint 1.96: Jest/Vitest padding rules and safer autofixes",
+            "fr": "oxlint 1.96 : règles de padding Jest/Vitest et autofixes plus sûrs"
+          },
+          "body_html": {
+            "es": "<p>Llegan seis reglas <code>padding-around-*</code> para Jest/Vitest y <code>jsdoc/require-template-description</code>. La mayor parte del release son fixes que hacen que las sugerencias de autofix conserven comentarios y sintaxis válida en reglas como <code>no-empty</code>, <code>no-plusplus</code> y <code>consistent-indexed-object-style</code>.</p>",
+            "en": "<p>Six Jest/Vitest <code>padding-around-*</code> rules land along with <code>jsdoc/require-template-description</code>. Most of the release is fixes that make autofix suggestions keep comments and valid syntax in rules such as <code>no-empty</code>, <code>no-plusplus</code> and <code>consistent-indexed-object-style</code>.</p>",
+            "fr": "<p>Six règles Jest/Vitest <code>padding-around-*</code> arrivent avec <code>jsdoc/require-template-description</code>. L'essentiel de la release corrige les suggestions d'autofix pour qu'elles conservent commentaires et syntaxe valide dans des règles comme <code>no-empty</code>, <code>no-plusplus</code> et <code>consistent-indexed-object-style</code>.</p>"
+          },
+          "source": {
+            "url": "https://github.com/oxc-project/oxc/releases/tag/oxlint_v1.96.0",
+            "label": "github.com/oxc-project/oxc"
+          }
+        }
+      ]
+    }
+  ],
+  "notable_trends": [
+    {
+      "es": "Semana de seguridad en la cadena de herramientas: cross-spawn y pnpm cierran agujeros en cómo se ejecutan comandos y se resuelven dependencias. Revisá tu lockfile antes que el código.",
+      "en": "A toolchain security week: cross-spawn and pnpm close holes in how commands are spawned and dependencies resolved. Audit your lockfile before your code.",
+      "fr": "Une semaine sécurité pour la chaîne d'outils : cross-spawn et pnpm ferment des failles dans l'exécution de commandes et la résolution des dépendances. Auditez votre lockfile avant votre code."
+    },
+    {
+      "es": "El testing se integra con el framework: TanStack Start compila dentro de Vitest y Vitest 5.2 apuesta por runs reproducibles con seeds.",
+      "en": "Testing moves closer to the framework: TanStack Start compiles inside Vitest and Vitest 5.2 bets on reproducible seeded runs.",
+      "fr": "Les tests se rapprochent du framework : TanStack Start compile dans Vitest et Vitest 5.2 mise sur des runs reproductibles avec seed."
+    }
+  ]
+}

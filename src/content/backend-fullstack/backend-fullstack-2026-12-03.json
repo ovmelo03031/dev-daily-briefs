@@ -1,0 +1,508 @@
+{
+  "title": {
+    "es": "Backend & Fullstack Daily — 3 Dic 2026",
+    "en": "Backend & Fullstack Daily — 3 Dec 2026",
+    "fr": "Backend & Fullstack Daily — 3 déc. 2026"
+  },
+  "description": {
+    "es": "node-tar publica 20 advisories y el fix vive solo en la reescritura 8.0; Next.js 16.5 con Turbopack 4x más rápido y Route Handlers en Go; GitHub Actions bloquea pull_request_target por defecto; re:Invent trae branching para Aurora PostgreSQL, Athena sobre DuckDB e identidad SPIFFE para agentes.",
+    "en": "node-tar publishes 20 advisories and the fix lives only in the 8.0 rewrite; Next.js 16.5 brings 4x faster Turbopack and Go Route Handlers; GitHub Actions blocks pull_request_target by default; re:Invent brings Aurora PostgreSQL branching, Athena on DuckDB and SPIFFE identity for agents.",
+    "fr": "node-tar publie 20 advisories et le correctif n'existe que dans la réécriture 8.0 ; Next.js 16.5 apporte un Turbopack 4x plus rapide et des Route Handlers en Go ; GitHub Actions bloque pull_request_target par défaut ; re:Invent apporte le branching Aurora PostgreSQL, Athena sur DuckDB et une identité SPIFFE pour les agents."
+  },
+  "pubDate": "2026-12-03",
+  "category": "backend-fullstack",
+  "highlights": [
+    {
+      "text": {
+        "es": "node-tar: 20 CVEs, el fix solo está en 8.x",
+        "en": "node-tar: 20 CVEs, the fix is only in 8.x",
+        "fr": "node-tar : 20 CVE, le correctif est seulement en 8.x"
+      },
+      "anchor": "node-tar-twenty-advisories",
+      "icon": "lucide:shield"
+    },
+    {
+      "text": {
+        "es": "Next.js 16.5: builds en frío 2x más rápidos",
+        "en": "Next.js 16.5: cold builds twice as fast",
+        "fr": "Next.js 16.5 : builds à froid deux fois plus rapides"
+      },
+      "anchor": "nextjs-16-5",
+      "icon": "simple-icons:nextdotjs"
+    },
+    {
+      "text": {
+        "es": "Actions bloquea pull_request_target desde el 2/12",
+        "en": "Actions blocks pull_request_target from Dec 2",
+        "fr": "Actions bloque pull_request_target dès le 2/12"
+      },
+      "anchor": "actions-pull-request-target-blocked",
+      "icon": "simple-icons:github"
+    },
+    {
+      "text": {
+        "es": "Aurora PostgreSQL: una rama de la DB por PR",
+        "en": "Aurora PostgreSQL: one database branch per PR",
+        "fr": "Aurora PostgreSQL : une branche de base par PR"
+      },
+      "anchor": "aurora-postgresql-branching",
+      "icon": "simple-icons:postgresql"
+    },
+    {
+      "text": {
+        "es": "IAM: identidad SPIFFE para cada agente y workload",
+        "en": "IAM: SPIFFE identity for every agent and workload",
+        "fr": "IAM : une identité SPIFFE par agent et workload"
+      },
+      "anchor": "iam-agent-workload-identity",
+      "icon": "simple-icons:amazonwebservices"
+    },
+    {
+      "text": {
+        "es": "OTel Collector: OOM pre-auth con 10 bytes",
+        "en": "OTel Collector: pre-auth OOM from 10 bytes",
+        "fr": "OTel Collector : OOM pré-auth avec 10 octets"
+      },
+      "anchor": "otel-collector-zstd-oom",
+      "icon": "lucide:shield"
+    }
+  ],
+  "notable_trends": [
+    {
+      "es": "Cuando el fix vive solo en un major nuevo, el CVE se vuelve una migración: node-tar arregló 19 de 20 advisories únicamente en 8.0, que cambia streams por web streams y promesas. Mirá tu árbol con npm ls tar antes de asumir que un bump de patch alcanza.",
+      "en": "When the fix lives only in a new major, the CVE becomes a migration: node-tar fixed 19 of 20 advisories only in 8.0, which swaps Node streams for web streams and promises. Check your tree with npm ls tar before assuming a patch bump is enough.",
+      "fr": "Quand le correctif n'existe que dans une nouvelle majeure, la CVE devient une migration : node-tar a corrigé 19 advisories sur 20 uniquement en 8.0, qui remplace les streams Node par des web streams et des promesses. Vérifiez votre arbre avec npm ls tar avant de supposer qu'un bump de patch suffit."
+    },
+    {
+      "es": "re:Invent 2026 trata a los agentes como un tipo más de workload: identidad SPIFFE en IAM y EKS, credenciales selladas en el host con credsd, y ramas de base de datos pensadas para que cada agente pruebe su migración sin pisar staging.",
+      "en": "re:Invent 2026 treats agents as one more kind of workload: SPIFFE identity in IAM and EKS, credentials sealed on the host with credsd, and database branches meant to let each agent test its migration without stepping on staging.",
+      "fr": "re:Invent 2026 traite les agents comme un type de workload de plus : identité SPIFFE dans IAM et EKS, identifiants scellés sur l'hôte avec credsd, et branches de base de données pour que chaque agent teste sa migration sans toucher au staging."
+    }
+  ],
+  "tools": [
+    {
+      "id": "top-stories",
+      "name": "Top Stories",
+      "theme": "top-stories",
+      "icon_emoji": "🔥",
+      "anchor": "node-tar-twenty-advisories",
+      "updates": [
+        {
+          "id": "node-tar-twenty-advisories",
+          "tag": "security",
+          "date": "02 Dec 2026",
+          "title": {
+            "es": "node-tar: 20 advisories en dos días, y casi todos se arreglan solo en la 8.0, que es una reescritura",
+            "en": "node-tar: 20 advisories in two days, and almost all are fixed only in 8.0, which is a rewrite",
+            "fr": "node-tar : 20 advisories en deux jours, et presque tous ne sont corrigés qu'en 8.0, qui est une réécriture"
+          },
+          "body_html": {
+            "es": "<p>Entre el 1 y el 2 de diciembre GitHub publicó <strong>20 advisories</strong> contra <code>tar</code> (node-tar), casi todos <strong>high (CVSS 4.0 7.1-7.2)</strong>: escapes de symlinks fuera del directorio de extracción, inyección de saltos de línea en headers PAX que permite pisar rutas (con <strong>RCE vía postinstall de npm en Windows</strong>, GHSA-mpg7), y varios OOM o deadlocks con archivos chiquitos. Ojo con el detalle: 19 de los 20 solo están parcheados en <strong>8.0.0</strong> (publicada el 28 de noviembre); la línea 7.x recibió un único backport (7.5.24). Y 8.0 rompe todo: Node 22+, sin callbacks ni streams de Node, todo con promesas y web streams, <code>Uint8Array</code> en vez de <code>Buffer</code> y sin subpath exports. Si extraés tarballs que no controlás, corré <code>npm ls tar</code>, planificá la migración a <strong>8.0.5</strong> o superior, y mientras tanto no extraigas archivos de terceros con 7.x.</p>",
+            "en": "<p>Between 1 and 2 December GitHub published <strong>20 advisories</strong> against <code>tar</code> (node-tar), almost all <strong>high (CVSS 4.0 7.1-7.2)</strong>: symlink escapes out of the extraction directory, newline injection in PAX headers that lets an archive overwrite paths (with <strong>RCE via npm postinstall on Windows</strong>, GHSA-mpg7), and several OOMs or deadlocks from tiny archives. Watch the detail: 19 of the 20 are patched only in <strong>8.0.0</strong> (published 28 November); the 7.x line got a single backport (7.5.24). And 8.0 breaks everything: Node 22+, no callbacks or Node streams, promises and web streams throughout, <code>Uint8Array</code> instead of <code>Buffer</code>, and no subpath exports. If you extract tarballs you do not control, run <code>npm ls tar</code>, plan the move to <strong>8.0.5</strong> or later, and until then do not extract third-party archives with 7.x.</p>",
+            "fr": "<p>Entre le 1er et le 2 décembre, GitHub a publié <strong>20 advisories</strong> contre <code>tar</code> (node-tar), presque tous <strong>high (CVSS 4.0 7.1-7.2)</strong> : évasions de symlinks hors du dossier d'extraction, injection de retours à la ligne dans les en-têtes PAX qui permet d'écraser des chemins (avec <strong>RCE via le postinstall npm sous Windows</strong>, GHSA-mpg7), et plusieurs OOM ou deadlocks avec de petites archives. Attention au détail : 19 des 20 ne sont corrigés qu'en <strong>8.0.0</strong> (publiée le 28 novembre) ; la ligne 7.x n'a reçu qu'un backport (7.5.24). Et 8.0 casse tout : Node 22+, plus de callbacks ni de streams Node, promesses et web streams partout, <code>Uint8Array</code> au lieu de <code>Buffer</code>, et plus de subpath exports. Si vous extrayez des archives que vous ne contrôlez pas, lancez <code>npm ls tar</code>, planifiez la migration vers <strong>8.0.5</strong> ou plus, et d'ici là n'extrayez pas d'archives tierces avec la 7.x.</p>"
+          },
+          "source": {
+            "url": "https://github.com/advisories/GHSA-mpg7-vg3p-wc3m",
+            "label": "github.com/advisories"
+          }
+        },
+        {
+          "id": "nextjs-16-5",
+          "tag": "release",
+          "date": "02 Dec 2026",
+          "title": {
+            "es": "Next.js 16.5: Turbopack compila 4,2x más rápido en frío, caché entre deploys y Route Handlers en Go",
+            "en": "Next.js 16.5: Turbopack compiles 4.2x faster cold, caching across deployments and Go Route Handlers",
+            "fr": "Next.js 16.5 : Turbopack compile 4,2x plus vite à froid, cache entre déploiements et Route Handlers en Go"
+          },
+          "body_html": {
+            "es": "<p>En el dashboard de Vercel, la compilación en frío bajó de 183 s a <strong>44 s</strong>, el build de producción completo de 325 s a 159 s, y el pico de memoria un <strong>38%</strong>. Las funciones con <code>'use cache: remote'</code> ahora pueden leer entradas de un deploy anterior si su código y dependencias no cambiaron, <code>next build --analyze</code> genera el reporte de bundle en el mismo build, y el garbage collector del caché de disco de Turbopack viene activado. <code>&lt;Link prefetch=&quot;navigation&quot;&gt;</code> prefetchea por link, <code>next upgrade --ci</code> arma un workflow donde un agente abre el PR de upgrade, y como experimental llegan un modo seguro para la optimización de imágenes (decoders memory-safe en sandbox) y los <strong>Route Handlers en Go</strong>: un <code>route.go</code> al lado de tus rutas TypeScript. Un golazo para tiempos de CI.</p>",
+            "en": "<p>On Vercel's dashboard, cold compilation dropped from 183 s to <strong>44 s</strong>, the full production build from 325 s to 159 s, and peak memory by <strong>38%</strong>. Functions marked <code>'use cache: remote'</code> can now read entries from a previous deployment when their code and dependencies have not changed, <code>next build --analyze</code> generates the bundle report from the same build, and Turbopack's disk-cache garbage collector is on by default. <code>&lt;Link prefetch=&quot;navigation&quot;&gt;</code> prefetches per link, <code>next upgrade --ci</code> sets up a workflow where an agent opens the upgrade PR, and experimental additions include a safe mode for image optimization (memory-safe decoders in a sandbox) and <strong>Go Route Handlers</strong>: a <code>route.go</code> next to your TypeScript routes.</p>",
+            "fr": "<p>Sur le dashboard de Vercel, la compilation à froid passe de 183 s à <strong>44 s</strong>, le build de production complet de 325 s à 159 s, et le pic mémoire baisse de <strong>38 %</strong>. Les fonctions <code>'use cache: remote'</code> peuvent lire les entrées d'un déploiement précédent si leur code et leurs dépendances n'ont pas changé, <code>next build --analyze</code> génère le rapport de bundle dans le même build, et le garbage collector du cache disque de Turbopack est activé par défaut. <code>&lt;Link prefetch=&quot;navigation&quot;&gt;</code> préfetche lien par lien, <code>next upgrade --ci</code> installe un workflow où un agent ouvre la PR de mise à jour, et en expérimental arrivent un mode sûr pour l'optimisation d'images (décodeurs memory-safe en sandbox) et les <strong>Route Handlers en Go</strong> : un <code>route.go</code> à côté de vos routes TypeScript.</p>"
+          },
+          "source": {
+            "url": "https://nextjs.org/blog/next-16-5",
+            "label": "nextjs.org"
+          }
+        },
+        {
+          "id": "actions-pull-request-target-blocked",
+          "tag": "breaking",
+          "date": "02 Dec 2026",
+          "title": {
+            "es": "GitHub Actions bloquea pull_request_target por defecto en repos públicos afectados",
+            "en": "GitHub Actions blocks pull_request_target by default in affected public repositories",
+            "fr": "GitHub Actions bloque pull_request_target par défaut dans les dépôts publics concernés"
+          },
+          "body_html": {
+            "es": "<p>Desde el <strong>2 de diciembre</strong>, los workflows disparados por <code>pull_request_target</code> en repos públicos afectados (Free, Team y Enterprise Cloud) no corren salvo que una <strong>event policy</strong> de Actions los permita explícitamente. Es el trigger que corre en el contexto del repo base, con acceso a secrets, y el vector clásico para robar tokens desde un fork. Repos privados e internos no cambian. Revisá <strong>Policy insights</strong> para ver runs bloqueados, pasá a <code>pull_request</code> donde puedas, y si de verdad lo necesitás, creá una policy acotada al archivo del workflow después de confirmar que no ejecuta código del PR con secrets.</p>",
+            "en": "<p>From <strong>2 December</strong>, workflows triggered by <code>pull_request_target</code> in affected public repositories (Free, Team and Enterprise Cloud) do not run unless a GitHub Actions <strong>event policy</strong> explicitly allows them. It is the trigger that runs in the base repository's context with access to secrets, and the classic route for stealing tokens from a fork. Private and internal repositories are unaffected. Check <strong>Policy insights</strong> for blocked runs, move to <code>pull_request</code> where you can, and if you really need it, create a policy scoped to the workflow file after confirming it does not execute PR code with secrets.</p>",
+            "fr": "<p>Depuis le <strong>2 décembre</strong>, les workflows déclenchés par <code>pull_request_target</code> dans les dépôts publics concernés (Free, Team et Enterprise Cloud) ne s'exécutent plus sauf si une <strong>event policy</strong> GitHub Actions les autorise explicitement. C'est le trigger qui s'exécute dans le contexte du dépôt de base avec accès aux secrets, et la voie classique pour voler des tokens depuis un fork. Les dépôts privés et internes ne changent pas. Consultez <strong>Policy insights</strong> pour les runs bloqués, passez à <code>pull_request</code> quand c'est possible, et si vous en avez vraiment besoin, créez une policy limitée au fichier du workflow après avoir vérifié qu'il n'exécute pas le code de la PR avec des secrets.</p>"
+          },
+          "source": {
+            "url": "https://github.blog/changelog/2026-12-02-github-actions-will-block-pull-request-target-by-default-in-affected-public-repo/",
+            "label": "github.blog/changelog"
+          }
+        },
+        {
+          "id": "aurora-postgresql-branching",
+          "tag": "beta",
+          "date": "02 Dec 2026",
+          "title": {
+            "es": "Aurora PostgreSQL suma database branching (preview): una rama aislada de producción por dev, agente o PR",
+            "en": "Aurora PostgreSQL adds database branching (preview): an isolated branch of production per developer, agent or PR",
+            "fr": "Aurora PostgreSQL ajoute le database branching (preview) : une branche isolée de la prod par dev, agent ou PR"
+          },
+          "body_html": {
+            "es": "<p>Cada rama corre en su propio compute <strong>serverless que escala a cero</strong> sobre storage <strong>copy-on-write</strong>, así que podés probar migraciones contra datos reales sin tocar producción ni hacer fila en un staging compartido. El branching en sí no cobra extra: pagás el compute serverless y los datos que cambian en la rama. Las ramas heredan cifrado, IAM, usuarios, roles y las políticas de <strong>dynamic data masking</strong>, y Aurora las borra cuando vence su TTL. Preview para Aurora PostgreSQL 17+ en Ohio, Frankfurt y Mumbai. Lo que Neon popularizó ahora es nativo en Aurora.</p>",
+            "en": "<p>Each branch runs on its own <strong>serverless compute that scales to zero</strong> over <strong>copy-on-write</strong> storage, so you can test migrations against real data without touching production or queuing for a shared staging environment. Branching itself costs nothing extra: you pay for the serverless compute and the data changed in the branch. Branches inherit encryption, IAM, users, roles and <strong>dynamic data masking</strong> policies, and Aurora deletes them when their TTL expires. Preview for Aurora PostgreSQL 17+ in Ohio, Frankfurt and Mumbai.</p>",
+            "fr": "<p>Chaque branche tourne sur son propre compute <strong>serverless qui descend à zéro</strong>, sur un stockage <strong>copy-on-write</strong> : vous testez vos migrations sur des données réelles sans toucher à la prod ni attendre un staging partagé. Le branching n'est pas facturé en soi : vous payez le compute serverless et les données modifiées dans la branche. Les branches héritent du chiffrement, d'IAM, des utilisateurs, des rôles et des politiques de <strong>dynamic data masking</strong>, et Aurora les supprime à l'expiration de leur TTL. Preview pour Aurora PostgreSQL 17+ à Ohio, Francfort et Mumbai.</p>"
+          },
+          "source": {
+            "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aurora-postgresql-branching-preview/",
+            "label": "aws.amazon.com"
+          }
+        }
+      ]
+    },
+    {
+      "id": "frameworks",
+      "name": "Frameworks & Libraries",
+      "theme": "frameworks",
+      "icon_emoji": "🧩",
+      "anchor": "trpc-11-36-sse-options",
+      "updates": [
+        {
+          "id": "trpc-11-36-sse-options",
+          "tag": "minor",
+          "date": "02 Dec 2026",
+          "title": {
+            "es": "tRPC 11.36.0: opciones de SSE por suscripción",
+            "en": "tRPC 11.36.0: per-subscription SSE options",
+            "fr": "tRPC 11.36.0 : options SSE par souscription"
+          },
+          "body_html": {
+            "es": "<p><code>@trpc/server</code> ahora deja configurar las opciones de SSE en cada suscripción en vez de solo a nivel global, útil cuando un stream necesita otro ping o timeout que el resto. Llega dos días después de la serie 11.33-11.35 que cambió la forma de tipar el router.</p>",
+            "en": "<p><code>@trpc/server</code> now lets you set SSE options on each subscription instead of only globally, handy when one stream needs a different ping or timeout from the rest. It lands two days after the 11.33-11.35 series that changed how the router is typed.</p>",
+            "fr": "<p><code>@trpc/server</code> permet maintenant de régler les options SSE sur chaque souscription au lieu du seul niveau global, pratique quand un stream a besoin d'un ping ou d'un timeout différent. Il arrive deux jours après la série 11.33-11.35 qui a changé le typage du router.</p>"
+          },
+          "source": {
+            "url": "https://github.com/trpc/trpc/releases/tag/v11.36.0",
+            "label": "github.com/trpc"
+          }
+        },
+        {
+          "id": "http-proxy-middleware-upgrade-crash",
+          "tag": "security",
+          "date": "01 Dec 2026",
+          "title": {
+            "es": "http-proxy-middleware: un Upgrade fuera de pathFilter más un RST tira tu gateway",
+            "en": "http-proxy-middleware: an Upgrade outside pathFilter plus a RST crashes your gateway",
+            "fr": "http-proxy-middleware : un Upgrade hors de pathFilter suivi d'un RST fait tomber votre gateway"
+          },
+          "body_html": {
+            "es": "<p>Con <code>ws: true</code>, un cliente sin autenticar manda un request <code>Upgrade</code> a una ruta que no matchea <code>pathFilter</code>, corta con TCP RST, y el proceso muere aunque tengas handlers de error en el proxy y en el server (<strong>high</strong>, CVE-2026-140102). Parcheado en <strong>2.0.12</strong>, <strong>3.0.11</strong> y <strong>4.2.2</strong>. Si lo usás como gateway de WebSockets en Express o Next custom server, actualizá YA.</p>",
+            "en": "<p>With <code>ws: true</code>, an unauthenticated client sends an <code>Upgrade</code> request to a path that does not match <code>pathFilter</code>, resets the TCP connection, and the process dies even with error handlers on the proxy and the server (<strong>high</strong>, CVE-2026-140102). Patched in <strong>2.0.12</strong>, <strong>3.0.11</strong> and <strong>4.2.2</strong>. If it fronts WebSockets in Express or a custom Next server, upgrade now.</p>",
+            "fr": "<p>Avec <code>ws: true</code>, un client non authentifié envoie une requête <code>Upgrade</code> vers un chemin hors de <code>pathFilter</code>, coupe la connexion par un RST TCP, et le processus meurt même avec des handlers d'erreur sur le proxy et le serveur (<strong>high</strong>, CVE-2026-140102). Corrigé en <strong>2.0.12</strong>, <strong>3.0.11</strong> et <strong>4.2.2</strong>. S'il sert de gateway WebSocket dans Express ou un serveur Next custom, mettez à jour maintenant.</p>"
+          },
+          "source": {
+            "url": "https://github.com/advisories/GHSA-hvp5-3mrg-q5hg",
+            "label": "github.com/advisories"
+          }
+        }
+      ]
+    },
+    {
+      "id": "databases",
+      "name": "Databases & Data",
+      "theme": "databases",
+      "icon_emoji": "🗄️",
+      "anchor": "aurora-data-groups",
+      "updates": [
+        {
+          "id": "aurora-data-groups",
+          "tag": "beta",
+          "date": "02 Dec 2026",
+          "title": {
+            "es": "Aurora data groups (preview): cada tenant con su propia clave KMS, restore y mudanza en segundos",
+            "en": "Aurora data groups (preview): each tenant gets its own KMS key, restore and move in seconds",
+            "fr": "Aurora data groups (preview) : chaque tenant a sa clé KMS, sa restauration et son déplacement en secondes"
+          },
+          "body_html": {
+            "es": "<p>El dilema de multi-tenancy (cluster por tenant, caro, o cluster compartido, sin control) se afloja: cada tenant es un <strong>data group</strong> dentro de un cluster compartido, cifrable con su propia clave KMS, restaurable solo desde un backup, y movible a otro cluster en segundos sin importar el tamaño ni tocar la app. Ideal para sacar a un noisy neighbor o darle cluster propio al cliente que crece. Por ahora solo con Aurora PostgreSQL <strong>19 beta 4</strong> en el RDS Database Preview Environment.</p>",
+            "en": "<p>The multi-tenancy dilemma (a cluster per tenant, expensive, or a shared cluster, with no per-tenant control) loosens: each tenant is a <strong>data group</strong> inside a shared cluster, encryptable with its own KMS key, restorable on its own from a backup, and movable to another cluster in seconds regardless of size and without app changes. Useful to evict a noisy neighbor or give a growing customer its own cluster. For now only with Aurora PostgreSQL <strong>19 beta 4</strong> in the RDS Database Preview Environment.</p>",
+            "fr": "<p>Le dilemme du multi-tenant (un cluster par tenant, cher, ou un cluster partagé, sans contrôle) se desserre : chaque tenant est un <strong>data group</strong> dans un cluster partagé, chiffrable avec sa propre clé KMS, restaurable seul depuis une sauvegarde, et déplaçable vers un autre cluster en quelques secondes quelle que soit sa taille, sans changer l'app. Pratique pour isoler un noisy neighbor ou donner un cluster dédié à un client qui grandit. Pour l'instant uniquement avec Aurora PostgreSQL <strong>19 beta 4</strong> dans le RDS Database Preview Environment.</p>"
+          },
+          "source": {
+            "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-aurora-data-groups/",
+            "label": "aws.amazon.com"
+          }
+        },
+        {
+          "id": "athena-duckdb",
+          "tag": "beta",
+          "date": "01 Dec 2026",
+          "title": {
+            "es": "Athena powered by DuckDB (preview): hasta 2x más rápido, hasta 50% más barato y resultados en Arrow",
+            "en": "Athena powered by DuckDB (preview): up to 2x faster, up to 50% cheaper, and results over Arrow",
+            "fr": "Athena powered by DuckDB (preview) : jusqu'à 2x plus rapide, 50 % moins cher et résultats en Arrow"
+          },
+          "body_html": {
+            "es": "<p>AWS mete DuckDB como motor de Athena: frente a Athena v3 promete hasta <strong>2x de velocidad</strong> y hasta <strong>50% menos costo</strong> en datasets grandes, distribuyendo una query en muchos nodos. Suma una API de streaming y driver <strong>ADBC</strong> sobre Apache Arrow, soporte de tablas <strong>Iceberg v3</strong>, y una extensión de DuckDB para prototipar SQL en tu laptop y ejecutarlo después en Athena. El mismo día salió la extensión de Redshift para DuckDB: DuckDB se está volviendo el cliente local de los warehouses de AWS.</p>",
+            "en": "<p>AWS puts DuckDB in as Athena's engine: against Athena v3 it promises up to <strong>2x the speed</strong> and up to <strong>50% lower cost</strong> on large datasets, spreading one query across many nodes. It adds a streaming API and an <strong>ADBC</strong> driver over Apache Arrow, <strong>Iceberg v3</strong> table support, and a DuckDB extension to prototype SQL on your laptop and then run it on Athena. A Redshift extension for DuckDB shipped the same day: DuckDB is becoming the local client for AWS's warehouses.</p>",
+            "fr": "<p>AWS fait de DuckDB le moteur d'Athena : face à Athena v3, il promet jusqu'à <strong>2x plus de vitesse</strong> et jusqu'à <strong>50 % de coût en moins</strong> sur les gros jeux de données, en répartissant une requête sur de nombreux nœuds. S'y ajoutent une API de streaming et un driver <strong>ADBC</strong> sur Apache Arrow, le support des tables <strong>Iceberg v3</strong>, et une extension DuckDB pour prototyper du SQL en local puis l'exécuter sur Athena. Une extension Redshift pour DuckDB est sortie le même jour.</p>"
+          },
+          "source": {
+            "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-athena-now-powered-by-duckdb",
+            "label": "aws.amazon.com"
+          }
+        },
+        {
+          "id": "aurora-postgresql-s3-tables",
+          "tag": "beta",
+          "date": "02 Dec 2026",
+          "title": {
+            "es": "Aurora PostgreSQL replica a S3 Tables en Iceberg sin pipelines (preview)",
+            "en": "Aurora PostgreSQL replicates to S3 Tables as Iceberg with no pipelines (preview)",
+            "fr": "Aurora PostgreSQL réplique vers S3 Tables en Iceberg sans pipeline (preview)"
+          },
+          "body_html": {
+            "es": "<p>Elegís cluster, bucket de S3 Tables y tablas, y Aurora replica inserts, updates, deletes y cambios de schema como tablas <strong>Apache Iceberg</strong> en minutos. Podés filtrar columnas en origen para dejar afuera PII. Disponible para Aurora PostgreSQL 16.4+, 17.4+ y 18.3+, provisioned y Serverless. Menos CDC casero con Debezium para el caso típico de analytics sobre datos operacionales.</p>",
+            "en": "<p>You pick the cluster, the S3 Tables bucket and the tables, and Aurora replicates inserts, updates, deletes and schema changes as <strong>Apache Iceberg</strong> tables within minutes. You can filter columns at the source to keep PII out. Available for Aurora PostgreSQL 16.4+, 17.4+ and 18.3+, provisioned and Serverless. Less homemade Debezium CDC for the usual analytics-on-operational-data case.</p>",
+            "fr": "<p>Vous choisissez le cluster, le bucket S3 Tables et les tables, et Aurora réplique inserts, updates, deletes et changements de schéma en tables <strong>Apache Iceberg</strong> en quelques minutes. Vous pouvez filtrer des colonnes à la source pour exclure les PII. Disponible pour Aurora PostgreSQL 16.4+, 17.4+ et 18.3+, provisionné et Serverless. Moins de CDC maison avec Debezium pour l'analytics sur données opérationnelles.</p>"
+          },
+          "source": {
+            "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aurora-postgresql-s3-tables-preview/",
+            "label": "aws.amazon.com"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cloud",
+      "name": "Cloud & DevOps",
+      "theme": "cloud",
+      "icon_emoji": "☁️",
+      "anchor": "iam-agent-workload-identity",
+      "updates": [
+        {
+          "id": "iam-agent-workload-identity",
+          "tag": "beta",
+          "date": "01 Dec 2026",
+          "title": {
+            "es": "IAM y EKS: identidad verificable SPIFFE para cada agente y workload (preview)",
+            "en": "IAM and EKS: verifiable SPIFFE identity for every agent and workload (preview)",
+            "fr": "IAM et EKS : une identité SPIFFE vérifiable pour chaque agent et workload (preview)"
+          },
+          "body_html": {
+            "es": "<p>El rol de IAM sigue diciendo qué podés hacer; la nueva <strong>identidad</strong> dice qué agente o workload hizo cada request, se referencia en policies y aparece en CloudTrail. Es compatible con <strong>SPIFFE</strong>, AWS la emite solo después de verificar el workload, y entrega JWTs y certificados X.509 de vida corta que se renuevan solos, usables para mTLS entre servicios y contra tus APIs sin secrets guardados. En EKS llega vía Pod Identity, sin costo extra. Si venías montando SPIRE a mano, mirá esto antes de seguir.</p>",
+            "en": "<p>The IAM role still says what a caller can do; the new <strong>identity</strong> says which agent or workload made each request, can be referenced in policies and shows up in CloudTrail. It is <strong>SPIFFE</strong> compliant, AWS issues it only after verifying the workload, and it delivers short-lived JWTs and X.509 certificates that renew automatically, usable for mTLS between services and against your own APIs with no stored secrets. On EKS it arrives through Pod Identity at no extra charge. If you were running SPIRE by hand, look at this first.</p>",
+            "fr": "<p>Le rôle IAM dit toujours ce qu'un appelant peut faire ; la nouvelle <strong>identité</strong> dit quel agent ou workload a fait chaque requête, se référence dans les policies et apparaît dans CloudTrail. Elle est conforme à <strong>SPIFFE</strong>, AWS ne l'émet qu'après avoir vérifié le workload, et elle fournit des JWT et certificats X.509 de courte durée renouvelés automatiquement, utilisables pour le mTLS entre services et vers vos API sans secret stocké. Sur EKS, elle passe par Pod Identity, sans surcoût. Si vous gérez SPIRE à la main, regardez ceci d'abord.</p>"
+          },
+          "source": {
+            "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-iam-agent-workload-identity/",
+            "label": "aws.amazon.com"
+          }
+        },
+        {
+          "id": "aws-credential-daemon",
+          "tag": "beta",
+          "date": "01 Dec 2026",
+          "title": {
+            "es": "AWS Credential Daemon (credsd): chau credenciales en texto plano en ~/.aws",
+            "en": "AWS Credential Daemon (credsd): goodbye plaintext credentials in ~/.aws",
+            "fr": "AWS Credential Daemon (credsd) : adieu les identifiants en clair dans ~/.aws"
+          },
+          "body_html": {
+            "es": "<p>Daemon open source que sella credenciales de AWS y secrets de terceros bajo una clave del keystore del hardware, en vez de dejarlos en archivos en disco. El AWS CLI (en preview) puede guardarlas ahí y el daemon renueva sesiones en segundo plano y entrega credenciales temporales con <strong>policies de scope-down</strong> por caller, con log local de cada emisión. Pensado también para agentes en sandbox, que piden credenciales por nombre sin verlas en su entorno. Preview en macOS y Linux.</p>",
+            "en": "<p>An open-source daemon that seals AWS credentials and third-party secrets under a hardware-backed keystore key instead of leaving them in files on disk. The AWS CLI (in preview) can store them there while the daemon refreshes sessions in the background and vends temporary credentials with per-caller <strong>scope-down policies</strong>, plus a local log of every issuance. It also targets sandboxed agents, which fetch credentials by name without ever seeing them in their environment. Preview on macOS and Linux.</p>",
+            "fr": "<p>Un daemon open source qui scelle les identifiants AWS et les secrets tiers sous une clé du keystore matériel au lieu de les laisser dans des fichiers sur disque. L'AWS CLI (en preview) peut les y stocker ; le daemon rafraîchit les sessions en arrière-plan et délivre des identifiants temporaires avec des <strong>policies de scope-down</strong> par appelant, et un journal local de chaque émission. Il vise aussi les agents en sandbox, qui demandent des identifiants par nom sans les voir dans leur environnement. Preview sur macOS et Linux.</p>"
+          },
+          "source": {
+            "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-credential-daemon/",
+            "label": "aws.amazon.com"
+          }
+        },
+        {
+          "id": "aws-continuum-supply-chain",
+          "tag": "beta",
+          "date": "01 Dec 2026",
+          "title": {
+            "es": "AWS Continuum for software supply chain: bloquea paquetes y MCP servers maliciosos antes del install",
+            "en": "AWS Continuum for software supply chain: blocks malicious packages and MCP servers before install",
+            "fr": "AWS Continuum for software supply chain : bloque paquets et serveurs MCP malveillants avant l'installation"
+          },
+          "body_html": {
+            "es": "<p>En preview pública, chequea paquetes open source y MCP servers antes de instalarlos en workstations, pipelines y agentes de código, con una block list mantenida por detección de comportamiento (Amazon Inspector aportó más de 195.000 reportes a la base de OpenSSF). Suma imágenes de runtime mínimas para Node.js, Python, Java y Go sobre Amazon Linux 2027, en preview cerrada.</p>",
+            "en": "<p>In public preview, it checks open-source packages and MCP servers before they are installed on workstations, pipelines and coding agents, using a block list kept current by behavioral detection (Amazon Inspector has contributed over 195,000 reports to the OpenSSF database). It also offers minimal runtime images for Node.js, Python, Java and Go on Amazon Linux 2027, in gated preview.</p>",
+            "fr": "<p>En preview publique, il vérifie les paquets open source et les serveurs MCP avant leur installation sur les postes, pipelines et agents de code, avec une liste de blocage tenue à jour par détection comportementale (Amazon Inspector a fourni plus de 195 000 rapports à la base OpenSSF). Il propose aussi des images runtime minimales pour Node.js, Python, Java et Go sur Amazon Linux 2027, en preview fermée.</p>"
+          },
+          "source": {
+            "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/continuum-software-supply-chain-preview/",
+            "label": "aws.amazon.com"
+          }
+        }
+      ]
+    },
+    {
+      "id": "architecture",
+      "name": "Architecture & Best Practices",
+      "theme": "architecture",
+      "icon_emoji": "🏗️",
+      "anchor": "optimizely-third-party-js-malware",
+      "updates": [
+        {
+          "id": "optimizely-third-party-js-malware",
+          "tag": "notable",
+          "date": "01 Dec 2026",
+          "title": {
+            "es": "InfoQ: JavaScript comprometido de Optimizely Web Experimentation sirvió malware en sitios de grandes empresas",
+            "en": "InfoQ: compromised JavaScript from Optimizely Web Experimentation served malware on large companies' sites",
+            "fr": "InfoQ : du JavaScript compromis d'Optimizely Web Experimentation a servi un malware sur des sites de grandes entreprises"
+          },
+          "body_html": {
+            "es": "<p>Atacantes comprometieron el JavaScript que entrega Optimizely Web Experimentation, y organizaciones muy grandes terminaron distribuyendo malware a sus visitantes sin enterarse. La lección de arquitectura es vieja pero vuelve: un script de terceros cargado en runtime es código de producción que no pasa por tu review. Inventariá esos scripts, usá CSP estricta y considerá servir los críticos desde tu origen con Subresource Integrity.</p>",
+            "en": "<p>Attackers compromised the JavaScript delivered by Optimizely Web Experimentation, and some very large organizations ended up distributing malware to their visitors without knowing it. The architecture lesson is old but keeps coming back: a third-party script loaded at runtime is production code that never goes through your review. Inventory those scripts, use a strict CSP, and consider serving the critical ones from your own origin with Subresource Integrity.</p>",
+            "fr": "<p>Des attaquants ont compromis le JavaScript fourni par Optimizely Web Experimentation, et de très grandes organisations ont distribué un malware à leurs visiteurs sans le savoir. La leçon d'architecture est ancienne mais revient : un script tiers chargé à l'exécution est du code de production qui ne passe jamais par votre revue. Inventoriez ces scripts, appliquez une CSP stricte et servez les scripts critiques depuis votre origine avec Subresource Integrity.</p>"
+          },
+          "source": {
+            "url": "https://www.infoq.com/news/2026/12/optimizely-malware-attack/",
+            "label": "infoq.com"
+          }
+        },
+        {
+          "id": "e2e-agentic-testing",
+          "tag": "minor",
+          "date": "02 Dec 2026",
+          "title": {
+            "es": "InfoQ: e2e 0.23, el framework de testing agéntico ex TesterArmy, corre pasos con tu suscripción de Claude Code o Codex",
+            "en": "InfoQ: e2e 0.23, the agentic testing framework formerly TesterArmy, runs steps on your Claude Code or Codex subscription",
+            "fr": "InfoQ : e2e 0.23, le framework de test agentique ex-TesterArmy, exécute des étapes via votre abonnement Claude Code ou Codex"
+          },
+          "body_html": {
+            "es": "<p>e2e, framework open source de testing agéntico que antes se llamaba TesterArmy, sacó la 0.23: los pasos de test los ejecuta un agente usando las suscripciones existentes de Claude Code o Codex. Vale mirarlo como complemento de tus E2E determinísticos, no como reemplazo: un paso que interpreta un agente no te da el mismo resultado dos veces.</p>",
+            "en": "<p>e2e, an open-source agentic testing framework formerly called TesterArmy, shipped 0.23: test steps are executed by an agent using existing Claude Code or Codex subscriptions. Worth a look as a complement to your deterministic E2E suite, not a replacement: a step an agent interprets does not give the same result twice.</p>",
+            "fr": "<p>e2e, framework open source de test agentique autrefois nommé TesterArmy, publie la 0.23 : les étapes de test sont exécutées par un agent via les abonnements Claude Code ou Codex existants. À considérer comme complément de vos E2E déterministes, pas comme remplacement : une étape interprétée par un agent ne donne pas deux fois le même résultat.</p>"
+          },
+          "source": {
+            "url": "https://www.infoq.com/news/2026/12/e2e-agent-tests/",
+            "label": "infoq.com"
+          }
+        }
+      ]
+    },
+    {
+      "id": "security",
+      "name": "Security",
+      "theme": "security",
+      "icon_emoji": "🔒",
+      "anchor": "otel-collector-zstd-oom",
+      "updates": [
+        {
+          "id": "otel-collector-zstd-oom",
+          "tag": "security",
+          "date": "02 Dec 2026",
+          "title": {
+            "es": "OpenTelemetry Collector: un request zstd de 10 bytes reserva medio GiB, sin autenticación en gRPC",
+            "en": "OpenTelemetry Collector: a 10-byte zstd request allocates half a GiB, with no authentication on gRPC",
+            "fr": "OpenTelemetry Collector : une requête zstd de 10 octets alloue un demi-Gio, sans authentification en gRPC"
+          },
+          "body_html": {
+            "es": "<p>Los receivers OTLP/HTTP y OTLP/gRPC decodifican zstd sin limitar la ventana del decoder, que el emisor declara en un byte del header: unos <strong>10 bytes</strong> hacen que el collector reserve ~<strong>0,5 GiB</strong>, y repetirlo lo tira por OOM (<strong>high</strong>). En gRPC no hace falta credencial aunque tengas auth configurada en el receiver. Fix en <code>confighttp</code>/<code>configgrpc</code> <strong>1.71.0</strong>: actualizá tu distribución del collector, sobre todo si el endpoint OTLP está expuesto.</p>",
+            "en": "<p>The OTLP/HTTP and OTLP/gRPC receivers decode zstd without limiting the decoder window, which the sender declares in one header byte: about <strong>10 bytes</strong> make the collector allocate ~<strong>0.5 GiB</strong>, and repeating it crashes it with OOM (<strong>high</strong>). On gRPC no credentials are needed even with receiver authentication configured. Fixed in <code>confighttp</code>/<code>configgrpc</code> <strong>1.71.0</strong>: update your collector distribution, especially if the OTLP endpoint is exposed.</p>",
+            "fr": "<p>Les receivers OTLP/HTTP et OTLP/gRPC décodent le zstd sans limiter la fenêtre du décodeur, que l'émetteur déclare dans un octet d'en-tête : environ <strong>10 octets</strong> font allouer ~<strong>0,5 Gio</strong> au collector, et la répétition le fait tomber en OOM (<strong>high</strong>). En gRPC, aucun identifiant n'est nécessaire même avec l'authentification du receiver configurée. Corrigé dans <code>confighttp</code>/<code>configgrpc</code> <strong>1.71.0</strong> : mettez à jour votre distribution du collector, surtout si l'endpoint OTLP est exposé.</p>"
+          },
+          "source": {
+            "url": "https://github.com/advisories/GHSA-vf52-ppm4-c35w",
+            "label": "github.com/advisories"
+          }
+        },
+        {
+          "id": "openssl-dec-2026-release",
+          "tag": "security",
+          "date": "01 Dec 2026",
+          "title": {
+            "es": "OpenSSL 4.1.1, 4.0.4 y 3.5.10: cuatro CVEs, tres moderados solo en la rama 4.x",
+            "en": "OpenSSL 4.1.1, 4.0.4 and 3.5.10: four CVEs, three moderate ones only in the 4.x line",
+            "fr": "OpenSSL 4.1.1, 4.0.4 et 3.5.10 : quatre CVE, dont trois modérées uniquement sur la ligne 4.x"
+          },
+          "body_html": {
+            "es": "<p>Los moderados afectan solo 4.0 y 4.1: un bypass de la verificación del nombre de servidor con <strong>ECH</strong> después de un HelloRetryRequest, un buffer de transcript que crece sin límite con ClientHellos repetidos (aunque no uses ECH), y un heap overflow al re-encodear ASN.1 de más de 4 GiB. El cuarto, <strong>low</strong>, llega hasta 3.0: AES-SIV ignoraba el AAD pasado después del plaintext. Si tu imagen base o tu runtime linkea OpenSSL 4.x, actualizá; en 3.x el riesgo es bajo.</p>",
+            "en": "<p>The moderate ones affect only 4.0 and 4.1: a server-name verification bypass with <strong>ECH</strong> after a HelloRetryRequest, a transcript buffer that grows without limit on repeated ClientHellos (even without ECH), and a heap overflow when re-encoding ASN.1 items over 4 GiB. The fourth, <strong>low</strong>, reaches back to 3.0: AES-SIV ignored AAD passed after the plaintext. If your base image or runtime links OpenSSL 4.x, update; on 3.x the risk is low.</p>",
+            "fr": "<p>Les modérées touchent seulement 4.0 et 4.1 : un contournement de la vérification du nom de serveur avec <strong>ECH</strong> après un HelloRetryRequest, un buffer de transcript qui grandit sans limite avec des ClientHello répétés (même sans ECH), et un heap overflow en ré-encodant de l'ASN.1 de plus de 4 Gio. La quatrième, <strong>low</strong>, remonte jusqu'à 3.0 : AES-SIV ignorait l'AAD passé après le plaintext. Si votre image de base ou votre runtime utilise OpenSSL 4.x, mettez à jour ; en 3.x le risque est faible.</p>"
+          },
+          "source": {
+            "url": "https://openssl-library.org/news/vulnerabilities/",
+            "label": "openssl-library.org"
+          }
+        },
+        {
+          "id": "websocket-driver-memory",
+          "tag": "security",
+          "date": "03 Dec 2026",
+          "title": {
+            "es": "websocket-driver: tres formas de inflar la memoria del server sin autenticar, fix en 0.8.2",
+            "en": "websocket-driver: three unauthenticated ways to balloon server memory, fixed in 0.8.2",
+            "fr": "websocket-driver : trois façons non authentifiées de gonfler la mémoire du serveur, corrigé en 0.8.2"
+          },
+          "body_html": {
+            "es": "<p>La librería debajo de <code>faye-websocket</code> sumó tres advisories <strong>high</strong> entre el 1 y el 3 de diciembre: fragmentos de largo cero sin fin, datos que siguen llegando después de un close frame, y fragmentos chicos que retienen buffers grandes de TCP. Los dos primeros se arreglan en 0.8.1, el tercero en <strong>0.8.2</strong>, que es el target. Viene transitivo en más lugares de los que pensás: <code>npm ls websocket-driver</code>.</p>",
+            "en": "<p>The library under <code>faye-websocket</code> picked up three <strong>high</strong> advisories between 1 and 3 December: endless zero-length fragments, data that keeps arriving after a close frame, and small fragments that pin large TCP buffers. The first two are fixed in 0.8.1, the third in <strong>0.8.2</strong>, which is the target. It arrives transitively in more places than you think: <code>npm ls websocket-driver</code>.</p>",
+            "fr": "<p>La bibliothèque sous <code>faye-websocket</code> a reçu trois advisories <strong>high</strong> entre le 1er et le 3 décembre : fragments de longueur nulle sans fin, données qui continuent après une close frame, et petits fragments qui retiennent de gros buffers TCP. Les deux premiers sont corrigés en 0.8.1, le troisième en <strong>0.8.2</strong>, qui est la cible. Elle arrive en transitif plus souvent qu'on ne le croit : <code>npm ls websocket-driver</code>.</p>"
+          },
+          "source": {
+            "url": "https://github.com/advisories/GHSA-j7r2-xppq-m353",
+            "label": "github.com/advisories"
+          }
+        },
+        {
+          "id": "mongoose-6-bsontype-cast",
+          "tag": "security",
+          "date": "03 Dec 2026",
+          "title": {
+            "es": "Mongoose 6: un objeto con _bsontype falso pasa el cast de ObjectId y filtra bytes de otro comando",
+            "en": "Mongoose 6: an object with a forged _bsontype passes the ObjectId cast and leaks bytes from another command",
+            "fr": "Mongoose 6 : un objet avec un _bsontype forgé passe le cast ObjectId et fuit des octets d'une autre commande"
+          },
+          "body_html": {
+            "es": "<p>De 6.3.5 a 6.13.12, Mongoose decide si algo es BSON mirando solo <code>_bsontype</code>, así que un objeto plano desde el body, cookies o query string de Express 4 pasa el cast; bson 4.x no escribe los bytes del id pero avanza 12, y a MongoDB le llega lo que dejó el comando anterior en ese offset. Severidad <strong>low</strong>, pero es una fuga de datos entre requests: fix en <strong>6.13.13</strong>, o mejor, salí de la v6.</p>",
+            "en": "<p>From 6.3.5 to 6.13.12, Mongoose decides whether a value is BSON by checking only <code>_bsontype</code>, so a plain object from a request body, cookies or an Express 4 query string passes the cast; bson 4.x writes no id bytes but still advances 12, and MongoDB receives whatever the previous command left at that offset. Rated <strong>low</strong>, but it is a cross-request data leak: fixed in <strong>6.13.13</strong>, or better, get off v6.</p>",
+            "fr": "<p>De 6.3.5 à 6.13.12, Mongoose décide si une valeur est du BSON en ne regardant que <code>_bsontype</code> : un objet simple venant du body, des cookies ou d'une query string Express 4 passe le cast ; bson 4.x n'écrit pas les octets de l'id mais avance de 12, et MongoDB reçoit ce que la commande précédente a laissé à cet offset. Noté <strong>low</strong>, mais c'est une fuite de données entre requêtes : corrigé en <strong>6.13.13</strong>, ou mieux, quittez la v6.</p>"
+          },
+          "source": {
+            "url": "https://github.com/advisories/GHSA-rxm2-55pg-68q6",
+            "label": "github.com/advisories"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fullstack",
+      "name": "Fullstack",
+      "theme": "fullstack",
+      "icon_emoji": "🔗",
+      "anchor": "convex-auth-otp-bruteforce",
+      "updates": [
+        {
+          "id": "convex-auth-otp-bruteforce",
+          "tag": "security",
+          "date": "02 Dec 2026",
+          "title": {
+            "es": "Convex Auth: el rate limit del sign-in se podía saltear y los códigos OTP cortos se adivinaban por fuerza bruta",
+            "en": "Convex Auth: the sign-in rate limit could be bypassed and short OTP codes brute-forced",
+            "fr": "Convex Auth : la limite de débit du sign-in pouvait être contournée et les codes OTP courts devinés par force brute"
+          },
+          "body_html": {
+            "es": "<p>Las apps con proveedor de OTP por email o teléfono le daban a un caller sin autenticar intentos ilimitados para adivinar el código (<strong>high</strong>). El riesgo real depende del largo: los códigos numéricos de menos de 8 dígitos caen por fuerza bruta dentro de su vida útil. Actualizá <code>@convex-dev/auth</code> a <strong>0.0.95</strong>; no requiere cambios de código.</p>",
+            "en": "<p>Apps with an email or phone OTP provider gave an unauthenticated caller unlimited attempts at guessing the verification code (<strong>high</strong>). Real exposure depends on length: numeric codes under 8 digits can be brute-forced within their lifetime. Upgrade <code>@convex-dev/auth</code> to <strong>0.0.95</strong>; no code changes needed.</p>",
+            "fr": "<p>Les apps avec un fournisseur OTP par email ou téléphone laissaient un appelant non authentifié tenter le code sans limite (<strong>high</strong>). L'exposition dépend de la longueur : les codes numériques de moins de 8 chiffres tombent par force brute pendant leur durée de vie. Passez <code>@convex-dev/auth</code> en <strong>0.0.95</strong> ; aucun changement de code requis.</p>"
+          },
+          "source": {
+            "url": "https://github.com/advisories/GHSA-c3rg-jwq9-3233",
+            "label": "github.com/advisories"
+          }
+        }
+      ]
+    }
+  ]
+}

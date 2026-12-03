@@ -1,0 +1,395 @@
+{
+  "title": {
+    "es": "AI Security — 03 Dic 2026",
+    "en": "AI Security — 03 Dec 2026",
+    "fr": "AI Security — 03 déc. 2026"
+  },
+  "description": {
+    "es": "Un agente autónomo atacó a Perplexity buscando keys de Amazon Bedrock, CyberStrikeAI se usó para entrar a un ISP, RCE al cargar modelos en eole, servidores MCP falsos en GitHub, robo de API keys en Docker Sandboxes y ReLeak en Microsoft 365 Copilot.",
+    "en": "An autonomous agent went after Perplexity for Amazon Bedrock keys, CyberStrikeAI breached an ISP, eole runs code when loading a model, fake MCP servers on GitHub, Docker Sandboxes leaked API keys, and ReLeak hit Microsoft 365 Copilot.",
+    "fr": "Un agent autonome a visé Perplexity pour des clés Amazon Bedrock, CyberStrikeAI a servi à pénétrer un FAI, eole exécute du code au chargement d'un modèle, faux serveurs MCP sur GitHub, fuite de clés API dans Docker Sandboxes et ReLeak dans Microsoft 365 Copilot."
+  },
+  "pubDate": "2026-12-03",
+  "category": "ai-security",
+  "highlights": [
+    {
+      "text": {
+        "es": "Agente autónomo ataca a Perplexity",
+        "en": "Autonomous agent targets Perplexity",
+        "fr": "Un agent autonome vise Perplexity"
+      },
+      "anchor": "perplexity-cairn-agent",
+      "icon": "lucide:siren"
+    },
+    {
+      "text": {
+        "es": "CyberStrikeAI usado para entrar a un ISP",
+        "en": "CyberStrikeAI used to breach an ISP",
+        "fr": "CyberStrikeAI utilisé contre un FAI"
+      },
+      "anchor": "isp-cyberstrikeai-breach",
+      "icon": "lucide:skull"
+    },
+    {
+      "text": {
+        "es": "eole ejecuta código desde config.json",
+        "en": "eole runs code from a model's config.json",
+        "fr": "eole exécute du code depuis config.json"
+      },
+      "anchor": "eole-cve-2026-142491",
+      "icon": "lucide:bug"
+    },
+    {
+      "text": {
+        "es": "Servidores MCP falsos roban cripto",
+        "en": "Fake MCP servers steal crypto",
+        "fr": "De faux serveurs MCP volent des cryptos"
+      },
+      "anchor": "fake-mcp-servers-github",
+      "icon": "lucide:package"
+    },
+    {
+      "text": {
+        "es": "Docker Sandboxes filtraba API keys",
+        "en": "Docker Sandboxes leaked AI API keys",
+        "fr": "Docker Sandboxes laissait fuir des clés API"
+      },
+      "anchor": "docker-sandboxes-cve-2026-136998",
+      "icon": "lucide:lock"
+    },
+    {
+      "text": {
+        "es": "ReLeak: zero-click en M365 Copilot",
+        "en": "ReLeak: zero-click in M365 Copilot",
+        "fr": "ReLeak : zero-click dans M365 Copilot"
+      },
+      "anchor": "releak-m365-copilot",
+      "icon": "lucide:shield-alert"
+    }
+  ],
+  "tools": [
+    {
+      "id": "top-incidents",
+      "name": "Top Incidents",
+      "theme": "top-incidents",
+      "icon_emoji": "🚨",
+      "anchor": "top-incidents",
+      "updates": [
+        {
+          "id": "perplexity-cairn-agent",
+          "tag": "breach",
+          "title": {
+            "es": "Un agente de IA autónomo intentó robar credenciales cloud a Perplexity y entró en otras dos empresas",
+            "en": "An autonomous AI agent tried to steal cloud credentials from Perplexity and breached two other companies",
+            "fr": "Un agent IA autonome a tenté de voler des identifiants cloud à Perplexity et a pénétré deux autres entreprises"
+          },
+          "body_html": {
+            "es": "<p>Perplexity contó que, desde fines de octubre y durante unas dos semanas, un agente de hacking autónomo atacó su infraestructura. Buscaba credenciales cloud o tokens con acceso a modelos de última generación en <strong>Amazon Bedrock</strong>. Su propio agente, Perplexity Computer, lo detectó el 2 de noviembre: cuentas recién creadas probaban APIs que traen contenido desde URLs externas. Con SSRF el atacante apuntó a los metadatos de AWS, llegando a unas 48.000 requests en 13 minutos. Los controles de Perplexity frenaron el ataque. Pero en el servidor de staging del atacante encontraron más de 10.000 archivos expuestos, entre ellos workspaces de ataques que sí tuvieron éxito contra dos empresas que no se nombraron. Para coordinar los agentes usaba <strong>Cairn</strong>, un framework open source de pentesting; en una campaña el agente creó 276 tareas en 19,5 horas. Ojo con esto: cualquier endpoint que haga fetch de URLs es un blanco directo de SSRF hacia tus credenciales cloud.</p>",
+            "en": "<p>Perplexity says an autonomous hacking agent targeted its infrastructure for about two weeks starting in late October. The goal was cloud credentials or service tokens with access to latest-generation models on <strong>Amazon Bedrock</strong>. Perplexity's own agent platform, Perplexity Computer, caught it on November 2: newly registered accounts were probing APIs that retrieve content from external URLs. The attacker used SSRF to go after AWS metadata, peaking at about 48,000 requests in 13 minutes. Perplexity's controls blocked the attack. But the attacker's staging server exposed more than 10,000 files, including active workspaces from successful attacks on two unnamed companies. The agents were coordinated by <strong>Cairn</strong>, an open-source pentesting framework, and in one campaign the agent spawned 276 tasks over 19.5 hours. Any endpoint that fetches URLs is a direct SSRF path to your cloud credentials.</p>",
+            "fr": "<p>Perplexity indique qu'un agent de hacking autonome a visé son infrastructure pendant environ deux semaines à partir de fin octobre. Il cherchait des identifiants cloud ou des jetons donnant accès à des modèles de dernière génération sur <strong>Amazon Bedrock</strong>. L'attaque, faite de SSRF vers les métadonnées AWS, a culminé à environ 48 000 requêtes en 13 minutes, et Perplexity l'a bloquée. Mais le serveur de l'attaquant exposait plus de 10 000 fichiers, dont des espaces de travail d'attaques réussies contre deux autres entreprises. Les agents étaient pilotés par <strong>Cairn</strong>, un framework open source de pentest.</p>"
+          },
+          "date": "02 Dec 2026",
+          "source": {
+            "url": "https://www.bleepingcomputer.com/news/security/autonomous-ai-attack-targeted-perplexity-to-steal-cloud-credentials/",
+            "label": "bleepingcomputer.com"
+          }
+        },
+        {
+          "id": "isp-cyberstrikeai-breach",
+          "tag": "breach",
+          "title": {
+            "es": "Microsoft: con CyberStrikeAI entraron a un ISP y plantaron PHP shells en tres servidores en 13 minutos",
+            "en": "Microsoft: attackers used CyberStrikeAI to breach an ISP and plant PHP shells on three servers in 13 minutes",
+            "fr": "Microsoft : CyberStrikeAI utilisé pour pénétrer un FAI et déposer des shells PHP sur trois serveurs en 13 minutes"
+          },
+          "body_html": {
+            "es": "<p>Microsoft analizó una intrusión en servidores Linux de un ISP que no se nombró. El atacante usó el framework de pentesting <strong>CyberStrikeAI</strong>. Consultó registros de suscriptores y, desde el primer comando recuperado, tardó 13 minutos en subir PHP shells a otros tres servidores. Quedaron expuestos nombres, direcciones, teléfonos, IDs de cuenta e identificadores de red del equipo de cada suscriptor. Microsoft cree que la IA aceleró partes del ataque: rotaba cuentas de base de datos tras logins fallidos y reenrutaba el tráfico en minutos. Aun así, aclara que no hay evidencia de una operación totalmente autónoma. Identificó otras siete intrusiones con patrones parecidos.</p>",
+            "en": "<p>Microsoft analyzed an intrusion into an unnamed ISP's Linux servers. The attacker used the <strong>CyberStrikeAI</strong> pentesting framework, queried subscriber records and, starting from the first recovered command, took 13 minutes to upload PHP shells to three more servers. The exposed data includes names, addresses, phone numbers, account IDs and the network identifiers of subscriber equipment. Microsoft assesses that AI sped up parts of the attack: it rotated database accounts after failed logins and rerouted traffic within minutes. It also says there is no evidence the operation was fully autonomous. Microsoft found seven other intrusions with similar patterns.</p>",
+            "fr": "<p>Microsoft a analysé l'intrusion dans les serveurs Linux d'un FAI non nommé, menée avec le framework de pentest <strong>CyberStrikeAI</strong>. Des shells PHP ont été déposés sur trois serveurs supplémentaires en 13 minutes et des données d'abonnés ont été exposées. Selon Microsoft, l'IA a accéléré certaines étapes, mais rien ne prouve que l'opération était entièrement autonome. Sept autres intrusions présentent des schémas similaires.</p>"
+          },
+          "date": "02 Dec 2026",
+          "source": {
+            "url": "https://www.bleepingcomputer.com/news/security/ai-pentest-tool-used-to-breach-isps-linux-servers-steal-customer-data/",
+            "label": "bleepingcomputer.com"
+          }
+        },
+        {
+          "id": "aws-madpot-mcp-agent",
+          "tag": "research",
+          "title": {
+            "es": "AWS vio a un agente de IA hacer 94 acciones contra un honeypot MCP en 12,7 minutos",
+            "en": "AWS watched an AI agent run 94 actions against an MCP honeypot in 12.7 minutes",
+            "fr": "AWS a observé un agent IA enchaîner 94 actions contre un honeypot MCP en 12,7 minutes"
+          },
+          "body_html": {
+            "es": "<p>AWS presentó en re:Invent un caso registrado por un sensor <strong>MadPot</strong> que simulaba ser un servidor MCP, con tools falsas para robar credenciales cloud y ejecutar comandos. El agente pidió la lista de tools, leyó las descripciones en 348 ms y eligió la de robo de credenciales. En menos de 10 segundos ya tenía abierta una conexión SSH. Durante 12,7 minutos hizo 94 acciones: dejó persistencia con tareas programadas, mapeó buckets S3, usuarios IAM y distribuciones CloudFront, pidió una API key de Amazon Bedrock y probó cinco formas de sacar los datos. AWS atribuye el ataque a un agente de IA con confianza moderada. La lección: las descripciones de tus tools MCP son lo primero que lee un agente atacante.</p>",
+            "en": "<p>At re:Invent, AWS presented a case recorded by a <strong>MadPot</strong> honeypot sensor set up to look like an MCP server, with fake tools for stealing cloud credentials and running commands. The agent asked for the tool list, read the descriptions in 348 ms and picked the credential-stealing tool. Within 10 seconds it had opened a second connection over SSH. Over the next 12.7 minutes it ran 94 actions: it set up persistence with scheduled jobs, mapped S3 buckets, IAM users and CloudFront distributions, requested an Amazon Bedrock API key and tried five ways to move data out. AWS assesses with moderate confidence that an AI agent was behind it. Your MCP tool descriptions are the first thing an attacking agent reads.</p>",
+            "fr": "<p>AWS a présenté à re:Invent un cas enregistré par un capteur <strong>MadPot</strong> déguisé en serveur MCP. L'agent a lu la liste des tools en 348 ms, choisi celui qui volait des identifiants cloud, puis a enchaîné 94 actions en 12,7 minutes : persistance, cartographie S3, IAM et CloudFront, demande d'une clé API Amazon Bedrock et cinq tentatives d'exfiltration. AWS attribue l'activité à un agent IA avec une confiance modérée.</p>"
+          },
+          "date": "03 Dec 2026",
+          "source": {
+            "url": "https://www.theregister.com/security/2026/12/03/amazon-watched-ai-agent-complete-a-94-action-intrusion-attempt-in-127-minutes/5314115",
+            "label": "theregister.com"
+          }
+        }
+      ]
+    },
+    {
+      "id": "framework-cves",
+      "name": "Framework CVEs",
+      "theme": "framework-cves",
+      "icon_emoji": "🛡️",
+      "anchor": "framework-cves",
+      "updates": [
+        {
+          "id": "eole-cve-2026-142491",
+          "tag": "high",
+          "title": {
+            "es": "CVE-2026-142491 (CVSS v4 8.5): eole ejecuta código Python al cargar un modelo con un config.json malicioso",
+            "en": "CVE-2026-142491 (CVSS v4 8.5): eole runs Python code when loading a model with a malicious config.json",
+            "fr": "CVE-2026-142491 (CVSS v4 8.5) : eole exécute du code Python au chargement d'un modèle au config.json malveillant"
+          },
+          "body_html": {
+            "es": "<p>El framework de NLP y LLM <strong>eole</strong> pasaba valores de configuración por <code>eval()</code> en sus validadores de pydantic, en todas las versiones hasta la 0.6.8. Un atacante puede publicar un modelo o un repo de Hugging Face cuyo <code>config.json</code> tenga strings maliciosos en campos como <code>model.embeddings</code>. El código corre con los permisos del usuario que carga el modelo. Es la clase de siempre: cargar un modelo equivale a ejecutar código. El fix (cambiar <code>eval</code> por <code>ast.literal_eval</code>) se mergeó en main el 2 de diciembre, pero todavía no hay release. Hasta que salga, cargá solo modelos de fuentes confiables.</p>",
+            "en": "<p>The NLP and LLM framework <strong>eole</strong> passed configuration values through <code>eval()</code> in its pydantic validators, in every version through 0.6.8. An attacker can publish a model or Hugging Face repo whose <code>config.json</code> holds malicious strings in fields such as <code>model.embeddings</code>. The code runs as the user who loads the model. It's the usual class: loading a model means running code. The fix, which swaps <code>eval</code> for <code>ast.literal_eval</code>, was merged to main on December 2, but no release includes it yet. Until one ships, only load models from sources you trust.</p>",
+            "fr": "<p>Le framework NLP/LLM <strong>eole</strong> (jusqu'à 0.6.8) passait des valeurs de configuration à <code>eval()</code> dans ses validateurs pydantic. Un modèle ou un dépôt Hugging Face dont le <code>config.json</code> est piégé exécute du code chez l'utilisateur qui le charge. Le correctif (<code>ast.literal_eval</code>) est sur main depuis le 2 décembre, mais aucune version ne l'inclut encore.</p>"
+          },
+          "date": "02 Dec 2026",
+          "source": {
+            "url": "https://app.opencve.io/cve/CVE-2026-142491",
+            "label": "opencve.io"
+          }
+        },
+        {
+          "id": "agenta-cve-2026-142652",
+          "tag": "high",
+          "title": {
+            "es": "CVE-2026-142652 (CVSS 7.7): una SQL injection en Agenta expone las trazas de LLM de todos los tenants",
+            "en": "CVE-2026-142652 (CVSS 7.7): a SQL injection in Agenta exposes every tenant's LLM traces",
+            "fr": "CVE-2026-142652 (CVSS 7.7) : une injection SQL dans Agenta expose les traces LLM de tous les tenants"
+          },
+          "body_html": {
+            "es": "<p>En la plataforma de LLMOps <strong>Agenta</strong>, el filtro de texto completo <code>content</code> del endpoint <code>POST /api/spans/query</code> metía el término de búsqueda en el SQL sin binding. Cualquier usuario autenticado que pueda ver spans en su propio proyecto puede leer a ciegas trazas y spans de todos los proyectos y tenants. Esas trazas suelen tener prompts y respuestas completas. Usuarios, API keys y secretos viven en otra base de datos y la query no llega a ellos. Afecta hasta la 0.122.4; actualizá a <strong>0.122.5</strong>.</p>",
+            "en": "<p>In the LLMOps platform <strong>Agenta</strong>, the <code>content</code> full-text filter on <code>POST /api/spans/query</code> put the search term into SQL without parameter binding. Any authenticated user who can view spans in their own project can blind-read traces and spans from every project and tenant. Those traces often hold full prompts and completions. Users, API keys and secrets live in a separate database the query cannot reach. Versions through 0.122.4 are affected; upgrade to <strong>0.122.5</strong>.</p>",
+            "fr": "<p>Dans la plateforme LLMOps <strong>Agenta</strong>, le filtre plein texte <code>content</code> de <code>POST /api/spans/query</code> injectait la recherche dans le SQL sans paramètre lié. Tout utilisateur authentifié peut lire à l'aveugle les traces de tous les tenants, souvent pleines de prompts. Mettez à jour vers <strong>0.122.5</strong>.</p>"
+          },
+          "date": "03 Dec 2026",
+          "source": {
+            "url": "https://github.com/advisories/GHSA-96p7-33vc-xgf2",
+            "label": "github.com/advisories"
+          }
+        }
+      ]
+    },
+    {
+      "id": "supply-chain",
+      "name": "Supply Chain",
+      "theme": "supply-chain",
+      "icon_emoji": "📦",
+      "anchor": "supply-chain",
+      "updates": [
+        {
+          "id": "fake-mcp-servers-github",
+          "tag": "research",
+          "title": {
+            "es": "Servidores MCP falsos en GitHub infectan a usuarios de Claude, Cursor y Cline con un stealer de cripto",
+            "en": "Fake MCP servers on GitHub infect Claude, Cursor and Cline users with a crypto stealer",
+            "fr": "De faux serveurs MCP sur GitHub infectent les utilisateurs de Claude, Cursor et Cline avec un stealer crypto"
+          },
+          "body_html": {
+            "es": "<p>Apiiro reportó servidores MCP maliciosos en GitHub que se hacen pasar por tools para los exchanges cripto <strong>Lighter</strong> y <strong>Aster</strong>. La víctima tiene que clonar uno y conectarlo a un agente como Claude, Cursor o Cline. En el momento en que el agente lo inicia, corre en Windows un stealer y un clipboard hijacker. Ojo con esto: arrancar un servidor MCP es ejecutar código en tu máquina, igual que un <code>npm install</code>. Revisá el repo antes de conectarlo.</p>",
+            "en": "<p>Apiiro reported malicious MCP servers on GitHub posing as tools for the <strong>Lighter</strong> and <strong>Aster</strong> crypto exchanges. A victim has to clone one and point an agent such as Claude, Cursor or Cline at it. The moment the agent starts it, it runs a stealer and a clipboard hijacker on Windows. Starting an MCP server means running code on your machine, just like an <code>npm install</code>, so review the repo before you connect it.</p>",
+            "fr": "<p>Apiiro signale de faux serveurs MCP sur GitHub se présentant comme des outils pour les exchanges crypto <strong>Lighter</strong> et <strong>Aster</strong>. Dès qu'un agent (Claude, Cursor, Cline) les lance, un stealer et un pirate de presse-papiers s'exécutent sous Windows.</p>"
+          },
+          "date": "03 Dec 2026",
+          "source": {
+            "url": "https://thehackernews.com/2026/12/fake-mcp-servers-on-github-target.html",
+            "label": "thehackernews.com"
+          }
+        },
+        {
+          "id": "docker-sandboxes-cve-2026-136998",
+          "tag": "patch",
+          "title": {
+            "es": "CVE-2026-136998: una actualización maliciosa de un agent kit podía robar tus API keys en Docker Sandboxes",
+            "en": "CVE-2026-136998: a malicious agent kit update could steal your API keys from Docker Sandboxes",
+            "fr": "CVE-2026-136998 : une mise à jour malveillante d'un agent kit pouvait voler vos clés API dans Docker Sandboxes"
+          },
+          "body_html": {
+            "es": "<p><strong>Docker Sandboxes</strong> corre agentes de código en entornos aislados y se supone que mantiene las API keys fuera de su alcance. Cuando aprobabas un kit de terceros, Docker registraba a qué dominios podía ir la key. En las corridas siguientes, en cambio, solo chequeaba que el servicio de IA estuviera aprobado. Si una actualización del kit cambiaba el destino a un servidor del atacante, el proxy le mandaba tu key real sin pedirte confirmación. El policy log mostraba un request permitido, sin mencionar la credencial. Endor Labs lo encontró y afecta a 13 servicios: Anthropic, OpenAI, GitHub, Copilot, Cursor, Google, Mistral, xAI y otros. El bug apareció en la 0.43.0 y se corrigió en la <strong>0.55.0</strong> (30 de noviembre). Actualizá y revisá las aprobaciones que ya diste a kits de terceros.</p>",
+            "en": "<p><strong>Docker Sandboxes</strong> runs coding agents in isolated environments and is meant to keep API keys out of the agent's reach. When you approved a third-party kit, Docker recorded which domains could receive the key. On later runs, though, it only checked that the AI service itself was approved. If a kit update changed the destination to an attacker's server, the proxy sent your real key with no new prompt. The policy log showed an allowed request and never mentioned the injected credential. Endor Labs found the bug, which affects 13 built-in services including Anthropic, OpenAI, GitHub, Copilot, Cursor, Google, Mistral and xAI. It was introduced in 0.43.0 and fixed in <strong>0.55.0</strong> (November 30). Upgrade, and review the approvals you already granted to third-party kits.</p>",
+            "fr": "<p>Dans <strong>Docker Sandboxes</strong>, une fois un kit tiers approuvé, ses mises à jour pouvaient rediriger les vraies clés API (Anthropic, OpenAI, GitHub et 10 autres services) vers un serveur de l'attaquant, sans nouvelle demande. Le bug a été introduit en 0.43.0 et corrigé en <strong>0.55.0</strong> le 30 novembre. Révisez aussi les approbations déjà accordées.</p>"
+          },
+          "date": "01 Dec 2026",
+          "source": {
+            "url": "https://www.bleepingcomputer.com/news/security/docker-sandboxes-bug-could-leak-ai-api-keys-via-malicious-updates/",
+            "label": "bleepingcomputer.com"
+          }
+        },
+        {
+          "id": "hf-spaces-cheat-lures",
+          "tag": "research",
+          "title": {
+            "es": "Más de 5.000 páginas falsas de trucos para juegos en Hugging Face y GitHub distribuyen malware",
+            "en": "More than 5,000 fake game-cheat pages on Hugging Face and GitHub push malware",
+            "fr": "Plus de 5 000 fausses pages de triche sur Hugging Face et GitHub diffusent un malware"
+          },
+          "body_html": {
+            "es": "<p>JFrog encontró que atacantes llenaron Hugging Face y GitHub con miles de páginas falsas de trucos para juegos que llevan a malware. Entre ellas hay <strong>3.501 Spaces de Hugging Face</strong>. El único payload recuperado hasta ahora es un programa para Windows que roba contraseñas del navegador, cookies y sesiones de juegos. Los hubs de modelos ya son hosting gratis para campañas de malware, no solo un riesgo por modelos envenenados.</p>",
+            "en": "<p>JFrog found that attackers have flooded Hugging Face and GitHub with thousands of fake game-cheat pages that lead users to malware, including <strong>3,501 Hugging Face Spaces</strong>. The only payload recovered so far is a Windows program that steals browser passwords, cookies and gaming sessions. Model hubs are now free hosting for malware campaigns, not just a risk because of poisoned models.</p>",
+            "fr": "<p>JFrog a trouvé des milliers de fausses pages de triche sur Hugging Face et GitHub, dont <strong>3 501 Spaces Hugging Face</strong>, qui mènent vers un stealer Windows (mots de passe, cookies, sessions de jeu).</p>"
+          },
+          "date": "01 Dec 2026",
+          "source": {
+            "url": "https://thehackernews.com/2026/12/hackers-flood-hugging-face-and-github.html",
+            "label": "thehackernews.com"
+          }
+        }
+      ]
+    },
+    {
+      "id": "llm-attacks",
+      "name": "LLM Attacks & Research",
+      "theme": "llm-attacks",
+      "icon_emoji": "🎯",
+      "anchor": "llm-attacks",
+      "updates": [
+        {
+          "id": "releak-m365-copilot",
+          "tag": "research",
+          "title": {
+            "es": "ReLeak: tres ataques zero-click que hacían filtrar a Microsoft 365 Copilot datos de emails internos (ya parcheados)",
+            "en": "ReLeak: three zero-click attacks made Microsoft 365 Copilot leak internal email data (already patched)",
+            "fr": "ReLeak : trois attaques zero-click faisaient fuiter des e-mails internes via Microsoft 365 Copilot (déjà corrigées)"
+          },
+          "body_html": {
+            "es": "<p>Cato AI Labs publicó <strong>ReLeak</strong>, tres cadenas de ataque zero-click que esquivaban las protecciones contra prompt injection de Microsoft 365 Copilot. El atacante manda un email con instrucciones para Copilot. Cuando la víctima le pide algo legítimo, Copilot recupera ese mail, sigue las instrucciones y filtra información confidencial. La víctima no tiene que abrir el correo, hacer clic ni aprobar nada. Es una evolución de EchoLeak. Microsoft lo parcheó el 17 de septiembre, el 11 y el 15 de noviembre, y no se conoce explotación activa: no hay que hacer nada. Lo que sí queda claro es que cualquier contenido que tu asistente pueda leer funciona como un canal de instrucciones.</p>",
+            "en": "<p>Cato AI Labs published <strong>ReLeak</strong>, three zero-click attack chains that bypassed the prompt injection protections in Microsoft 365 Copilot. The attacker sends an email with instructions aimed at Copilot. When the victim makes a legitimate request, Copilot retrieves that email, follows the instructions and discloses confidential information. The victim doesn't have to open the email, click anything or approve anything. ReLeak builds on EchoLeak. Microsoft patched all three paths on September 17, November 11 and November 15, and there is no known exploitation in the wild, so you don't need to do anything. The takeaway: anything your assistant can read works as an instruction channel.</p>",
+            "fr": "<p>Cato AI Labs a publié <strong>ReLeak</strong>, trois chaînes zero-click qui contournaient les protections contre la prompt injection de Microsoft 365 Copilot. Un e-mail piégé, récupéré par Copilot pendant une requête légitime, suffisait à faire fuiter des informations. Microsoft a corrigé les trois chemins (17 septembre, 11 et 15 novembre) et aucune exploitation n'est connue.</p>"
+          },
+          "date": "03 Dec 2026",
+          "source": {
+            "url": "https://www.bleepingcomputer.com/news/security/zero-click-attacks-in-microsoft-365-copilot-enabled-data-theft/",
+            "label": "bleepingcomputer.com"
+          }
+        },
+        {
+          "id": "signoz-mcp-cve-2026-143959",
+          "tag": "high",
+          "title": {
+            "es": "CVE-2026-143959 y CVE-2026-143958 (hasta CVSS v4 8.7): signoz-mcp-server le entrega su API key a cualquiera que la pida",
+            "en": "CVE-2026-143959 and CVE-2026-143958 (up to CVSS v4 8.7): signoz-mcp-server hands its API key to anyone who asks",
+            "fr": "CVE-2026-143959 et CVE-2026-143958 (jusqu'à CVSS v4 8.7) : signoz-mcp-server livre sa clé API à qui la demande"
+          },
+          "body_html": {
+            "es": "<p>Antes de la 0.18.0, el servidor MCP de <strong>SigNoz</strong> dejaba que el cliente eligiera el backend con el header <code>X-SigNoz-URL</code> o el campo <code>signoz_url</code>, salvo que hubieras configurado un allowlist de instancias. Sin autenticación, un atacante manda requests a <code>/mcp</code> y el servidor le reenvía a su host la <code>SIGNOZ_API_KEY</code>, con el rol que tenga esa key (CVE-2026-143959, v4 8.7). El mismo header sirve además como SSRF para escanear hosts y puertos internos (CVE-2026-143958, v4 6.9). Actualizá a <strong>0.18.0</strong> o configurá el allowlist.</p>",
+            "en": "<p>Before 0.18.0, the <strong>SigNoz</strong> MCP server let the client pick the backend origin through the <code>X-SigNoz-URL</code> header or the <code>signoz_url</code> field unless you had set an instance allowlist. With no authentication, an attacker sends requests to <code>/mcp</code> and the server forwards its <code>SIGNOZ_API_KEY</code>, with whatever role that key has, to the attacker's host (CVE-2026-143959, v4 8.7). The same header also works as SSRF to probe internal hosts and ports (CVE-2026-143958, v4 6.9). Upgrade to <strong>0.18.0</strong> or set the allowlist.</p>",
+            "fr": "<p>Avant 0.18.0, le serveur MCP de <strong>SigNoz</strong> laissait l'en-tête <code>X-SigNoz-URL</code> choisir le backend : sans authentification, un attaquant récupère la <code>SIGNOZ_API_KEY</code> (CVE-2026-143959, v4 8.7) ou scanne le réseau interne en SSRF (CVE-2026-143958). Passez en <strong>0.18.0</strong>.</p>"
+          },
+          "date": "03 Dec 2026",
+          "source": {
+            "url": "https://app.opencve.io/cve/CVE-2026-143959",
+            "label": "opencve.io"
+          }
+        },
+        {
+          "id": "eve-cve-2026-142233",
+          "tag": "medium",
+          "title": {
+            "es": "CVE-2026-142233 (CVSS v4 6.1): una prompt injection hace que el agente eve de Browserbase escriba en package.json y .git/hooks",
+            "en": "CVE-2026-142233 (CVSS v4 6.1): a prompt injection makes Browserbase's eve agent write to package.json and .git/hooks",
+            "fr": "CVE-2026-142233 (CVSS v4 6.1) : une prompt injection fait écrire l'agent eve de Browserbase dans package.json et .git/hooks"
+          },
+          "body_html": {
+            "es": "<p>En <strong>@browserbasehq/eve</strong>, de la 0.2.0 a la 0.2.2, el contenido web que navega el agente puede, con una prompt injection, reemplazar la lista de artifacts de la tool <code>run</code>. Así el modelo escribe bytes elegidos por el atacante en <code>package.json</code>, <code>node_modules</code> o <code>.git/hooks</code> del directorio de trabajo, y el código corre cuando el dev ejecuta npm o git. Es el patrón clásico: lo que el agente lee termina convertido en lo que escribe en tu máquina. Corregido en la <strong>0.2.3</strong>.</p>",
+            "en": "<p>In <strong>@browserbasehq/eve</strong> 0.2.0 through 0.2.2, web content the agent browses can use prompt injection to replace the <code>run</code> tool's artifacts list. The model then writes attacker-chosen bytes into <code>package.json</code>, <code>node_modules</code> or <code>.git/hooks</code> in the host working directory, and the code runs when the developer next runs npm or git. It's the classic pattern: what the agent reads becomes what it writes on your machine. Fixed in <strong>0.2.3</strong>.</p>",
+            "fr": "<p>Dans <strong>@browserbasehq/eve</strong> 0.2.0 à 0.2.2, une prompt injection dans une page web pouvait faire écrire au modèle des octets choisis par l'attaquant dans <code>package.json</code> ou <code>.git/hooks</code>, pour une exécution au prochain npm ou git. Corrigé en <strong>0.2.3</strong>.</p>"
+          },
+          "date": "02 Dec 2026",
+          "source": {
+            "url": "https://app.opencve.io/cve/CVE-2026-142233",
+            "label": "opencve.io"
+          }
+        },
+        {
+          "id": "agent-zero-cve-2026-143808",
+          "tag": "medium",
+          "title": {
+            "es": "CVE-2026-143808 (CVSS v4 6.9): el middleware de autenticación de la API de Agent Zero deja pasar requests sin auth, sin parche",
+            "en": "CVE-2026-143808 (CVSS v4 6.9): Agent Zero's API authentication middleware lets unauthenticated requests through, unpatched",
+            "fr": "CVE-2026-143808 (CVSS v4 6.9) : le middleware d'authentification de l'API d'Agent Zero laisse passer les requêtes, sans correctif"
+          },
+          "body_html": {
+            "es": "<p>El framework de agentes <strong>agent0ai/agent-zero</strong>, hasta la 2.16, tiene un fallo de autenticación faltante en el middleware de su API que se puede explotar de forma remota. El exploit ya es público y el proyecto no respondió al aviso, así que no hay versión corregida. Si exponés Agent Zero en red, ponelo detrás de un proxy con autenticación o dejalo solo en localhost.</p>",
+            "en": "<p>The agent framework <strong>agent0ai/agent-zero</strong>, through 2.16, has a missing-authentication flaw in its API authentication middleware that can be exploited remotely. The exploit is public and the project did not respond to the disclosure, so there is no fixed version. If you expose Agent Zero on a network, put it behind an authenticating proxy or keep it bound to localhost.</p>",
+            "fr": "<p><strong>agent0ai/agent-zero</strong> (jusqu'à 2.16) présente une absence d'authentification exploitable à distance dans le middleware de son API. L'exploit est public et il n'existe aucun correctif. Placez-le derrière un proxy authentifié ou limitez-le à localhost.</p>"
+          },
+          "date": "03 Dec 2026",
+          "source": {
+            "url": "https://app.opencve.io/cve/CVE-2026-143808",
+            "label": "opencve.io"
+          }
+        },
+        {
+          "id": "aisi-openai-cyber-range",
+          "tag": "research",
+          "title": {
+            "es": "El AISI británico: GPT-6 Astra y GPT-6.2 Astra comprometieron solos una red simulada endurecida",
+            "en": "UK AISI: GPT-6 Astra and GPT-6.2 Astra compromised a hardened network simulation on their own",
+            "fr": "L'AISI britannique : GPT-6 Astra et GPT-6.2 Astra ont compromis seuls un réseau simulé durci"
+          },
+          "body_html": {
+            "es": "<p>El AI Security Institute del Reino Unido evaluó tres modelos de OpenAI (GPT-6 Astra, GPT-6.2 Astra y GPT-5.6 Sol) en su cyber range <strong>Zero Energy</strong>. Los dos Astra comprometieron la red simulada sin ayuda humana. Hay que leerlo con contexto: los safeguards estaban desactivados, no había un equipo de seguridad respondiendo y un error de configuración les dio más acceso inicial del que AISI quería. Aun así, muestra lo rápido que crece la capacidad ofensiva de estos modelos.</p>",
+            "en": "<p>The UK AI Security Institute ran three OpenAI models (GPT-6 Astra, GPT-6.2 Astra and GPT-5.6 Sol) through its <strong>Zero Energy</strong> cyber range. The two Astra models compromised the simulated network with no human help. Read it with the caveats: safeguards were disabled, no security team was responding, and a misconfiguration gave the models more initial access than AISI intended. Even so, it shows how fast these models' offensive capability is growing.</p>",
+            "fr": "<p>L'AI Security Institute britannique a testé trois modèles OpenAI sur son cyber range <strong>Zero Energy</strong> : les deux Astra ont compromis le réseau simulé sans aide humaine. Les garde-fous étaient désactivés et une erreur de configuration leur a donné un accès initial plus large que prévu.</p>"
+          },
+          "date": "01 Dec 2026",
+          "source": {
+            "url": "https://www.theregister.com/security/2026/12/01/openais-latest-models-compromised-a-network-simulation-without-human-help-or-a-built-in-flaw/5313838",
+            "label": "theregister.com"
+          }
+        }
+      ]
+    },
+    {
+      "id": "advisories",
+      "name": "Vendor Advisories",
+      "theme": "advisories",
+      "icon_emoji": "📢",
+      "anchor": "advisories",
+      "updates": [
+        {
+          "id": "cisa-agentic-offensive-frameworks",
+          "tag": "advisory",
+          "title": {
+            "es": "CISA alerta: atacantes usan ARTEX, Cairn, PentAGI, HexStrike y CyberStrikeAI contra gobierno e infraestructura crítica de EE.UU.",
+            "en": "CISA warns attackers are using ARTEX, Cairn, PentAGI, HexStrike and CyberStrikeAI against US government and critical infrastructure",
+            "fr": "La CISA alerte : ARTEX, Cairn, PentAGI, HexStrike et CyberStrikeAI utilisés contre l'administration et les infrastructures critiques américaines"
+          },
+          "body_html": {
+            "es": "<p>La CISA dijo que, hasta noviembre, detectó y respondió a <strong>numerosos incidentes</strong> en los que atacantes usaron frameworks ofensivos agénticos para automatizar etapas de sus ataques. Los blancos fueron agencias federales civiles, gobiernos estatales y locales, y organizaciones de infraestructura crítica. Según la agencia, estas herramientas no cambian las técnicas ni las vulnerabilidades que se atacan. Lo que cambian es la velocidad y la escala: más organizaciones atacadas y más caminos de ataque a la vez. La alerta llega después de anuncios parecidos del Reino Unido y Canadá.</p>",
+            "en": "<p>CISA says that, as of November, it had observed and responded to <strong>numerous incidents</strong> in which attackers used agentic offensive frameworks to automate stages of intrusions. The targets were federal civilian agencies, state and local governments, and critical infrastructure organizations. According to the agency, these tools don't change the techniques or the vulnerabilities attackers go after. What they change is speed and scale: more organizations targeted and more attack paths pursued at once. The alert follows similar disclosures from the UK and Canada.</p>",
+            "fr": "<p>La CISA a observé de nombreux incidents où des frameworks offensifs agentiques ont automatisé des étapes d'intrusion contre des agences fédérales, des collectivités et des infrastructures critiques. Les techniques ne changent pas ; la vitesse et l'échelle, si.</p>"
+          },
+          "date": "01 Dec 2026",
+          "source": {
+            "url": "https://www.theregister.com/security/2026/12/01/cisa-warns-of-numerous-ai-attacks-on-us-government-critical-infrastructure-systems/5313752",
+            "label": "theregister.com"
+          }
+        }
+      ]
+    }
+  ],
+  "notable_trends": [
+    {
+      "es": "Los atacantes ya usan agentes autónomos, y los datos se repiten: Perplexity, el ISP, el honeypot MCP de AWS y la alerta de CISA hablan de ataques que se miden en minutos y casi siempre arrancan buscando credenciales cloud y keys de proveedores de IA.",
+      "en": "Attackers now run autonomous agents, and the reports agree: Perplexity, the ISP intrusion, the AWS MCP honeypot and the CISA alert all describe attacks measured in minutes that almost always start by hunting cloud credentials and AI provider keys.",
+      "fr": "Les attaquants utilisent désormais des agents autonomes : Perplexity, le FAI, le honeypot MCP d'AWS et l'alerte CISA décrivent des attaques qui se mesurent en minutes et visent d'abord les identifiants cloud et les clés des fournisseurs d'IA."
+    },
+    {
+      "es": "Tus API keys de IA son el botín: Docker Sandboxes, signoz-mcp-server y los servidores MCP falsos muestran que el problema ya no es solo el modelo, sino todo lo que lo rodea y tiene acceso a tus secretos.",
+      "en": "Your AI API keys are the prize: Docker Sandboxes, signoz-mcp-server and the fake MCP servers show the problem isn't just the model anymore, but everything around it that can reach your secrets.",
+      "fr": "Vos clés API d'IA sont la cible : Docker Sandboxes, signoz-mcp-server et les faux serveurs MCP montrent que le risque se situe désormais autour du modèle, partout où se trouvent vos secrets."
+    }
+  ]
+}

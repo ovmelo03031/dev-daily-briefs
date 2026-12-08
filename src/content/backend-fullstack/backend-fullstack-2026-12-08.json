@@ -1,0 +1,394 @@
+{
+  "title": {
+    "es": "Backend & Fullstack Daily — 8 Dic 2026",
+    "en": "Backend & Fullstack Daily — 8 Dec 2026",
+    "fr": "Backend & Fullstack Daily — 8 déc. 2026"
+  },
+  "description": {
+    "es": "Hono v5 sale ESM-only, con la mitad del tamaño y los adapters en paquetes @hono/*; node-tar suma dos advisories de DoS que solo arregla la 8.x; pnpm 12.28 parchea un stack overflow con JSON malicioso; Supabase Storage estrena versionado; AWS recomienda apagar el parallel query automático en Postgres OLTP.",
+    "en": "Hono v5 goes ESM-only at half the size with adapters in @hono/* packages; node-tar adds two more DoS advisories fixed only in 8.x; pnpm 12.28 patches a stack overflow from crafted JSON; Supabase Storage ships versioning; AWS recommends turning off automatic parallel query on OLTP Postgres.",
+    "fr": "Hono v5 passe en ESM-only, deux fois plus léger, avec les adapters dans des paquets @hono/* ; node-tar ajoute deux advisories DoS corrigés uniquement en 8.x ; pnpm 12.28 corrige un stack overflow via JSON forgé ; Supabase Storage lance le versioning ; AWS recommande de désactiver le parallel query automatique en Postgres OLTP."
+  },
+  "pubDate": "2026-12-08",
+  "category": "backend-fullstack",
+  "highlights": [
+    {
+      "text": {
+        "es": "Hono v5: ESM-only, mitad de tamaño, breaking",
+        "en": "Hono v5: ESM-only, half the size, breaking",
+        "fr": "Hono v5 : ESM-only, moitié plus léger, breaking"
+      },
+      "anchor": "hono-v5",
+      "icon": "simple-icons:hono"
+    },
+    {
+      "text": {
+        "es": "node-tar: dos DoS más, fix solo en 8.x",
+        "en": "node-tar: two more DoS, fix only in 8.x",
+        "fr": "node-tar : deux DoS de plus, fix seulement en 8.x"
+      },
+      "anchor": "node-tar-linkpath-dos",
+      "icon": "lucide:shield"
+    },
+    {
+      "text": {
+        "es": "pnpm 12.28: fix de seguridad y avisos de pnpm 13",
+        "en": "pnpm 12.28: security fix and pnpm 13 warnings",
+        "fr": "pnpm 12.28 : fix de sécurité et alertes pnpm 13"
+      },
+      "anchor": "pnpm-12-28",
+      "icon": "simple-icons:pnpm"
+    },
+    {
+      "text": {
+        "es": "Supabase Storage: versionado y restore de archivos",
+        "en": "Supabase Storage: file versioning and restore",
+        "fr": "Supabase Storage : versioning et restauration"
+      },
+      "anchor": "supabase-storage-versioning",
+      "icon": "simple-icons:supabase"
+    },
+    {
+      "text": {
+        "es": "Postgres OLTP: apagá el parallel query automático",
+        "en": "OLTP Postgres: turn off automatic parallel query",
+        "fr": "Postgres OLTP : coupez le parallel query auto"
+      },
+      "anchor": "aurora-parallel-query-best-practices",
+      "icon": "simple-icons:postgresql"
+    },
+    {
+      "text": {
+        "es": "GitHub Apps nuevas: tokens que expiran, obligatorio",
+        "en": "New GitHub Apps: expiring tokens now mandatory",
+        "fr": "Nouvelles GitHub Apps : tokens expirants imposés"
+      },
+      "anchor": "github-expiring-user-tokens",
+      "icon": "simple-icons:github"
+    }
+  ],
+  "tools": [
+    {
+      "id": "top-stories",
+      "name": "Top Stories",
+      "theme": "top-stories",
+      "icon_emoji": "🔥",
+      "anchor": "hono-v5",
+      "updates": [
+        {
+          "id": "hono-v5",
+          "tag": "breaking",
+          "date": "08 Dec 2026",
+          "title": {
+            "es": "Hono v5.0.0: ESM-only, la mitad de tamaño, adapters afuera y defineHandler()",
+            "en": "Hono v5.0.0: ESM-only, half the size, adapters split out and defineHandler()",
+            "fr": "Hono v5.0.0 : ESM-only, moitié plus léger, adapters séparés et defineHandler()"
+          },
+          "body_html": {
+            "es": "<p>Major de Hono, y trae cambios que rompen. El paquete <code>hono</code> pasa a ser <strong>ESM-only</strong> (se va el build CommonJS) y el install size baja de <strong>1,32 MB a 0,71 MB (-46%)</strong>. En Node necesitás <strong>22.12 o superior</strong> (ahí <code>require('hono')</code> sigue andando porque Node puede hacer <code>require()</code> de ESM), y en TypeScript tenés que usar <code>moduleResolution</code> en <code>bundler</code>, <code>node16</code> o <code>nodenext</code>. Los adapters de runtime salen del core: <code>hono/bun</code> pasa a <code>@hono/bun</code>, lo mismo con <code>aws-lambda</code>, <code>cloudflare-workers</code>, <code>deno</code>, <code>vercel</code>, etc., y <code>hono/cloudflare-pages</code> desaparece sin reemplazo. Lo nuevo: <code>hono/handler</code> con <code>defineHandler()</code>, que valida request y response con cualquier Standard Schema (Zod, Valibot, ArkType) y devuelve 400/500 según corresponda, más Signals para Hono JSX y Hono CLI 1.0 pensado para agentes. Ojo: <code>defineHandler()</code> y Signals son <strong>experimentales</strong>. Tip de migración: los paquetes <code>@hono/*</code> ya funcionan con Hono 4.13.9+, así que podés mover los imports antes de subir de major. Leé la Migration Guide antes de tocar el <code>package.json</code>.</p>",
+            "en": "<p>A Hono major with breaking changes. The <code>hono</code> package is now <strong>ESM-only</strong> (the CommonJS build is gone) and install size drops from <strong>1.32 MB to 0.71 MB (-46%)</strong>. On Node you need <strong>22.12 or later</strong> (there <code>require('hono')</code> still works because Node can <code>require()</code> ESM), and in TypeScript <code>moduleResolution</code> must be <code>bundler</code>, <code>node16</code> or <code>nodenext</code>. Runtime adapters leave the core: <code>hono/bun</code> becomes <code>@hono/bun</code>, and likewise for <code>aws-lambda</code>, <code>cloudflare-workers</code>, <code>deno</code>, <code>vercel</code> and others, while <code>hono/cloudflare-pages</code> is removed with no replacement. New: <code>hono/handler</code> with <code>defineHandler()</code>, which validates request and response with any Standard Schema (Zod, Valibot, ArkType) and answers 400/500 accordingly, plus Signals for Hono JSX and Hono CLI 1.0 built for coding agents. Note that <code>defineHandler()</code> and Signals are <strong>experimental</strong>. Migration tip: the <code>@hono/*</code> packages already work with Hono 4.13.9+, so you can move imports before taking the major. Read the Migration Guide before touching <code>package.json</code>.</p>",
+            "fr": "<p>Une major de Hono, avec des breaking changes. Le paquet <code>hono</code> devient <strong>ESM-only</strong> (le build CommonJS disparaît) et la taille d'installation passe de <strong>1,32 Mo à 0,71 Mo (-46 %)</strong>. Sous Node il faut <strong>22.12 ou plus</strong> (<code>require('hono')</code> fonctionne encore car Node sait faire <code>require()</code> d'un module ESM), et en TypeScript <code>moduleResolution</code> doit valoir <code>bundler</code>, <code>node16</code> ou <code>nodenext</code>. Les adapters de runtime sortent du core : <code>hono/bun</code> devient <code>@hono/bun</code>, de même pour <code>aws-lambda</code>, <code>cloudflare-workers</code>, <code>deno</code>, <code>vercel</code>, etc., et <code>hono/cloudflare-pages</code> est supprimé sans remplaçant. Nouveautés : <code>hono/handler</code> avec <code>defineHandler()</code>, qui valide requête et réponse avec n'importe quel Standard Schema (Zod, Valibot, ArkType) et répond 400/500 selon le cas, plus des Signals pour Hono JSX et Hono CLI 1.0 conçu pour les agents. Attention : <code>defineHandler()</code> et les Signals sont <strong>expérimentaux</strong>. Astuce : les paquets <code>@hono/*</code> fonctionnent déjà avec Hono 4.13.9+, vous pouvez donc migrer les imports avant la major. Lisez le Migration Guide avant de toucher au <code>package.json</code>.</p>"
+          },
+          "source": {
+            "url": "https://github.com/honojs/hono/releases/tag/v5.0.0",
+            "label": "github.com/honojs"
+          }
+        },
+        {
+          "id": "node-tar-linkpath-dos",
+          "tag": "security",
+          "date": "07 Dec 2026",
+          "title": {
+            "es": "node-tar: dos advisories más de DoS por linkpath en el extract asíncrono, fix solo en 8.x",
+            "en": "node-tar: two more DoS advisories via linkpath in async extract, fixed only in 8.x",
+            "fr": "node-tar : deux advisories DoS de plus via linkpath dans l'extraction asynchrone, corrigés seulement en 8.x"
+          },
+          "body_html": {
+            "es": "<p>Sigue la saga de <code>tar</code>. <strong>GHSA-343g-5v7x-x325</strong> (CVE-2026-140118) y <strong>GHSA-5qxq-cgm8-6j7r</strong> (CVE-2026-140119), ambas <strong>CVSS 4.0 7.1</strong>: el extract asíncrono (<code>tar.x</code>, <code>tar.extract</code>, <code>new Unpack()</code>) reserva cada ancestro del <code>linkpath</code> de un symlink o hardlink con <code>PathReservations.getDirs()</code>, que es cuadrático. Un archivo con un link target profundísimo (vía una meta entry GNU <code>K</code> de hasta 1 MB) quema CPU y memoria en el main thread hasta un <strong>OOM que no podés atrapar</strong>. Versiones afectadas: todo lo anterior a <strong>8.0.0</strong>, que salió el 28 de noviembre; no hay backport a 7.x. Si tu servicio extrae tarballs que sube un usuario (registries, CI, backups), la migración a tar 8 ya no se negocia.</p>",
+            "en": "<p>The <code>tar</code> saga continues. <strong>GHSA-343g-5v7x-x325</strong> (CVE-2026-140118) and <strong>GHSA-5qxq-cgm8-6j7r</strong> (CVE-2026-140119), both <strong>CVSS 4.0 7.1</strong>: the async extractor (<code>tar.x</code>, <code>tar.extract</code>, <code>new Unpack()</code>) reserves every ancestor of a symlink or hardlink <code>linkpath</code> through <code>PathReservations.getDirs()</code>, which is quadratic. An archive with a very deep link target (via a GNU <code>K</code> meta entry of up to 1 MB) burns CPU and memory on the main thread until an <strong>uncatchable OOM</strong>. Affected: everything before <strong>8.0.0</strong>, released on 28 November; there is no 7.x backport. If your service extracts user-supplied tarballs (registries, CI, backups), moving to tar 8 is no longer negotiable.</p>",
+            "fr": "<p>La saga <code>tar</code> continue. <strong>GHSA-343g-5v7x-x325</strong> (CVE-2026-140118) et <strong>GHSA-5qxq-cgm8-6j7r</strong> (CVE-2026-140119), toutes deux <strong>CVSS 4.0 7.1</strong> : l'extraction asynchrone (<code>tar.x</code>, <code>tar.extract</code>, <code>new Unpack()</code>) réserve chaque ancêtre du <code>linkpath</code> d'un symlink ou hardlink via <code>PathReservations.getDirs()</code>, qui est quadratique. Une archive avec une cible de lien très profonde (via une meta entry GNU <code>K</code> jusqu'à 1 Mo) consomme CPU et mémoire sur le thread principal jusqu'à un <strong>OOM impossible à intercepter</strong>. Versions touchées : tout ce qui précède <strong>8.0.0</strong>, publiée le 28 novembre ; pas de backport en 7.x. Si votre service extrait des tarballs fournis par des utilisateurs (registries, CI, sauvegardes), passer à tar 8 n'est plus négociable.</p>"
+          },
+          "source": {
+            "url": "https://github.com/advisories/GHSA-343g-5v7x-x325",
+            "label": "github.com/advisories"
+          }
+        },
+        {
+          "id": "pnpm-12-28",
+          "tag": "notable",
+          "date": "07 Dec 2026",
+          "title": {
+            "es": "pnpm 12.28: fix de stack overflow por JSON malicioso y avisos de lo que pnpm 13 deja de leer",
+            "en": "pnpm 12.28: stack overflow fix for crafted JSON and warnings about settings pnpm 13 drops",
+            "fr": "pnpm 12.28 : correctif de stack overflow via JSON forgé et alertes sur les réglages que pnpm 13 abandonne"
+          },
+          "body_html": {
+            "es": "<p>Release con dos cosas que te importan. Seguridad: arregla un <strong>stack overflow</strong> en pnpm y pnpr que un JSON armado (por ejemplo, una respuesta maliciosa del registry) podía disparar salteando el límite de anidamiento (<strong>RUSTSEC-2026-0650</strong>); además el reporter ahora limpia caracteres de control del path del proyecto. Y de cara al futuro: pnpm ya <strong>te avisa</strong> de los settings de <code>pnpm-workspace.yaml</code> que pnpm 13 no va a leer, como <code>peerDependencyRules</code>, <code>auditConfig</code>, <code>dedupePeers</code> o <code>updateConfig</code>, y te dice qué usar en su lugar. También: <code>pnpm add -g</code> instala herramientas <code>aqua:</code> y <code>gh-release:</code>, y un install que falla por <code>strictPeerDependencies</code> ya no escribe el lockfile. Actualizá y mirá los warnings en CI antes de que pnpm 13 te los convierta en sorpresa.</p>",
+            "en": "<p>A release with two things that matter. Security: it fixes a <strong>stack overflow</strong> in pnpm and pnpr that crafted JSON (for example a malicious registry response) could trigger by bypassing the nesting limit (<strong>RUSTSEC-2026-0650</strong>), and the reporter now strips control characters from the project path. Looking ahead: pnpm now <strong>warns</strong> about <code>pnpm-workspace.yaml</code> settings that pnpm 13 will not read, such as <code>peerDependencyRules</code>, <code>auditConfig</code>, <code>dedupePeers</code> or <code>updateConfig</code>, and names the replacement. Also: <code>pnpm add -g</code> installs <code>aqua:</code> and <code>gh-release:</code> tools, and an install that fails under <code>strictPeerDependencies</code> no longer writes the lockfile. Upgrade and read the CI warnings before pnpm 13 turns them into surprises.</p>",
+            "fr": "<p>Une release avec deux points importants. Sécurité : elle corrige un <strong>stack overflow</strong> dans pnpm et pnpr qu'un JSON forgé (par exemple une réponse malveillante du registry) pouvait déclencher en contournant la limite d'imbrication (<strong>RUSTSEC-2026-0650</strong>), et le reporter retire désormais les caractères de contrôle du chemin du projet. Pour la suite : pnpm <strong>signale</strong> les réglages de <code>pnpm-workspace.yaml</code> que pnpm 13 ne lira plus, comme <code>peerDependencyRules</code>, <code>auditConfig</code>, <code>dedupePeers</code> ou <code>updateConfig</code>, et indique leur remplaçant. Aussi : <code>pnpm add -g</code> installe des outils <code>aqua:</code> et <code>gh-release:</code>, et un install qui échoue sous <code>strictPeerDependencies</code> n'écrit plus le lockfile. Mettez à jour et lisez les warnings en CI avant que pnpm 13 n'en fasse des surprises.</p>"
+          },
+          "source": {
+            "url": "https://github.com/pnpm/pnpm/releases/tag/v12.28.0",
+            "label": "github.com/pnpm"
+          }
+        }
+      ]
+    },
+    {
+      "id": "frameworks",
+      "name": "Frameworks & Libraries",
+      "theme": "frameworks",
+      "icon_emoji": "🧩",
+      "anchor": "trpc-11-36-7",
+      "updates": [
+        {
+          "id": "trpc-11-36-7",
+          "tag": "patch",
+          "date": "07 Dec 2026",
+          "title": {
+            "es": "tRPC 11.36.7: el handler HTTP de Node se resuelve cuando el cliente corta",
+            "en": "tRPC 11.36.7: the Node HTTP handler settles when the client disconnects",
+            "fr": "tRPC 11.36.7 : le handler HTTP Node se termine quand le client se déconnecte"
+          },
+          "body_html": {
+            "es": "<p>Patch chico pero de los que se notan en producción: <code>nodeHTTPRequestHandler</code> de <code>@trpc/server</code> ahora <strong>termina su promesa</strong> cuando el cliente se desconecta a mitad de request, en vez de quedar colgado. La 11.36.6 del día anterior además reporta los errores de carga de routers lazy al <code>onError</code> de <code>createCaller</code>. Si usás el adapter standalone o Express con clientes móviles que cortan seguido, subí.</p>",
+            "en": "<p>A small patch of the kind you notice in production: <code>@trpc/server</code>'s <code>nodeHTTPRequestHandler</code> now <strong>settles its promise</strong> when the client disconnects mid-request instead of hanging. The 11.36.6 release the day before also reports lazy router load errors to <code>createCaller</code>'s <code>onError</code>. If you run the standalone or Express adapter with mobile clients that drop often, upgrade.</p>",
+            "fr": "<p>Un petit patch qui se remarque en production : le <code>nodeHTTPRequestHandler</code> de <code>@trpc/server</code> <strong>résout désormais sa promesse</strong> quand le client se déconnecte en cours de requête, au lieu de rester bloqué. La 11.36.6 de la veille remonte aussi les erreurs de chargement des routers lazy vers l'<code>onError</code> de <code>createCaller</code>. Si vous utilisez l'adapter standalone ou Express avec des clients mobiles qui coupent souvent, mettez à jour.</p>"
+          },
+          "source": {
+            "url": "https://github.com/trpc/trpc/releases/tag/v11.36.7",
+            "label": "github.com/trpc"
+          }
+        }
+      ]
+    },
+    {
+      "id": "databases",
+      "name": "Databases & Data",
+      "theme": "databases",
+      "icon_emoji": "🗄️",
+      "anchor": "supabase-storage-versioning",
+      "updates": [
+        {
+          "id": "supabase-storage-versioning",
+          "tag": "release",
+          "date": "07 Dec 2026",
+          "title": {
+            "es": "Supabase Storage: versionado por bucket para deshacer deletes y overwrites",
+            "en": "Supabase Storage: per-bucket versioning to undo deletes and overwrites",
+            "fr": "Supabase Storage : versioning par bucket pour annuler suppressions et écrasements"
+          },
+          "body_html": {
+            "es": "<p>Hasta ahora un delete o un overwrite en Supabase Storage era <strong>final</strong>, y los backups de la base guardan la lista de archivos pero no los archivos. Con <strong>versioning</strong> activado en un bucket, Storage se queda con la versión anterior cuando sobrescribís, y un delete oculta el archivo (tu app recibe not found) hasta que lo restaurás desde el dashboard o con <code>supabase-js</code>. Se prende con <code>updateBucket('avatars', { versioningStatus: 'ENABLED' })</code> y tus llamadas de upload/download/delete no cambian. Ideal para los buckets donde escriben scripts de migración o agentes: el undo que te faltaba sin armar una tabla de mapeo en Postgres.</p>",
+            "en": "<p>Until now a delete or overwrite in Supabase Storage was <strong>final</strong>, and database backups hold the file list but not the files. With <strong>versioning</strong> on for a bucket, Storage keeps the earlier version when you overwrite, and a delete hides the file (your app gets not found) until you restore it from the dashboard or with <code>supabase-js</code>. You enable it with <code>updateBucket('avatars', { versioningStatus: 'ENABLED' })</code> and your upload/download/delete calls stay the same. A good fit for buckets written by migration scripts or agents: the missing undo, without building a mapping table in Postgres.</p>",
+            "fr": "<p>Jusqu'ici, une suppression ou un écrasement dans Supabase Storage était <strong>définitif</strong>, et les sauvegardes de la base contiennent la liste des fichiers mais pas les fichiers. Avec le <strong>versioning</strong> activé sur un bucket, Storage garde la version précédente lors d'un écrasement, et une suppression masque le fichier (votre app reçoit not found) jusqu'à sa restauration depuis le dashboard ou avec <code>supabase-js</code>. On l'active avec <code>updateBucket('avatars', { versioningStatus: 'ENABLED' })</code> et vos appels upload/download/delete ne changent pas. Idéal pour les buckets alimentés par des scripts de migration ou des agents : l'annulation qui manquait, sans table de correspondance dans Postgres.</p>"
+          },
+          "source": {
+            "url": "https://supabase.com/blog/storage-versioning",
+            "label": "supabase.com"
+          }
+        },
+        {
+          "id": "msk-express-deleterecords",
+          "tag": "minor",
+          "date": "07 Dec 2026",
+          "title": {
+            "es": "Amazon MSK Express brokers soportan la API DeleteRecords de Kafka",
+            "en": "Amazon MSK Express brokers support the Kafka DeleteRecords API",
+            "fr": "Les brokers Amazon MSK Express prennent en charge l'API Kafka DeleteRecords"
+          },
+          "body_html": {
+            "es": "<p>Los brokers <strong>Express</strong> de MSK ahora aceptan <code>DeleteRecords</code>, que borra los records anteriores a un offset en una partición. Sirve para bajar costo de storage una vez que los consumers downstream ya procesaron los datos, sin esperar a la retención. Funciona en clusters nuevos y existentes, sin costo extra, y con las herramientas de siempre como <code>kafka-delete-records.sh</code>.</p>",
+            "en": "<p>MSK <strong>Express</strong> brokers now accept <code>DeleteRecords</code>, which removes records before a given offset in a partition. It cuts storage cost once downstream consumers have processed the data, without waiting for retention. It works on new and existing clusters, at no extra cost, with the usual tools such as <code>kafka-delete-records.sh</code>.</p>",
+            "fr": "<p>Les brokers MSK <strong>Express</strong> acceptent désormais <code>DeleteRecords</code>, qui supprime les records antérieurs à un offset dans une partition. Cela réduit le coût de stockage une fois les données traitées par les consumers en aval, sans attendre la rétention. Disponible sur les clusters nouveaux et existants, sans coût supplémentaire, avec les outils habituels comme <code>kafka-delete-records.sh</code>.</p>"
+          },
+          "source": {
+            "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/msk-express-deleterecords-api/",
+            "label": "aws.amazon.com"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cloud",
+      "name": "Cloud & DevOps",
+      "theme": "cloud",
+      "icon_emoji": "☁️",
+      "anchor": "vercel-workflow-durable-rate-limits",
+      "updates": [
+        {
+          "id": "vercel-workflow-durable-rate-limits",
+          "tag": "beta",
+          "date": "08 Dec 2026",
+          "title": {
+            "es": "Vercel Workflow SDK: rate limits durables compartidos entre todas las runs",
+            "en": "Vercel Workflow SDK: durable rate limits shared across every run",
+            "fr": "Vercel Workflow SDK : rate limits durables partagés entre toutes les exécutions"
+          },
+          "body_html": {
+            "es": "<p>El Workflow SDK suma <code>experimental_rateLimit()</code>: definís una key, un límite y un período (por ejemplo <code>{ key: 'openai', limit: 60, period: '1m' }</code>) y <strong>todas las runs</strong> de un proyecto y entorno comparten ese cupo. Mil workflows arrancando a la vez se quedan debajo del límite del proveedor sin que armes un Redis con token bucket a mano. Es experimental, pero apunta al problema clásico de fan-out contra APIs con cuota.</p>",
+            "en": "<p>The Workflow SDK adds <code>experimental_rateLimit()</code>: you set a key, a limit and a period (for example <code>{ key: 'openai', limit: 60, period: '1m' }</code>) and <strong>every run</strong> in a project and environment shares that budget. A thousand workflows starting at once stay under the provider's limit without you building a Redis token bucket by hand. It is experimental, but it targets the classic fan-out-against-quota problem.</p>",
+            "fr": "<p>Le Workflow SDK ajoute <code>experimental_rateLimit()</code> : vous définissez une clé, une limite et une période (par exemple <code>{ key: 'openai', limit: 60, period: '1m' }</code>) et <strong>toutes les exécutions</strong> d'un projet et d'un environnement partagent ce quota. Mille workflows lancés en même temps restent sous la limite du fournisseur sans token bucket Redis fait main. C'est expérimental, mais cela vise le problème classique du fan-out contre des API à quota.</p>"
+          },
+          "source": {
+            "url": "https://vercel.com/changelog/workflow-sdk-adds-durable-rate-limits",
+            "label": "vercel.com"
+          }
+        }
+      ]
+    },
+    {
+      "id": "security",
+      "name": "Security",
+      "theme": "security",
+      "icon_emoji": "🔒",
+      "anchor": "github-expiring-user-tokens",
+      "updates": [
+        {
+          "id": "github-expiring-user-tokens",
+          "tag": "notable",
+          "date": "04 Dec 2026",
+          "title": {
+            "es": "GitHub: desde el 5 de enero las GitHub Apps y OAuth apps nuevas solo emiten tokens que expiran",
+            "en": "GitHub: from 5 January, new GitHub Apps and OAuth apps only issue expiring user tokens",
+            "fr": "GitHub : dès le 5 janvier, les nouvelles GitHub Apps et OAuth apps n'émettent que des tokens expirants"
+          },
+          "body_html": {
+            "es": "<p>A partir del <strong>5 de enero de 2027</strong>, cuando registres una GitHub App u OAuth app nueva ya no vas a poder desactivar la expiración de los user access tokens. Esos tokens duran <strong>8 horas</strong> y se renuevan con el refresh token, así que un token filtrado deja de servir solo. Las apps y tokens existentes no cambian. Si estás armando una integración nueva, asegurate de que tu código o tu SDK de auth implemente el <strong>refresh token flow</strong> antes de registrarla, o te vas a enterar en producción a las 8 horas.</p>",
+            "en": "<p>From <strong>5 January 2027</strong>, when you register a new GitHub App or OAuth app you will no longer be able to opt out of user access token expiration. Those tokens last <strong>8 hours</strong> and are renewed with the refresh token, so a leaked token stops working on its own. Existing apps and tokens are unaffected. If you are building a new integration, make sure your code or auth SDK implements the <strong>refresh token flow</strong> before you register it, or you will find out in production eight hours later.</p>",
+            "fr": "<p>À partir du <strong>5 janvier 2027</strong>, lors de l'enregistrement d'une nouvelle GitHub App ou OAuth app, il ne sera plus possible de désactiver l'expiration des user access tokens. Ces tokens durent <strong>8 heures</strong> et se renouvellent via le refresh token, donc un token fuité cesse de fonctionner tout seul. Les apps et tokens existants ne changent pas. Si vous créez une nouvelle intégration, vérifiez que votre code ou votre SDK d'auth gère le <strong>refresh token flow</strong> avant de l'enregistrer, sinon vous le découvrirez en production huit heures plus tard.</p>"
+          },
+          "source": {
+            "url": "https://github.blog/changelog/2026-12-04-require-expiring-user-tokens-for-new-github-apps-and-oauth-apps-ga-ga/",
+            "label": "github.blog"
+          }
+        },
+        {
+          "id": "unzipper-zip-slip",
+          "tag": "security",
+          "date": "07 Dec 2026",
+          "title": {
+            "es": "unzipper: Zip Slip por chequeo de prefijo de string (fix de junio, advisory recién ahora)",
+            "en": "unzipper: Zip Slip via a string-prefix check (fixed in June, advisory only now)",
+            "fr": "unzipper : Zip Slip via une vérification de préfixe (corrigé en juin, advisory seulement maintenant)"
+          },
+          "body_html": {
+            "es": "<p><strong>GHSA-2756-j7rr-9464</strong> (CVE-2026-59972, <strong>CVSS 3.1 8.1</strong>): la protección de <code>unzipper</code> contra path traversal comparaba prefijos de string sin respetar el límite de directorio, así que una entry podía escribir en un directorio <strong>hermano</strong> del destino (pensá <code>/app/uploads</code> vs <code>/app/uploads-evil</code>). Afecta <code>&lt;= 0.12.3</code>; el fix es <strong>0.12.4</strong>, publicado en <strong>junio de 2026</strong>, y el advisory recién salió el 7 de diciembre. Si estás al día no hay apuro, pero revisá lockfiles viejos y dependencias transitivas: Dependabot te lo va a marcar ahora.</p>",
+            "en": "<p><strong>GHSA-2756-j7rr-9464</strong> (CVE-2026-59972, <strong>CVSS 3.1 8.1</strong>): <code>unzipper</code>'s path traversal guard compared string prefixes without enforcing the directory boundary, so an entry could write into a <strong>sibling</strong> of the target directory (think <code>/app/uploads</code> versus <code>/app/uploads-evil</code>). Affects <code>&lt;= 0.12.3</code>; the fix is <strong>0.12.4</strong>, published in <strong>June 2026</strong>, and the advisory only went out on 7 December. If you are current there is no rush, but check old lockfiles and transitive dependencies: Dependabot will flag it now.</p>",
+            "fr": "<p><strong>GHSA-2756-j7rr-9464</strong> (CVE-2026-59972, <strong>CVSS 3.1 8.1</strong>) : la protection de <code>unzipper</code> contre le path traversal comparait des préfixes de chaîne sans respecter la frontière de répertoire, si bien qu'une entrée pouvait écrire dans un répertoire <strong>voisin</strong> de la cible (pensez <code>/app/uploads</code> contre <code>/app/uploads-evil</code>). Versions touchées : <code>&lt;= 0.12.3</code> ; le correctif est <strong>0.12.4</strong>, publié en <strong>juin 2026</strong>, et l'advisory n'est sorti que le 7 décembre. Si vous êtes à jour, rien d'urgent, mais vérifiez les vieux lockfiles et les dépendances transitives : Dependabot va le signaler maintenant.</p>"
+          },
+          "source": {
+            "url": "https://github.com/advisories/GHSA-2756-j7rr-9464",
+            "label": "github.com/advisories"
+          }
+        }
+      ]
+    },
+    {
+      "id": "architecture",
+      "name": "Architecture & Best Practices",
+      "theme": "architecture",
+      "icon_emoji": "🏗️",
+      "anchor": "aurora-parallel-query-best-practices",
+      "updates": [
+        {
+          "id": "aurora-parallel-query-best-practices",
+          "tag": "notable",
+          "date": "07 Dec 2026",
+          "title": {
+            "es": "Parallel query en Postgres: AWS recomienda apagarlo por defecto en OLTP, con la cuenta de work_mem",
+            "en": "Parallel query in Postgres: AWS recommends turning it off by default for OLTP, with the work_mem math",
+            "fr": "Parallel query dans Postgres : AWS recommande de le désactiver par défaut en OLTP, calcul de work_mem à l'appui"
+          },
+          "body_html": {
+            "es": "<p>La parte 2 de la serie de AWS sobre parallel query en Aurora PostgreSQL y RDS for PostgreSQL es de esas lecturas que te ahorran un incidente. La recomendación: en OLTP de alta concurrencia, <strong><code>max_parallel_workers_per_gather = 0</code></strong> y prenderlo solo para queries analíticas probadas. Aurora PostgreSQL 18 ya viene así; en Aurora 17 o anterior y en RDS el default es 2 y lo tenés que cambiar vos. El porqué, con números: los workers no cuentan en <code>max_connections</code> pero sí en <code>max_parallel_workers</code>, así que con 8 slots bastan <strong>4 queries con 2 workers</strong> para agotar el pool; y cada worker más el leader asigna su propio <code>work_mem</code> por cada sort o hash: 4 workers + leader × 64 MB = <strong>320 MB por nodo de sort</strong>, y 20 de esas queries en paralelo son unos <strong>6,4 GB</strong> solo en <code>work_mem</code>. Response time contra throughput, la eterna. Guardate este post.</p>",
+            "en": "<p>Part 2 of AWS's series on parallel query in Aurora PostgreSQL and RDS for PostgreSQL is the kind of read that saves you an incident. The recommendation: on high-concurrency OLTP, set <strong><code>max_parallel_workers_per_gather = 0</code></strong> and enable it only for tested analytical queries. Aurora PostgreSQL 18 already ships that way; on Aurora 17 or earlier and on RDS the default is 2 and you change it yourself. The why, with numbers: workers do not count against <code>max_connections</code> but do take <code>max_parallel_workers</code> slots, so with 8 slots just <strong>4 queries with 2 workers</strong> exhaust the pool; and each worker plus the leader allocates its own <code>work_mem</code> per sort or hash: 4 workers + leader × 64 MB = <strong>320 MB per sort node</strong>, and 20 such concurrent queries are about <strong>6.4 GB</strong> of <code>work_mem</code> alone. Response time versus throughput, as ever. Bookmark this one.</p>",
+            "fr": "<p>La partie 2 de la série d'AWS sur le parallel query dans Aurora PostgreSQL et RDS for PostgreSQL est le genre de lecture qui évite un incident. La recommandation : en OLTP à forte concurrence, <strong><code>max_parallel_workers_per_gather = 0</code></strong> et l'activer seulement pour des requêtes analytiques testées. Aurora PostgreSQL 18 est déjà configuré ainsi ; sur Aurora 17 ou antérieur et sur RDS, la valeur par défaut est 2 et c'est à vous de la changer. Le pourquoi, chiffres à l'appui : les workers ne comptent pas dans <code>max_connections</code> mais occupent des slots de <code>max_parallel_workers</code>, donc avec 8 slots, <strong>4 requêtes à 2 workers</strong> suffisent à épuiser le pool ; et chaque worker plus le leader alloue son propre <code>work_mem</code> par sort ou hash : 4 workers + leader × 64 Mo = <strong>320 Mo par nœud de tri</strong>, et 20 requêtes de ce type en parallèle font environ <strong>6,4 Go</strong> rien qu'en <code>work_mem</code>. Temps de réponse contre débit, l'éternel compromis. À garder en favori.</p>"
+          },
+          "source": {
+            "url": "https://aws.amazon.com/blogs/database/parallel-query-in-amazon-aurora-postgresql-and-amazon-rds-for-postgresql-part-2-challenges-monitoring-and-best-practices/",
+            "label": "aws.amazon.com/blogs"
+          }
+        },
+        {
+          "id": "cloudflare-api-shield-schema-analytics",
+          "tag": "beta",
+          "date": "07 Dec 2026",
+          "title": {
+            "es": "Cloudflare API Shield: Schema analytics para ver violaciones antes de forzar la validación",
+            "en": "Cloudflare API Shield: Schema analytics to inspect violations before enforcing validation",
+            "fr": "Cloudflare API Shield : Schema analytics pour examiner les violations avant d'imposer la validation"
+          },
+          "body_html": {
+            "es": "<p>API Shield suma <strong>Schema analytics</strong> (beta, solo lectura): para cada operación guardada ves el porcentaje diario de requests que violan el schema que Cloudflare aprendió solo, agrupado por campo y restricción, con ejemplos filtrables. Es exactamente el paso que falta en un rollout sano de validación de contratos: <strong>medir en modo observación antes de bloquear</strong>, para no tirar abajo a un cliente legítimo que manda un campo opcional raro. Los números son estimaciones sobre muestras, así que usalos para decidir, no para auditar.</p>",
+            "en": "<p>API Shield adds <strong>Schema analytics</strong> (beta, read-only): for each saved operation you see the daily percentage of requests violating the schema Cloudflare learned automatically, grouped by field and constraint, with filterable examples. It is exactly the step a healthy contract-validation rollout needs: <strong>measure in observe mode before you block</strong>, so you do not take down a legitimate client sending an odd optional field. The numbers are estimates from sampled data, so use them to decide, not to audit.</p>",
+            "fr": "<p>API Shield ajoute <strong>Schema analytics</strong> (bêta, lecture seule) : pour chaque opération enregistrée, vous voyez le pourcentage quotidien de requêtes qui violent le schéma appris automatiquement par Cloudflare, groupées par champ et contrainte, avec des exemples filtrables. C'est précisément l'étape qui manque à un déploiement sain de validation de contrat : <strong>mesurer en mode observation avant de bloquer</strong>, pour ne pas casser un client légitime qui envoie un champ optionnel inhabituel. Les chiffres sont des estimations sur échantillon : servez-vous-en pour décider, pas pour auditer.</p>"
+          },
+          "source": {
+            "url": "https://developers.cloudflare.com/changelog/post/2026-12-07-learned-schema-analytics/",
+            "label": "developers.cloudflare.com"
+          }
+        },
+        {
+          "id": "kubernetes-psi-resource-contention",
+          "tag": "minor",
+          "date": "01 Dec 2026",
+          "title": {
+            "es": "Kubernetes: usar PSI para diagnosticar contención más allá del % de CPU",
+            "en": "Kubernetes: using PSI to diagnose contention beyond CPU utilization",
+            "fr": "Kubernetes : utiliser PSI pour diagnostiquer la contention au-delà du taux CPU"
+          },
+          "body_html": {
+            "es": "<p>Post del blog de Kubernetes sobre <strong>Pressure Stall Information</strong> de Linux. La idea central: un nodo al 100% de CPU puede tener 2 tareas en 2 CPUs o 6 tareas peleándose por esas mismas 2, y el porcentaje de uso se ve igual. PSI mide <strong>cuánto tiempo esperan</strong> las tareas por CPU, memoria o I/O, que es lo que de verdad explica la latencia. Si tus p99 suben y el dashboard de CPU dice que todo bien, este es el próximo lugar donde mirar.</p>",
+            "en": "<p>A Kubernetes blog post on Linux <strong>Pressure Stall Information</strong>. The core idea: a node at 100% CPU can have 2 tasks on 2 CPUs or 6 tasks fighting over the same 2, and the utilization number looks the same. PSI measures <strong>how long tasks wait</strong> for CPU, memory or I/O, which is what actually explains latency. If your p99 climbs while the CPU dashboard says all is fine, this is the next place to look.</p>",
+            "fr": "<p>Un billet du blog Kubernetes sur la <strong>Pressure Stall Information</strong> de Linux. L'idée centrale : un nœud à 100 % de CPU peut avoir 2 tâches sur 2 CPU ou 6 tâches qui se disputent les mêmes 2, et le taux d'utilisation est identique. PSI mesure <strong>combien de temps les tâches attendent</strong> le CPU, la mémoire ou les I/O, ce qui explique réellement la latence. Si votre p99 grimpe alors que le dashboard CPU semble normal, c'est là qu'il faut regarder ensuite.</p>"
+          },
+          "source": {
+            "url": "https://kubernetes.io/blog/2026/12/01/using-psi-to-diagnose-kubernetes-resource-contention/",
+            "label": "kubernetes.io"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fullstack",
+      "name": "Fullstack",
+      "theme": "fullstack",
+      "icon_emoji": "🔗",
+      "anchor": "sveltekit-adapter-cloudflare-9-1",
+      "updates": [
+        {
+          "id": "sveltekit-adapter-cloudflare-9-1",
+          "tag": "minor",
+          "date": "07 Dec 2026",
+          "title": {
+            "es": "SvelteKit adapter-cloudflare 9.1: vite preview corre dentro de workerd",
+            "en": "SvelteKit adapter-cloudflare 9.1: vite preview runs inside workerd",
+            "fr": "SvelteKit adapter-cloudflare 9.1 : vite preview s'exécute dans workerd"
+          },
+          "body_html": {
+            "es": "<p><code>@sveltejs/adapter-cloudflare</code> 9.1.0 hace que <code>vite preview</code> corra en <strong>workerd</strong> usando el Cloudflare Vite plugin, así que el preview local usa el mismo runtime que producción en vez de Node. Menos sorpresas con APIs que existen en Node y no en Workers. Sale junto con <code>@sveltejs/kit</code> 3.5.1, que corrige el <code>Content-Type</code> de los assets leídos con <code>read</code> en dev.</p>",
+            "en": "<p><code>@sveltejs/adapter-cloudflare</code> 9.1.0 makes <code>vite preview</code> run in <strong>workerd</strong> through the Cloudflare Vite plugin, so the local preview uses the same runtime as production instead of Node. Fewer surprises from APIs that exist in Node but not in Workers. It ships alongside <code>@sveltejs/kit</code> 3.5.1, which fixes the <code>Content-Type</code> of assets read with <code>read</code> in dev.</p>",
+            "fr": "<p><code>@sveltejs/adapter-cloudflare</code> 9.1.0 fait tourner <code>vite preview</code> dans <strong>workerd</strong> via le Cloudflare Vite plugin, donc le preview local utilise le même runtime que la production au lieu de Node. Moins de surprises avec des API présentes dans Node mais pas dans Workers. Publié avec <code>@sveltejs/kit</code> 3.5.1, qui corrige le <code>Content-Type</code> des assets lus avec <code>read</code> en dev.</p>"
+          },
+          "source": {
+            "url": "https://github.com/sveltejs/kit/releases/tag/%40sveltejs/adapter-cloudflare%409.1.0",
+            "label": "github.com/sveltejs"
+          }
+        }
+      ]
+    }
+  ],
+  "notable_trends": [
+    {
+      "es": "Los frameworks se achican para correr en todos lados: Hono v5 saca CommonJS y los adapters del core, y el adapter de SvelteKit para Cloudflare previsualiza en workerd. El mensaje es el mismo: desarrollá contra el runtime real y pagá solo por lo que importás.",
+      "en": "Frameworks are slimming down to run everywhere: Hono v5 drops CommonJS and moves adapters out of the core, and SvelteKit's Cloudflare adapter previews in workerd. The message is the same: develop against the real runtime and pay only for what you import.",
+      "fr": "Les frameworks s'allègent pour tourner partout : Hono v5 abandonne CommonJS et sort les adapters du core, et l'adapter Cloudflare de SvelteKit prévisualise dans workerd. Le message est le même : développez contre le vrai runtime et ne payez que ce que vous importez."
+    },
+    {
+      "es": "Mañana, miércoles 9 de diciembre, salen los parches de seguridad HIGH de Node.js 26.x, 24.x y 22.x. Si tu pipeline también arrastra tar 7.x, aprovechá la misma ventana de deploy para subir las dos cosas.",
+      "en": "Tomorrow, Wednesday 9 December, the HIGH Node.js security patches for 26.x, 24.x and 22.x land. If your pipeline still carries tar 7.x, use the same deploy window to upgrade both.",
+      "fr": "Demain, mercredi 9 décembre, arrivent les correctifs de sécurité HIGH de Node.js 26.x, 24.x et 22.x. Si votre pipeline embarque encore tar 7.x, profitez de la même fenêtre de déploiement pour mettre à jour les deux."
+    }
+  ]
+}

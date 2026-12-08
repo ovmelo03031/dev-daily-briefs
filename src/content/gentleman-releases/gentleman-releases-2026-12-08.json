@@ -1,0 +1,58 @@
+{
+  "title": {
+    "es": "Gentleman Releases — 08 Dec 2026",
+    "en": "Gentleman Releases — 08 Dec 2026",
+    "fr": "Gentleman Releases — 08 Dec 2026"
+  },
+  "description": {
+    "es": "gentle-ai v5.2.0: límites de sesión de Gentle Shell configurables con defaults más altos, updates en Windows que conservan el estado del usuario y ssh/scp/sftp/rsync denegados por defecto en OpenCode y Kilocode",
+    "en": "gentle-ai v5.2.0: adjustable Gentle Shell session limits with higher defaults, Windows updates that keep user state, and ssh/scp/sftp/rsync denied by default on OpenCode and Kilocode",
+    "fr": "gentle-ai v5.2.0 : limites de session Gentle Shell réglables avec des valeurs par défaut plus hautes, mises à jour Windows qui conservent l'état utilisateur et ssh/scp/sftp/rsync refusés par défaut sur OpenCode et Kilocode"
+  },
+  "pubDate": "2026-12-08",
+  "category": "gentleman-releases",
+  "highlights": [
+    {
+      "text": {
+        "es": "gentle-ai v5.2.0 — minor: límites de Gentle Shell configurables (8 GiB, 4 CPUs por defecto) y utilidades remotas denegadas en OpenCode/Kilocode",
+        "en": "gentle-ai v5.2.0 — minor: adjustable Gentle Shell limits (8 GiB, 4 CPUs by default) and remote utilities denied on OpenCode/Kilocode",
+        "fr": "gentle-ai v5.2.0 — mineure : limites Gentle Shell réglables (8 Gio, 4 CPU par défaut) et utilitaires distants refusés sur OpenCode/Kilocode"
+      },
+      "anchor": "gentle-ai-v5-2-0",
+      "icon": "simple-icons:github"
+    }
+  ],
+  "tools": [
+    {
+      "id": "gentle-ai",
+      "name": "gentle-ai",
+      "publisher": "Gentleman-Programming",
+      "theme": "releases-gentle-ai",
+      "icon_emoji": "🎩",
+      "anchor": "gentle-ai",
+      "version": "v5.2.0",
+      "updates": [
+        {
+          "id": "gentle-ai-v5-2-0",
+          "tag": "feature",
+          "title": {
+            "es": "v5.2.0 — Límites de sesión de Gentle Shell ajustables y updates más seguros en Windows",
+            "en": "v5.2.0 — Adjustable Gentle Shell session limits and safer Windows updates",
+            "fr": "v5.2.0 — Limites de session Gentle Shell réglables et mises à jour Windows plus sûres"
+          },
+          "body_html": {
+            "es": "<p>Release minor: el módulo Go sigue en <code>/v5</code> y el contrato del proveedor queda congelado byte a byte en <code>1.7.0</code>. Lo grande es que las sesiones de Gentle Shell ya no corren con límites fijos (3 GiB, una CPU, 64 procesos en Windows), que hacían que builds medianos y grandes murieran por falta de memoria o con <code>0xc0000409</code>. Ahora el presupuesto vive en <code>~/.gentle-ai/shell-limits.json</code> y lo manejás con <code>gentle-ai shell limits [--cpus N] [--memory SIZE] [--swap SIZE] [--tasks N] [--reset]</code>. Los defaults suben a 8 GiB de memoria, 4 CPUs y 512 tareas o procesos en Linux y Windows (swap sigue en 0 en Linux); un valor inválido o editado a mano rechaza el lanzamiento en vez de correr sin límites. En macOS el comando sigue rechazado.</p><p><strong>Ojo con esto, que es breaking:</strong> el overlay de permisos de OpenCode y Kilocode ahora <strong>deniega</strong> <code>ssh</code>, <code>scp</code>, <code>sftp</code> y <code>rsync</code> por defecto en vez de preguntar, incluyendo formas con ruta absoluta, wrappers (<code>command</code>, <code>exec</code>, <code>env</code>) y comillas. Si venís de v5.1.0 con las ocho claves <code>ask</code> intactas, se migran solas a <code>deny</code>; una config personalizada no se toca. Para volver a usar alguna, habilitala en tu propia config.</p><p>En Windows, los updates de Gentle Shell ahora conservan home, config y estado, mantienen tus symlinks y reportan escrituras tardías en vez de perderlas; si el rename falla porque Gentle Shell sigue corriendo, el error te nombra los procesos <code>gentle-shell</code>. La caché de descarga ya no cae dentro del destino de instalación, los backups reemplazados se limpian con confirmación y el PATH de lanzamiento incluye Windows PowerShell. Además, el feed de escritorio publica para sesiones supervisadas, OpenCode ve los subagentes ODD gestionados y la review nativa suma fixes de robustez (reintentos con el archivo bloqueado en Windows, kill switch en clones SMB/UNC, rechazo temprano de parches que exceden el límite de lectura). Después de actualizar, corré <code>gentle-ai sync</code>.</p>",
+            "en": "<p>Minor release: the Go module stays at <code>/v5</code> and the provider contract remains byte-frozen at <code>1.7.0</code>. The headline: Gentle Shell sessions no longer run inside fixed limits (3 GiB, one CPU, 64 Windows processes), which made medium and large builds fail with out-of-memory errors or <code>0xc0000409</code>. The budget now lives in <code>~/.gentle-ai/shell-limits.json</code> and is managed with <code>gentle-ai shell limits [--cpus N] [--memory SIZE] [--swap SIZE] [--tasks N] [--reset]</code>. Defaults rise to 8 GiB memory, 4 CPUs and 512 tasks or processes on Linux and Windows (Linux swap stays 0); an edited or invalid setting refuses the launch instead of running unbounded. macOS still refuses the command.</p><p><strong>Heads up, this one is breaking:</strong> the OpenCode and Kilocode permission overlay now <strong>denies</strong> <code>ssh</code>, <code>scp</code>, <code>sftp</code> and <code>rsync</code> by default instead of asking, across absolute-path, wrapper (<code>command</code>, <code>exec</code>, <code>env</code>) and quoted forms. An install upgraded from v5.1.0 with the eight untouched managed <code>ask</code> keys is migrated to <code>deny</code> in place; customized configs are left alone. To use a utility again, re-enable it in your own config.</p><p>On Windows, Gentle Shell updates now carry home, config and state, preserve user symlinks and report late writes instead of losing them; when a rename is blocked because Gentle Shell is still running, the error names the running <code>gentle-shell</code> processes. The download cache no longer sits inside the install destination, replaced backups are cleaned up with confirmation, and the launch PATH includes Windows PowerShell. The desktop feed also publishes for supervised sessions, OpenCode now lists the managed ODD subagents, and native review gets robustness fixes (retries while Windows holds a file, kill switch on SMB/UNC clones, early refusal of patches over the read limit). Run <code>gentle-ai sync</code> after upgrading.</p>",
+            "fr": "<p>Version mineure : le module Go reste en <code>/v5</code> et le contrat du fournisseur reste figé octet pour octet en <code>1.7.0</code>. L'essentiel : les sessions Gentle Shell ne tournent plus dans des limites fixes (3 Gio, un CPU, 64 processus sous Windows), qui faisaient échouer les builds moyens et gros par manque de mémoire ou avec <code>0xc0000409</code>. Le budget vit désormais dans <code>~/.gentle-ai/shell-limits.json</code> et se gère avec <code>gentle-ai shell limits [--cpus N] [--memory SIZE] [--swap SIZE] [--tasks N] [--reset]</code>. Les valeurs par défaut passent à 8 Gio de mémoire, 4 CPU et 512 tâches ou processus sous Linux et Windows (swap toujours à 0 sous Linux) ; un réglage modifié ou invalide refuse le lancement au lieu de tourner sans limite. macOS refuse toujours la commande.</p><p><strong>Attention, c'est un breaking change :</strong> l'overlay de permissions d'OpenCode et Kilocode <strong>refuse</strong> désormais <code>ssh</code>, <code>scp</code>, <code>sftp</code> et <code>rsync</code> par défaut au lieu de demander, y compris sous forme de chemin absolu, de wrapper (<code>command</code>, <code>exec</code>, <code>env</code>) ou entre guillemets. Une installation venant de v5.1.0 avec les huit clés <code>ask</code> gérées intactes est migrée vers <code>deny</code> sur place ; une config personnalisée n'est pas modifiée. Pour réutiliser un utilitaire, réactivez-le dans votre propre config.</p><p>Sous Windows, les mises à jour de Gentle Shell conservent désormais home, config et état, préservent les liens symboliques et signalent les écritures tardives au lieu de les perdre ; si le renommage échoue parce que Gentle Shell tourne encore, l'erreur nomme les processus <code>gentle-shell</code>. Le cache de téléchargement ne se trouve plus dans la destination d'installation, les sauvegardes remplacées sont nettoyées avec confirmation et le PATH de lancement inclut Windows PowerShell. Le flux desktop publie aussi pour les sessions supervisées, OpenCode liste les sous-agents ODD gérés et la review native reçoit des correctifs de robustesse (nouvelles tentatives quand Windows verrouille un fichier, kill switch sur clones SMB/UNC, refus anticipé des patchs dépassant la limite de lecture). Lancez <code>gentle-ai sync</code> après la mise à jour.</p>"
+          },
+          "date": "07 Dec 2026",
+          "source": {
+            "url": "https://github.com/Gentleman-Programming/gentle-ai/releases/tag/v5.2.0",
+            "label": "github.com/Gentleman-Programming/gentle-ai"
+          }
+        }
+      ]
+    }
+  ],
+  "notable_trends": []
+}

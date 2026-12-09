@@ -1,0 +1,442 @@
+{
+  "title": {
+    "es": "Backend & Fullstack Daily — 9 Dic 2026",
+    "en": "Backend & Fullstack Daily — 9 Dec 2026",
+    "fr": "Backend & Fullstack Daily — 9 déc. 2026"
+  },
+  "description": {
+    "es": "El driver de MongoDB para Node publica dos CVEs (SRV con CVSS 9.1 y fuga de respuestas con timeoutMS); Valkey y Redis sacan releases de seguridad con fixes en Sentinel y el debugger de Lua; Cloudflare sube el storage de R2 y lanza cf 1.0; GitHub escanea secretos en los logs de Actions; Aurora abre la preview de PostgreSQL 19.",
+    "en": "The MongoDB Node.js driver discloses two CVEs (SRV redirect at CVSS 9.1 and cross-user replies with timeoutMS); Valkey and Redis ship security releases fixing Sentinel and the Lua debugger; Cloudflare raises R2 storage pricing and ships cf 1.0; GitHub scans Actions logs for secrets; Aurora opens a PostgreSQL 19 preview.",
+    "fr": "Le driver MongoDB pour Node publie deux CVE (redirection SRV à CVSS 9.1 et réponses croisées avec timeoutMS) ; Valkey et Redis publient des releases de sécurité pour Sentinel et le debugger Lua ; Cloudflare augmente le prix du stockage R2 et sort cf 1.0 ; GitHub scanne les logs Actions à la recherche de secrets ; Aurora ouvre une preview de PostgreSQL 19."
+  },
+  "pubDate": "2026-12-09",
+  "category": "backend-fullstack",
+  "highlights": [
+    {
+      "text": {
+        "es": "Driver MongoDB Node: CVE SRV 9.1, fix en 7.8.0",
+        "en": "MongoDB Node driver: SRV CVE 9.1, fix in 7.8.0",
+        "fr": "Driver MongoDB Node : CVE SRV 9.1, fix en 7.8.0"
+      },
+      "anchor": "mongodb-node-srv-redirect",
+      "icon": "lucide:shield"
+    },
+    {
+      "text": {
+        "es": "Valkey: 8 CVEs parcheados en seis ramas",
+        "en": "Valkey: 8 CVEs patched across six branches",
+        "fr": "Valkey : 8 CVE corrigées sur six branches"
+      },
+      "anchor": "valkey-9-2-2-security",
+      "icon": "lucide:shield"
+    },
+    {
+      "text": {
+        "es": "Redis 8.12.2: inyección en sentinel.conf",
+        "en": "Redis 8.12.2: sentinel.conf injection fixed",
+        "fr": "Redis 8.12.2 : injection sentinel.conf corrigée"
+      },
+      "anchor": "redis-8-12-2-security",
+      "icon": "lucide:shield"
+    },
+    {
+      "text": {
+        "es": "R2 sube el storage a $0,0185/GB-mes en 2027",
+        "en": "R2 storage rises to $0.0185/GB-month in 2027",
+        "fr": "R2 : stockage à 0,0185 $/Go-mois en 2027"
+      },
+      "anchor": "cloudflare-r2-pricing-2027",
+      "icon": "simple-icons:cloudflare"
+    },
+    {
+      "text": {
+        "es": "GitHub: secret scanning en logs de Actions, GA",
+        "en": "GitHub: secret scanning in Actions logs is GA",
+        "fr": "GitHub : secret scanning des logs Actions en GA"
+      },
+      "anchor": "github-secret-scanning-actions-logs",
+      "icon": "simple-icons:github"
+    },
+    {
+      "text": {
+        "es": "Aurora PostgreSQL 19 en preview, con REPACK",
+        "en": "Aurora PostgreSQL 19 in preview, with REPACK",
+        "fr": "Aurora PostgreSQL 19 en preview, avec REPACK"
+      },
+      "anchor": "aurora-postgresql-19-preview",
+      "icon": "simple-icons:postgresql"
+    },
+    {
+      "text": {
+        "es": "Cloudflare CLI cf 1.0: GA, 2.900 comandos",
+        "en": "Cloudflare CLI cf 1.0: GA, 2,900 commands",
+        "fr": "Cloudflare CLI cf 1.0 : GA, 2 900 commandes"
+      },
+      "anchor": "cloudflare-cf-cli-1-0",
+      "icon": "lucide:terminal"
+    }
+  ],
+  "tools": [
+    {
+      "id": "top-stories",
+      "name": "Top Stories",
+      "theme": "top-stories",
+      "icon_emoji": "🔥",
+      "anchor": "mongodb-node-srv-redirect",
+      "updates": [
+        {
+          "id": "mongodb-node-srv-redirect",
+          "tag": "security",
+          "date": "08 Dec 2026",
+          "title": {
+            "es": "Driver MongoDB para Node (CVE-2026-126837, CVSS 9.1): un registro SRV manipulado redirige el tráfico a otro host",
+            "en": "MongoDB Node.js driver (CVE-2026-126837, CVSS 9.1): a crafted SRV record redirects traffic to another host",
+            "fr": "Driver MongoDB pour Node (CVE-2026-126837, CVSS 9.1) : un enregistrement SRV forgé redirige le trafic vers un autre hôte"
+          },
+          "body_html": {
+            "es": "<p>Si conectás con <code>mongodb+srv://</code>, prestá atención. Un registro SRV cuyo <code>target</code> termina en el dominio esperado pero tiene una <code>/</code> en el medio pasa el chequeo de mismo dominio, y el driver arma la dirección con lo que está antes de la barra. Resultado: el tráfico va a un host del atacante y <strong>TLS no te salva</strong>, porque el driver valida el certificado contra ese host, que es del atacante. El CVSS v4 es <strong>9.1</strong>, pero hay que controlar las respuestas DNS que recibe el driver: no se dispara desde el connection string ni desde input de la app. Afecta desde <code>&gt;= 3.3.3</code> hasta <code>&lt; 7.8.0</code>, y el <strong>único fix es 7.8.0</strong>. No hay parche para 6.x. El workaround es usar <code>mongodb://</code> con la lista de hosts, que no hace lookup SRV. La 7.8.0 salió el 30 de octubre y el advisory entró a la base global de GitHub recién el 8 de diciembre, así que si no actualizaste, este es el empujón. Ojo con Mongoose 8: la 8.24.13 declara <code>mongodb ~6.20.0</code>, o sea que queda en una rama sin fix. Mongoose 9.13.3 usa <code>~7.9</code> y está cubierto.</p>",
+            "en": "<p>If you connect with <code>mongodb+srv://</code>, pay attention. An SRV record whose <code>target</code> ends in the expected domain but contains a <code>/</code> passes the same-domain check, and the driver builds the address from whatever precedes the slash. Traffic then goes to an attacker host and <strong>TLS does not help</strong>, because the driver validates the certificate against that host, which the attacker owns. CVSS v4 is <strong>9.1</strong>, but exploitation requires control of the DNS responses the driver receives: it cannot be triggered from the connection string or from application input. Affected range is <code>&gt;= 3.3.3</code> to <code>&lt; 7.8.0</code>, and the <strong>only fix is 7.8.0</strong>. There is no 6.x patch. The workaround is a <code>mongodb://</code> string with a host list, which skips the SRV lookup. 7.8.0 shipped on October 30 and the advisory only reached GitHub's global database on December 8, so if you have not upgraded, this is the nudge. Watch Mongoose 8: 8.24.13 declares <code>mongodb ~6.20.0</code>, which sits on a branch with no fix. Mongoose 9.13.3 uses <code>~7.9</code> and is covered.</p>",
+            "fr": "<p>Si vous vous connectez avec <code>mongodb+srv://</code>, attention. Un enregistrement SRV dont le <code>target</code> se termine par le domaine attendu mais contient un <code>/</code> passe la vérification de même domaine, et le driver construit l'adresse avec ce qui précède la barre. Le trafic part alors vers un hôte de l'attaquant et <strong>TLS ne protège pas</strong>, car le driver valide le certificat contre cet hôte, qui appartient à l'attaquant. Le CVSS v4 est de <strong>9.1</strong>, mais l'exploitation exige de contrôler les réponses DNS reçues par le driver : impossible de la déclencher depuis la connection string ou une entrée de l'application. Versions touchées : <code>&gt;= 3.3.3</code> à <code>&lt; 7.8.0</code>, et le <strong>seul correctif est 7.8.0</strong>. Pas de patch 6.x. Contournement : une chaîne <code>mongodb://</code> avec la liste des hôtes, sans lookup SRV. La 7.8.0 est sortie le 30 octobre et l'advisory n'est arrivé dans la base globale de GitHub que le 8 décembre : si vous n'avez pas mis à jour, c'est le moment. Attention à Mongoose 8 : la 8.24.13 déclare <code>mongodb ~6.20.0</code>, une branche sans correctif. Mongoose 9.13.3 utilise <code>~7.9</code> et est couvert.</p>"
+          },
+          "source": {
+            "url": "https://github.com/advisories/GHSA-qmhq-mh7j-xr7c",
+            "label": "github.com/advisories"
+          }
+        },
+        {
+          "id": "valkey-9-2-2-security",
+          "tag": "security",
+          "date": "09 Dec 2026",
+          "title": {
+            "es": "Valkey 9.2.2, 9.1.5, 9.0.9, 8.1.13, 8.0.14 y 7.2.17: ocho CVEs, urgencia SECURITY",
+            "en": "Valkey 9.2.2, 9.1.5, 9.0.9, 8.1.13, 8.0.14 and 7.2.17: eight CVEs, SECURITY urgency",
+            "fr": "Valkey 9.2.2, 9.1.5, 9.0.9, 8.1.13, 8.0.14 et 7.2.17 : huit CVE, urgence SECURITY"
+          },
+          "body_html": {
+            "es": "<p>Valkey sacó releases en <strong>seis ramas</strong> a la vez, marcadas como <strong>Upgrade urgency SECURITY</strong>. Son ocho CVEs (de <code>CVE-2026-125939</code> a <code>CVE-2026-125947</code>), todos con advisory de severidad alta. Lo más jugoso: los mensajes <em>hello</em> de <strong>Sentinel</strong> filtraban la password del primario y podían redirigir el monitoreo a una dirección del atacante (<code>CVE-2026-125944</code>), y un newline en el hostname permitía inyectar configuración (<code>CVE-2026-125945</code>). El resto son use-after-free y heap overflows en el debugger de Lua, <code>RESTORE</code>, <code>FUNCTION RESTORE</code> y <code>HSETEX</code>. Si corrés Sentinel o dejás que clientes usen <code>SCRIPT DEBUG</code> o <code>RESTORE</code>, actualizá ya. La 9.2.2 además trae un montón de fixes de replicación y cluster.</p>",
+            "en": "<p>Valkey shipped releases on <strong>six branches</strong> at once, flagged <strong>Upgrade urgency SECURITY</strong>. There are eight CVEs (<code>CVE-2026-125939</code> through <code>CVE-2026-125947</code>), all with high-severity advisories. The headline: <strong>Sentinel</strong> hello messages leaked the primary's password and could redirect monitoring to an attacker address (<code>CVE-2026-125944</code>), and a newline in the hostname allowed configuration injection (<code>CVE-2026-125945</code>). The rest are use-after-free and heap overflow bugs in the Lua debugger, <code>RESTORE</code>, <code>FUNCTION RESTORE</code> and <code>HSETEX</code>. If you run Sentinel or let clients use <code>SCRIPT DEBUG</code> or <code>RESTORE</code>, upgrade now. 9.2.2 also carries a long list of replication and cluster fixes.</p>",
+            "fr": "<p>Valkey a publié des releases sur <strong>six branches</strong> en même temps, marquées <strong>Upgrade urgency SECURITY</strong>. Huit CVE (de <code>CVE-2026-125939</code> à <code>CVE-2026-125947</code>), toutes avec un advisory de sévérité haute. Le plus important : les messages <em>hello</em> de <strong>Sentinel</strong> divulguaient le mot de passe du primaire et pouvaient rediriger la surveillance vers une adresse de l'attaquant (<code>CVE-2026-125944</code>), et un retour à la ligne dans le hostname permettait d'injecter de la configuration (<code>CVE-2026-125945</code>). Le reste : use-after-free et heap overflows dans le debugger Lua, <code>RESTORE</code>, <code>FUNCTION RESTORE</code> et <code>HSETEX</code>. Si vous utilisez Sentinel ou laissez les clients accéder à <code>SCRIPT DEBUG</code> ou <code>RESTORE</code>, mettez à jour maintenant. La 9.2.2 apporte aussi de nombreux correctifs de réplication et de cluster.</p>"
+          },
+          "source": {
+            "url": "https://github.com/valkey-io/valkey/releases/tag/9.2.2",
+            "label": "github.com/valkey-io"
+          }
+        },
+        {
+          "id": "redis-8-12-2-security",
+          "tag": "security",
+          "date": "08 Dec 2026",
+          "title": {
+            "es": "Redis 8.12.2 (y 8.10.5, 8.8.6, 8.6.10, 8.4.10): inyección en sentinel.conf que puede terminar en RCE",
+            "en": "Redis 8.12.2 (plus 8.10.5, 8.8.6, 8.6.10, 8.4.10): sentinel.conf injection that can lead to RCE",
+            "fr": "Redis 8.12.2 (et 8.10.5, 8.8.6, 8.6.10, 8.4.10) : injection dans sentinel.conf pouvant mener à une RCE"
+          },
+          "body_html": {
+            "es": "<p>Redis también sacó parches de seguridad en cinco ramas, un día antes que Valkey y con fixes de la misma familia. En <strong>Sentinel</strong>, un run ID o una dirección recibidos en un mensaje <em>hello</em> se escribían sin comillas en <code>sentinel.conf</code>, así que un valor manipulado podía inyectar líneas en la config y terminar en <strong>ejecución remota de código</strong>. Además: el I/O del debugger de Lua (<code>SCRIPT DEBUG</code>) estaba atado a una conexión global y permitía cruzar usuarios de ACL, los comandos encolados en <code>MULTI</code>/<code>EXEC</code> de un usuario borrado corrían como <code>default</code>, y un JSON muy anidado en queries de Vector Sets tiraba el server. Las notas no publican IDs de CVE. Corras Redis o Valkey, el mensaje es el mismo: parcheá.</p>",
+            "en": "<p>Redis also shipped security patches on five branches, a day before Valkey and with fixes of the same kind. In <strong>Sentinel</strong>, a run ID or address received in a <em>hello</em> message was written unquoted to <code>sentinel.conf</code>, so a crafted value could inject lines into the config and lead to <strong>remote code execution</strong>. Also fixed: Lua debugger (<code>SCRIPT DEBUG</code>) I/O was bound to a global connection and allowed access across ACL users, commands queued in <code>MULTI</code>/<code>EXEC</code> by a deleted user ran as <code>default</code>, and deeply nested JSON in Vector Set queries crashed the server. The notes list no CVE IDs. Whether you run Redis or Valkey, the message is the same: patch.</p>",
+            "fr": "<p>Redis a lui aussi publié des patchs de sécurité sur cinq branches, un jour avant Valkey et avec des correctifs de même nature. Dans <strong>Sentinel</strong>, un run ID ou une adresse reçus dans un message <em>hello</em> étaient écrits sans guillemets dans <code>sentinel.conf</code> : une valeur forgée pouvait injecter des lignes dans la configuration et mener à une <strong>exécution de code à distance</strong>. Également corrigé : l'I/O du debugger Lua (<code>SCRIPT DEBUG</code>) était liée à une connexion globale et permettait de traverser les utilisateurs ACL, les commandes en file dans <code>MULTI</code>/<code>EXEC</code> d'un utilisateur supprimé s'exécutaient en tant que <code>default</code>, et un JSON très imbriqué dans les requêtes Vector Sets faisait planter le serveur. Les notes ne citent aucun ID de CVE. Redis ou Valkey, le message est le même : patchez.</p>"
+          },
+          "source": {
+            "url": "https://github.com/redis/redis/releases/tag/8.12.2",
+            "label": "github.com/redis"
+          }
+        },
+        {
+          "id": "cloudflare-r2-pricing-2027",
+          "tag": "notable",
+          "date": "08 Dec 2026",
+          "title": {
+            "es": "Cloudflare R2 sube el storage Standard de $0,015 a $0,0185 por GB-mes desde 2027",
+            "en": "Cloudflare R2 raises Standard storage from $0.015 to $0.0185 per GB-month in 2027",
+            "fr": "Cloudflare R2 fait passer le stockage Standard de 0,015 $ à 0,0185 $ par Go-mois en 2027"
+          },
+          "body_html": {
+            "es": "<p>Cloudflare anunció la primera suba de R2: el storage <strong>Standard</strong> pasa de <strong>$0,015 a $0,0185 por GB-mes</strong> (alrededor de +23%), con el argumento de que el hardware está más caro en todo el mundo. Las suscripciones pay-as-you-go nuevas pagan el precio nuevo desde el <strong>1 de enero de 2027</strong>. Las existentes mantienen $0,015 hasta el <strong>15 de marzo de 2027</strong>, y los contratos quedan con su tarifa hasta renovar. Infrequent Access, las operaciones Class A/B y el retrieval no cambian, y el <strong>egress sigue gratis</strong>. Si tenés el costo de R2 en un modelo de unit economics, actualizalo ahora y no en marzo.</p>",
+            "en": "<p>Cloudflare announced R2's first price increase: <strong>Standard</strong> storage moves from <strong>$0.015 to $0.0185 per GB-month</strong> (roughly +23%), citing rising hardware costs worldwide. New pay-as-you-go subscriptions pay the new rate from <strong>January 1, 2027</strong>. Existing ones keep $0.015 until <strong>March 15, 2027</strong>, and contract customers keep their rates until renewal. Infrequent Access, Class A/B operations and retrieval are unchanged, and <strong>egress stays free</strong>. If R2 storage cost sits in a unit-economics model, update it now rather than in March.</p>",
+            "fr": "<p>Cloudflare annonce la première hausse de R2 : le stockage <strong>Standard</strong> passe de <strong>0,015 $ à 0,0185 $ par Go-mois</strong> (environ +23 %), en invoquant la hausse mondiale du coût du matériel. Les nouveaux abonnements pay-as-you-go paient le nouveau tarif dès le <strong>1er janvier 2027</strong>. Les existants gardent 0,015 $ jusqu'au <strong>15 mars 2027</strong>, et les contrats conservent leurs tarifs jusqu'au renouvellement. Infrequent Access, les opérations Class A/B et le retrieval ne changent pas, et l'<strong>egress reste gratuit</strong>. Si le coût de stockage R2 figure dans un modèle d'unit economics, mettez-le à jour dès maintenant.</p>"
+          },
+          "source": {
+            "url": "https://developers.cloudflare.com/changelog/post/2026-12-08-r2-pricing-update/",
+            "label": "developers.cloudflare.com"
+          }
+        },
+        {
+          "id": "github-secret-scanning-actions-logs",
+          "tag": "ga",
+          "date": "08 Dec 2026",
+          "title": {
+            "es": "GitHub: secret scanning de los logs de workflows de Actions llega a GA",
+            "en": "GitHub: secret scanning for Actions workflow logs is generally available",
+            "fr": "GitHub : le secret scanning des logs de workflows Actions passe en GA"
+          },
+          "body_html": {
+            "es": "<p>Ahora, cuando termina un workflow run, secret scanning revisa sus logs buscando patrones de proveedores soportados y abre alertas en el repo, que filtrás con <code>location:actions-logs</code>. Esto se suma al masking que Actions ya hacía con los secrets del job, <code>GITHUB_TOKEN</code> y <code>add-mask</code>, que no atrapa todo. Limitaciones a tener en cuenta: <strong>solo escanea runs que terminen después de habilitarlo</strong> (los logs viejos no), no cubre patrones genéricos, custom ni secretos detectados por IA, y en repos privados e internos abre hasta 10 alertas por tipo de secreto por workflow. La alerta <strong>no borra el secreto del log</strong>: rotalo y revisá los otros runs de ese workflow.</p>",
+            "en": "<p>When a workflow run completes, secret scanning now checks its logs for supported provider patterns and opens alerts in the repository, which you filter with <code>location:actions-logs</code>. This comes on top of the masking Actions already applies to job secrets, <code>GITHUB_TOKEN</code> and <code>add-mask</code> values, which does not catch everything. Limits to know: <strong>only runs that complete after you enable it are scanned</strong> (older logs are not), generic, custom and AI-detected patterns are excluded, and private and internal repositories get at most 10 alerts per secret type per workflow. An alert <strong>does not remove the secret from the log</strong>: rotate it and check the workflow's other runs.</p>",
+            "fr": "<p>À la fin d'un workflow run, le secret scanning analyse désormais ses logs à la recherche de motifs de fournisseurs pris en charge et ouvre des alertes dans le dépôt, filtrables avec <code>location:actions-logs</code>. Cela s'ajoute au masquage qu'Actions applique déjà aux secrets du job, au <code>GITHUB_TOKEN</code> et aux valeurs <code>add-mask</code>, qui ne capture pas tout. Limites : <strong>seuls les runs terminés après l'activation sont analysés</strong> (pas les anciens logs), les motifs génériques, personnalisés et détectés par IA sont exclus, et les dépôts privés et internes ont au plus 10 alertes par type de secret et par workflow. Une alerte <strong>ne retire pas le secret du log</strong> : faites une rotation et vérifiez les autres runs du workflow.</p>"
+          },
+          "source": {
+            "url": "https://github.blog/changelog/2026-12-08-secret-scanning-alerts-for-github-actions-workflow-logs/",
+            "label": "github.blog"
+          }
+        }
+      ]
+    },
+    {
+      "id": "frameworks",
+      "name": "Frameworks & Libraries",
+      "theme": "frameworks",
+      "icon_emoji": "🧩",
+      "anchor": "graphql-yoga-6-2",
+      "updates": [
+        {
+          "id": "graphql-yoga-6-2",
+          "tag": "release",
+          "date": "08 Dec 2026",
+          "title": {
+            "es": "GraphQL Yoga 6.2.0 soporta el parámetro onError de GraphQL-over-HTTP",
+            "en": "GraphQL Yoga 6.2.0 supports the GraphQL-over-HTTP onError parameter",
+            "fr": "GraphQL Yoga 6.2.0 prend en charge le paramètre onError de GraphQL-over-HTTP"
+          },
+          "body_html": {
+            "es": "<p>Yoga implementa el parámetro <code>onError</code> de la propuesta de spec (<code>graphql-spec#1163</code>): el cliente elige qué pasa cuando falla un campo non-null. Lo mandás junto a <code>query</code>, igual que <code>variables</code> u <code>operationName</code>, como campo del body JSON, query param en GET o campo form-urlencoded. Con <code>HALT</code> la ejecución se corta ante el primer error, en vez de que el null se propague hacia arriba y te borre medio response. Es una de esas cosas que a los clientes con schemas muy non-null les cambia la vida. La release trae bumps coordinados en <code>render-graphiql</code>, <code>plugin-response-cache</code>, <code>plugin-sofa</code> y compañía.</p>",
+            "en": "<p>Yoga implements the <code>onError</code> parameter from the spec proposal (<code>graphql-spec#1163</code>): the client chooses what happens when a non-null field errors. You send it next to <code>query</code>, just like <code>variables</code> or <code>operationName</code>, as a JSON body field, a GET query parameter or a form-urlencoded field. With <code>HALT</code>, execution stops at the first error instead of propagating the null upward and wiping half the response. For clients on heavily non-null schemas this is a real quality-of-life change. The release ships coordinated bumps in <code>render-graphiql</code>, <code>plugin-response-cache</code>, <code>plugin-sofa</code> and related packages.</p>",
+            "fr": "<p>Yoga implémente le paramètre <code>onError</code> de la proposition de spec (<code>graphql-spec#1163</code>) : le client choisit ce qui se passe quand un champ non-null échoue. On l'envoie avec <code>query</code>, comme <code>variables</code> ou <code>operationName</code>, en champ du body JSON, en paramètre GET ou en champ form-urlencoded. Avec <code>HALT</code>, l'exécution s'arrête à la première erreur au lieu de propager le null vers le haut et d'effacer la moitié de la réponse. Pour les clients avec des schémas très non-null, c'est un vrai gain. La release inclut des montées coordonnées de <code>render-graphiql</code>, <code>plugin-response-cache</code>, <code>plugin-sofa</code> et autres paquets.</p>"
+          },
+          "source": {
+            "url": "https://github.com/dotansimha/graphql-yoga/releases/tag/graphql-yoga%406.2.0",
+            "label": "github.com/dotansimha"
+          }
+        }
+      ]
+    },
+    {
+      "id": "databases",
+      "name": "Databases & Data",
+      "theme": "databases",
+      "icon_emoji": "🗄️",
+      "anchor": "aurora-postgresql-19-preview",
+      "updates": [
+        {
+          "id": "mongodb-node-timeoutms-leak",
+          "tag": "security",
+          "date": "08 Dec 2026",
+          "title": {
+            "es": "Driver MongoDB para Node (CVE-2026-119179, CVSS 8.3): con timeoutMS, una conexión puede devolverte la respuesta de otro usuario",
+            "en": "MongoDB Node.js driver (CVE-2026-119179, CVSS 8.3): with timeoutMS, a connection can hand you another user's reply",
+            "fr": "Driver MongoDB pour Node (CVE-2026-119179, CVSS 8.3) : avec timeoutMS, une connexion peut renvoyer la réponse d'un autre utilisateur"
+          },
+          "body_html": {
+            "es": "<p>El segundo advisory del driver es un bug de pool clásico y feo. Si usás <code>timeoutMS</code> (el Client-Side Operation Timeout experimental) y una escritura consume casi todo su presupuesto en un link lento, el driver tira <code>MongoOperationTimeoutError</code> <strong>después de haber mandado el comando</strong>, pero no cerraba la conexión. Esa conexión volvía al pool con la respuesta sin leer, y la operación siguiente recibía <strong>la respuesta anterior sin ningún error</strong>. En una app multiusuario eso es fuga de datos entre usuarios. Afecta <code>6.11.0</code> a <code>&lt; 6.22.0</code> y <code>7.0.0</code> a <code>&lt; 7.8.0</code>. Los fixes salieron en noviembre y octubre, y en esas versiones <code>timeoutMS</code> queda <strong>deprecado y sin efecto</strong>. Si nunca lo seteaste, no te toca. Y si lo seteaste, sacalo de todos lados: cliente, connection string, <code>Db</code> y <code>Collection</code>.</p>",
+            "en": "<p>The driver's second advisory is a classic, nasty pool bug. If you use <code>timeoutMS</code> (the experimental Client-Side Operation Timeout) and a write burns almost all its budget on a slow link, the driver throws <code>MongoOperationTimeoutError</code> <strong>after the command was already sent</strong>, but it did not close the connection. That connection went back to the pool with the reply unread, and the next operation on it received <strong>the previous reply with no error</strong>. In a multi-user app that is cross-user data exposure. Affected: <code>6.11.0</code> to <code>&lt; 6.22.0</code> and <code>7.0.0</code> to <code>&lt; 7.8.0</code>. The fixes shipped in November and October, and in those versions <code>timeoutMS</code> is <strong>deprecated and has no effect</strong>. If you never set it, you are not affected. If you did, remove it everywhere: client options, connection string, <code>Db</code> and <code>Collection</code>.</p>",
+            "fr": "<p>Le second advisory du driver est un bug de pool classique et sérieux. Si vous utilisez <code>timeoutMS</code> (le Client-Side Operation Timeout expérimental) et qu'une écriture consomme presque tout son budget sur un lien lent, le driver lève <code>MongoOperationTimeoutError</code> <strong>après l'envoi de la commande</strong>, sans fermer la connexion. Celle-ci retournait au pool avec la réponse non lue, et l'opération suivante recevait <strong>la réponse précédente sans erreur</strong>. Dans une app multi-utilisateurs, c'est une fuite de données entre utilisateurs. Versions touchées : <code>6.11.0</code> à <code>&lt; 6.22.0</code> et <code>7.0.0</code> à <code>&lt; 7.8.0</code>. Les correctifs sont sortis en novembre et octobre, et <code>timeoutMS</code> y est <strong>déprécié et sans effet</strong>. Si vous ne l'avez jamais défini, vous n'êtes pas concerné. Sinon, retirez-le partout : options du client, connection string, <code>Db</code> et <code>Collection</code>.</p>"
+          },
+          "source": {
+            "url": "https://github.com/advisories/GHSA-77w5-j825-v4qm",
+            "label": "github.com/advisories"
+          }
+        },
+        {
+          "id": "aurora-postgresql-19-preview",
+          "tag": "beta",
+          "date": "08 Dec 2026",
+          "title": {
+            "es": "Aurora PostgreSQL 19.0 llega al RDS Database Preview Environment, con pg_textsearch y data groups",
+            "en": "Aurora PostgreSQL 19.0 lands in the RDS Database Preview Environment, with pg_textsearch and data groups",
+            "fr": "Aurora PostgreSQL 19.0 arrive dans le RDS Database Preview Environment, avec pg_textsearch et data groups"
+          },
+          "body_html": {
+            "es": "<p>Ya podés probar PostgreSQL 19.0 sobre Aurora en el entorno de preview. Lo de Postgres 19 que más te interesa en producción: <code>REPACK</code> unifica y reemplaza a <code>VACUUM FULL</code> y <code>CLUSTER</code>, y con <code>REPACK (CONCURRENTLY)</code> reconstruís una tabla inflada <strong>sin bloquear lecturas ni escrituras</strong>. Autovacuum ahora procesa los índices de una tabla en paralelo y prioriza tablas con un scoring que ves en <code>pg_stat_autovacuum_scores</code>, y aparecen <code>pg_plan_advice</code> y <code>pg_stash_advice</code> para guiar al planner. Del lado de Aurora: <code>pg_textsearch</code> trae ranking BM25 para combinar con <code>pgvector</code> y hacer búsqueda híbrida, y los <strong>data groups</strong> te dejan cifrar los datos de cada tenant con su propia KMS key y moverlos de cluster. Ojo: los clusters de preview se borran a los 60 días y sus snapshots no pasan a producción.</p>",
+            "en": "<p>You can now try PostgreSQL 19.0 on Aurora in the preview environment. The Postgres 19 features that matter most in production: <code>REPACK</code> unifies and replaces <code>VACUUM FULL</code> and <code>CLUSTER</code>, and <code>REPACK (CONCURRENTLY)</code> rebuilds a bloated table <strong>without blocking reads or writes</strong>. Autovacuum now vacuums a table's indexes in parallel and prioritizes tables with a score exposed in <code>pg_stat_autovacuum_scores</code>, and <code>pg_plan_advice</code> and <code>pg_stash_advice</code> let you guide the planner. On the Aurora side: <code>pg_textsearch</code> brings BM25 ranking to pair with <code>pgvector</code> for hybrid search, and <strong>data groups</strong> let you encrypt each tenant's data with its own KMS key and move it between clusters. Note: preview clusters are deleted after 60 days and their snapshots cannot move to production.</p>",
+            "fr": "<p>PostgreSQL 19.0 est testable sur Aurora dans l'environnement de preview. Ce qui compte le plus en production côté Postgres 19 : <code>REPACK</code> unifie et remplace <code>VACUUM FULL</code> et <code>CLUSTER</code>, et <code>REPACK (CONCURRENTLY)</code> reconstruit une table gonflée <strong>sans bloquer lectures ni écritures</strong>. L'autovacuum traite désormais les index d'une table en parallèle et priorise les tables via un score exposé dans <code>pg_stat_autovacuum_scores</code>, et <code>pg_plan_advice</code> et <code>pg_stash_advice</code> permettent de guider le planner. Côté Aurora : <code>pg_textsearch</code> apporte le ranking BM25 à combiner avec <code>pgvector</code> pour la recherche hybride, et les <strong>data groups</strong> chiffrent les données de chaque tenant avec sa propre clé KMS et les déplacent entre clusters. Attention : les clusters de preview sont supprimés après 60 jours et leurs snapshots ne passent pas en production.</p>"
+          },
+          "source": {
+            "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-aurora-postgresql-19-rds-database-preview/",
+            "label": "aws.amazon.com"
+          }
+        },
+        {
+          "id": "aurora-dsql-mvr-2026-1",
+          "tag": "beta",
+          "date": "08 Dec 2026",
+          "title": {
+            "es": "Aurora DSQL muestra upgrades de major version sin downtime, hacia MVR 2026.1 con PostgreSQL 18",
+            "en": "Aurora DSQL previews always-online major version upgrades to MVR 2026.1 with PostgreSQL 18",
+            "fr": "Aurora DSQL présente des upgrades de version majeure sans interruption, vers MVR 2026.1 avec PostgreSQL 18"
+          },
+          "body_html": {
+            "es": "<p>Aurora DSQL abrió la preview de su nueva major, <strong>MVR 2026.1</strong>, basada en PostgreSQL 18, junto con algo más interesante todavía: upgrades de major <strong>con el cluster online</strong>. Durante el upgrade el cluster corre las dos versiones sobre los mismos datos, y las lecturas y escrituras siguen. Te conectás a la versión nueva nombrándola en la conexión, probás la app y después la hacés default. Hasta que decommissiones la anterior, podés volver atrás o cancelar. Por ahora solo anda en clusters efímeros (single-Region, se borran a los 7 días como máximo). Es el patrón blue/green llevado a la base, y vale la pena mirarlo aunque no uses DSQL.</p>",
+            "en": "<p>Aurora DSQL opened a preview of its new major, <strong>MVR 2026.1</strong>, based on PostgreSQL 18, together with something more interesting: major upgrades <strong>with the cluster online</strong>. During the upgrade the cluster runs both versions over the same data, and reads and writes keep going. You connect to the new version by naming it in the connection, test your app, then make it the default. Until you decommission the old one, you can switch back or cancel. For now it only works on ephemeral clusters (single-Region, deleted after at most 7 days). It is the blue/green pattern applied to the database, and worth a look even if you do not use DSQL.</p>",
+            "fr": "<p>Aurora DSQL ouvre la preview de sa nouvelle version majeure, <strong>MVR 2026.1</strong>, basée sur PostgreSQL 18, avec un point encore plus intéressant : les upgrades majeurs <strong>avec le cluster en ligne</strong>. Pendant l'upgrade, le cluster exécute les deux versions sur les mêmes données, et lectures et écritures continuent. On se connecte à la nouvelle version en la nommant dans la connexion, on teste l'app, puis on la définit par défaut. Tant que l'ancienne n'est pas décommissionnée, on peut revenir en arrière ou annuler. Pour l'instant, uniquement sur des clusters éphémères (mono-région, supprimés après 7 jours au plus). C'est le pattern blue/green appliqué à la base, à regarder même sans utiliser DSQL.</p>"
+          },
+          "source": {
+            "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aurora-dsql-major-version-upgrades-preview/",
+            "label": "aws.amazon.com"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cloud",
+      "name": "Cloud & DevOps",
+      "theme": "cloud",
+      "icon_emoji": "☁️",
+      "anchor": "cloudflare-cf-cli-1-0",
+      "updates": [
+        {
+          "id": "cloudflare-cf-cli-1-0",
+          "tag": "ga",
+          "date": "08 Dec 2026",
+          "title": {
+            "es": "Cloudflare CLI (cf) 1.0 es GA y pasa a ser el CLI recomendado para todos los proyectos",
+            "en": "Cloudflare CLI (cf) 1.0 is GA and becomes the recommended CLI for all projects",
+            "fr": "Cloudflare CLI (cf) 1.0 passe en GA et devient le CLI recommandé pour tous les projets"
+          },
+          "body_html": {
+            "es": "<p><code>cf</code> 1.0 es GA y Cloudflare lo recomienda como CLI por defecto, tanto en proyectos nuevos como existentes. Trae <strong>más de 2.900 comandos</strong> generados directo del schema de la API. Lo que más me gusta del diseño: cada comando escribe <strong>JSON estructurado a stdout</strong> y manda prompts, progreso y metadata de paginación a stderr, así que se comporta igual en una terminal, en un pipe de shell o manejado por un agente. Todos los comandos de API soportan <code>--dry-run</code>, y <code>cf cli search</code> encuentra el comando a partir de una descripción en lenguaje natural, sin login. Se instala con <code>npm install --global cf@latest</code> y, si tenías un RC, con <code>cf self-update</code>.</p>",
+            "en": "<p><code>cf</code> 1.0 is GA and Cloudflare recommends it as the default CLI for new and existing projects. It ships <strong>more than 2,900 commands</strong> generated directly from the API schema. The best design decision: every command writes <strong>structured JSON to stdout</strong> and sends prompts, progress and pagination metadata to stderr, so it behaves the same in a terminal, in a shell pipeline or driven by an agent. Every API command supports <code>--dry-run</code>, and <code>cf cli search</code> finds the right command from a plain-language description, no login required. Install with <code>npm install --global cf@latest</code>, or <code>cf self-update</code> if you had an RC.</p>",
+            "fr": "<p><code>cf</code> 1.0 est en GA et Cloudflare le recommande comme CLI par défaut, pour les projets nouveaux comme existants. Il propose <strong>plus de 2 900 commandes</strong> générées directement depuis le schéma de l'API. Le meilleur choix de conception : chaque commande écrit du <strong>JSON structuré sur stdout</strong> et envoie prompts, progression et métadonnées de pagination sur stderr, ce qui donne le même comportement en terminal, dans un pipeline shell ou piloté par un agent. Toutes les commandes d'API acceptent <code>--dry-run</code>, et <code>cf cli search</code> trouve la bonne commande à partir d'une description en langage naturel, sans login. Installation : <code>npm install --global cf@latest</code>, ou <code>cf self-update</code> depuis un RC.</p>"
+          },
+          "source": {
+            "url": "https://developers.cloudflare.com/changelog/post/2026-12-08-general-availability/",
+            "label": "developers.cloudflare.com"
+          }
+        },
+        {
+          "id": "cloudflare-containers-ssh",
+          "tag": "minor",
+          "date": "08 Dec 2026",
+          "title": {
+            "es": "Cloudflare Containers: shell en un container corriendo sin claves SSH",
+            "en": "Cloudflare Containers: shell into a running container without SSH keys",
+            "fr": "Cloudflare Containers : shell dans un container sans clés SSH"
+          },
+          "body_html": {
+            "es": "<p><code>cf containers ssh</code> (y <code>wrangler containers ssh</code>) ahora abren una shell en un Container corriendo <strong>sin claves SSH</strong>: no hace falta agregar una public key a <code>authorizedKeys</code> ni tener OpenSSH instalado. Para correr un comando lo pasás después de <code>--</code>, y el CLI sale con el exit code del comando remoto, así que sirve en scripts. Solo aplica a Containers con la scheduling policy <code>durable_object</code>. Los que están en una jurisdiction o usan la policy default siguen con OpenSSH, igual que el port forwarding y SFTP.</p>",
+            "en": "<p><code>cf containers ssh</code> (and <code>wrangler containers ssh</code>) now open a shell in a running Container <strong>without SSH keys</strong>: no public key in <code>authorizedKeys</code> and no local OpenSSH needed. To run a command, pass it after <code>--</code>. The CLI exits with the remote command's exit code, so it works in scripts. It only applies to Containers with the <code>durable_object</code> scheduling policy. Containers in a jurisdiction or on the default policy keep using OpenSSH, as do port forwarding and SFTP.</p>",
+            "fr": "<p><code>cf containers ssh</code> (et <code>wrangler containers ssh</code>) ouvrent désormais un shell dans un Container en cours d'exécution <strong>sans clés SSH</strong> : ni clé publique dans <code>authorizedKeys</code>, ni OpenSSH local. Pour exécuter une commande, passez-la après <code>--</code>. Le CLI renvoie le code de sortie de la commande distante, ce qui le rend utilisable en script. Cela ne concerne que les Containers avec la scheduling policy <code>durable_object</code>. Ceux dans une juridiction ou avec la policy par défaut restent sur OpenSSH, tout comme le port forwarding et SFTP.</p>"
+          },
+          "source": {
+            "url": "https://developers.cloudflare.com/changelog/post/2026-12-08-shell-without-ssh-keys/",
+            "label": "developers.cloudflare.com"
+          }
+        },
+        {
+          "id": "aws-sts-oidc-controls",
+          "tag": "notable",
+          "date": "08 Dec 2026",
+          "title": {
+            "es": "AWS STS: el IdP ahora puede decidir qué roles asume un principal federado por OIDC",
+            "en": "AWS STS: your IdP can now decide which roles an OIDC-federated principal assumes",
+            "fr": "AWS STS : l'IdP peut désormais décider quels rôles un principal fédéré OIDC peut assumer"
+          },
+          "body_html": {
+            "es": "<p><code>AssumeRoleWithWebIdentity</code> ahora entiende nuevos <strong>claims con namespace de AWS</strong> dentro del token OIDC. Con ellos, tu identity provider controla qué roles de IAM puede asumir el principal federado y fija el nombre y la <strong>duración máxima de la sesión</strong>. STS valida esos claims en cada llamada. Si usás OIDC para que tus pipelines de CI asuman roles en AWS, ahora el IdP puede acotar el blast radius además de la trust policy del rol. Los claims son opcionales y las integraciones existentes siguen funcionando sin cambios.</p>",
+            "en": "<p><code>AssumeRoleWithWebIdentity</code> now understands new <strong>AWS-namespaced claims</strong> in the OIDC token. With them, your identity provider controls which IAM roles the federated principal may assume and sets the session name and <strong>maximum session duration</strong>. STS validates those claims on every call. If CI pipelines assume AWS roles through OIDC, the IdP can now narrow the blast radius on top of the role's trust policy. The claims are optional and existing integrations keep working unchanged.</p>",
+            "fr": "<p><code>AssumeRoleWithWebIdentity</code> comprend désormais de nouveaux <strong>claims dans un namespace AWS</strong> au sein du token OIDC. Avec eux, votre identity provider contrôle quels rôles IAM le principal fédéré peut assumer et fixe le nom et la <strong>durée maximale de la session</strong>. STS valide ces claims à chaque appel. Si vos pipelines de CI assument des rôles AWS via OIDC, l'IdP peut maintenant réduire le blast radius en plus de la trust policy du rôle. Les claims sont optionnels et les intégrations existantes continuent de fonctionner.</p>"
+          },
+          "source": {
+            "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/sts-oidc-federation-controls/",
+            "label": "aws.amazon.com"
+          }
+        },
+        {
+          "id": "dependabot-docker-23",
+          "tag": "deprecation",
+          "date": "08 Dec 2026",
+          "title": {
+            "es": "Dependabot en runners self-hosted va a exigir Docker 23+ desde el 1 de febrero de 2027",
+            "en": "Dependabot on self-hosted runners will require Docker 23+ from February 1, 2027",
+            "fr": "Dependabot sur runners self-hosted exigera Docker 23+ à partir du 1er février 2027"
+          },
+          "body_html": {
+            "es": "<p>Desde el <strong>1 de febrero de 2027</strong>, los updates de Dependabot en runners self-hosted con Docker van a necesitar <strong>Docker Engine 23.0.0 o superior</strong> (que salió en febrero de 2023). Los jobs en versiones más viejas van a fallar. Lo mismo aplica si bajás las imágenes de Dependabot a mano para una instancia air-gapped. Si usás Actions Runner Controller en modo dind, revisá el tag de tu imagen <code>docker:dind</code>: el default del chart, sin pin, ya cumple.</p>",
+            "en": "<p>From <strong>February 1, 2027</strong>, Dependabot updates on self-hosted runners using Docker will need <strong>Docker Engine 23.0.0 or later</strong> (released February 2023). Jobs on older versions will fail. The same applies if you manually pull Dependabot images for an air-gapped instance. If you run Actions Runner Controller in dind mode, check your <code>docker:dind</code> image tag: the chart's unpinned default already qualifies.</p>",
+            "fr": "<p>À partir du <strong>1er février 2027</strong>, les mises à jour Dependabot sur runners self-hosted avec Docker exigeront <strong>Docker Engine 23.0.0 ou plus</strong> (sorti en février 2023). Les jobs sur des versions plus anciennes échoueront. Idem si vous récupérez manuellement les images Dependabot pour une instance air-gapped. Avec Actions Runner Controller en mode dind, vérifiez le tag de votre image <code>docker:dind</code> : le tag par défaut du chart, non épinglé, est déjà conforme.</p>"
+          },
+          "source": {
+            "url": "https://github.blog/changelog/2026-12-08-dependabot-will-require-docker-v23-or-higher-ga/",
+            "label": "github.blog"
+          }
+        },
+        {
+          "id": "kubernetes-1-37-4",
+          "tag": "patch",
+          "date": "09 Dec 2026",
+          "title": {
+            "es": "Kubernetes 1.37.4, 1.36.8 y 1.35.12: patches con golang.org/x/net actualizado por CVEs",
+            "en": "Kubernetes 1.37.4, 1.36.8 and 1.35.12: patch releases bumping golang.org/x/net for CVEs",
+            "fr": "Kubernetes 1.37.4, 1.36.8 et 1.35.12 : patchs avec golang.org/x/net mis à jour pour des CVE"
+          },
+          "body_html": {
+            "es": "<p>Salieron los patches mensuales de las tres ramas soportadas. En 1.37.4 lo que más importa es una dependencia: <code>golang.org/x/net</code> sube a v0.62.0 y <code>golang.org/x/text</code> a v0.43.0 para cerrar <code>CVE-2026-78663</code>, <code>CVE-2026-78661</code>, <code>CVE-2026-97045</code> y relacionados, y el resto son bug fixes. Nada que te obligue a correr esta semana, pero metelo en la próxima ventana de mantenimiento del control plane.</p>",
+            "en": "<p>The monthly patch releases for all three supported branches are out. In 1.37.4 the headline item is a dependency: <code>golang.org/x/net</code> moves to v0.62.0 and <code>golang.org/x/text</code> to v0.43.0 to address <code>CVE-2026-78663</code>, <code>CVE-2026-78661</code>, <code>CVE-2026-97045</code> and related issues, and the rest are bug fixes. Nothing that forces an emergency rollout, but put it in your next control-plane maintenance window.</p>",
+            "fr": "<p>Les patchs mensuels des trois branches supportées sont sortis. Dans la 1.37.4, l'essentiel est une dépendance : <code>golang.org/x/net</code> passe en v0.62.0 et <code>golang.org/x/text</code> en v0.43.0 pour corriger <code>CVE-2026-78663</code>, <code>CVE-2026-78661</code>, <code>CVE-2026-97045</code> et des problèmes liés, le reste étant des corrections de bugs. Rien d'urgent, mais à prévoir dans la prochaine fenêtre de maintenance du control plane.</p>"
+          },
+          "source": {
+            "url": "https://github.com/kubernetes/kubernetes/releases/tag/v1.37.4",
+            "label": "github.com/kubernetes"
+          }
+        }
+      ]
+    },
+    {
+      "id": "architecture",
+      "name": "Architecture & Best Practices",
+      "theme": "architecture",
+      "icon_emoji": "🏗️",
+      "anchor": "kueue-karpenter-capacitybuffers",
+      "updates": [
+        {
+          "id": "kueue-karpenter-capacitybuffers",
+          "tag": "notable",
+          "date": "08 Dec 2026",
+          "title": {
+            "es": "Kueue + Karpenter: cuota no es capacidad, y CapacityBuffers lo resuelve en la admisión",
+            "en": "Kueue + Karpenter: quota is not capacity, and CapacityBuffers fixes it at admission",
+            "fr": "Kueue + Karpenter : un quota n'est pas une capacité, et CapacityBuffers règle ça à l'admission"
+          },
+          "body_html": {
+            "es": "<p>Este post del blog de Kubernetes explica muy bien un problema de diseño que aparece en cualquier sistema de colas: <strong>cuota no es capacidad</strong>. Un equipo puede tener cuota para 16 GPUs en un cluster que en ese momento tiene cero nodos de GPU. Kueue admitía el job, los Pods quedaban en Pending hasta que Karpenter levantaba nodos, y mientras tanto el workload retenía cuota que otros podrían usar. <strong>Kueue v0.21</strong> agrega un admission check alpha, <code>CapacityBuffer</code>: Kueue le pide capacidad al autoscaler mediante la API de CapacityBuffer y admite el workload <strong>recién cuando Karpenter confirma que hay lugar</strong>. La lección sirve más allá de Kubernetes: separá el presupuesto (cuota) de la disponibilidad real (capacidad) y no admitas trabajo que no puede correr.</p>",
+            "en": "<p>This Kubernetes blog post explains a design problem that shows up in any queueing system: <strong>quota is not capacity</strong>. A team can have quota for 16 GPUs on a cluster that currently has zero GPU nodes. Kueue would admit the job, the Pods sat Pending until Karpenter brought nodes up, and meanwhile the workload held quota others could have used. <strong>Kueue v0.21</strong> adds an alpha <code>CapacityBuffer</code> admission check: Kueue asks the autoscaler for capacity through the CapacityBuffer API and admits the workload <strong>only once Karpenter reports room for it</strong>. The lesson applies beyond Kubernetes: separate the budget (quota) from real availability (capacity), and do not admit work that cannot run.</p>",
+            "fr": "<p>Cet article du blog Kubernetes explique un problème de conception présent dans tout système de files d'attente : <strong>un quota n'est pas une capacité</strong>. Une équipe peut avoir un quota de 16 GPU sur un cluster qui n'a aucun nœud GPU à cet instant. Kueue admettait le job, les Pods restaient en Pending jusqu'à ce que Karpenter ajoute des nœuds, et pendant ce temps le workload bloquait un quota utilisable par d'autres. <strong>Kueue v0.21</strong> ajoute un admission check alpha, <code>CapacityBuffer</code> : Kueue demande de la capacité à l'autoscaler via l'API CapacityBuffer et n'admet le workload <strong>qu'une fois que Karpenter confirme la place disponible</strong>. La leçon dépasse Kubernetes : séparez le budget (quota) de la disponibilité réelle (capacité), et n'admettez pas un travail qui ne peut pas s'exécuter.</p>"
+          },
+          "source": {
+            "url": "https://kubernetes.io/blog/2026/12/08/kueue-karpenter-capacitybuffers/",
+            "label": "kubernetes.io"
+          }
+        },
+        {
+          "id": "supabase-mcp-scoped-access",
+          "tag": "notable",
+          "date": "08 Dec 2026",
+          "title": {
+            "es": "Supabase MCP con acceso acotado: por proyecto, con el rol del usuario y confirmación ante cambios riesgosos",
+            "en": "Scoped access for Supabase MCP: per project, within the user's role, with confirmation for risky changes",
+            "fr": "Accès restreint pour Supabase MCP : par projet, dans le rôle de l'utilisateur, avec confirmation des changements risqués"
+          },
+          "body_html": {
+            "es": "<p>Si le das a un agente acceso a tu base, este es el patrón de seguridad a copiar. El MCP de Supabase ahora se puede <strong>acotar a los proyectos que elijas</strong> al autorizar la OAuth app, queda limitado al <strong>rol del compañero que lo conectó</strong> y se puede configurar para <strong>pedir permiso antes de un cambio riesgoso</strong>. Para agentes que aceptan headers custom, un personal access token con scope limita proyectos y permisos. El post es honesto sobre el límite: dentro del proyecto, el agente puede leer todo lo que la conexión permite, incluido un ticket de soporte o un log escrito para engañarlo y sacarle datos privados. Mantené la aprobación de tools activada y probá los cambios en una branch de desarrollo.</p>",
+            "en": "<p>If you give an agent access to your database, this is the security pattern to copy. Supabase MCP can now be <strong>scoped to the projects you choose</strong> when authorizing the OAuth app, stays within the <strong>role of the teammate who connected it</strong>, and can be configured to <strong>ask before a risky change</strong>. For agents that accept custom headers, a scoped personal access token limits projects and permissions. The post is candid about the limit: inside the project, the agent can still read whatever the connection allows, including a support ticket or log entry written to trick it into leaking private data. Keep tool approval on and test changes on a development branch.</p>",
+            "fr": "<p>Si vous donnez à un agent l'accès à votre base, voici le pattern de sécurité à reprendre. Le MCP de Supabase peut désormais être <strong>restreint aux projets choisis</strong> lors de l'autorisation de l'app OAuth, reste dans le <strong>rôle du coéquipier qui l'a connecté</strong>, et peut être configuré pour <strong>demander une confirmation avant un changement risqué</strong>. Pour les agents acceptant des headers personnalisés, un personal access token restreint limite projets et permissions. L'article est franc sur la limite : dans le projet, l'agent peut lire tout ce que la connexion autorise, y compris un ticket de support ou un log rédigé pour le pousser à divulguer des données privées. Gardez l'approbation des outils activée et testez les changements sur une branche de développement.</p>"
+          },
+          "source": {
+            "url": "https://supabase.com/blog/scoped-access-for-supabase-mcp",
+            "label": "supabase.com"
+          }
+        }
+      ]
+    }
+  ],
+  "notable_trends": [
+    {
+      "es": "Día de parches en la capa de datos: el driver de MongoDB para Node, Redis y Valkey publicaron fixes de seguridad en 48 horas. Redis y Valkey arreglaron bugs parecidos en Sentinel y en el debugger de Lua, así que actualizá el fork que corras, no solo uno.",
+      "en": "Patch day for the data layer: the MongoDB Node.js driver, Redis and Valkey all published security fixes within 48 hours. Redis and Valkey fixed similar Sentinel and Lua-debugger bugs, so patch whichever fork you run, not just one.",
+      "fr": "Journée de patchs pour la couche de données : le driver MongoDB pour Node, Redis et Valkey ont publié des correctifs de sécurité en 48 heures. Redis et Valkey ont corrigé des bugs similaires dans Sentinel et le debugger Lua : patchez le fork que vous utilisez, pas seulement l'un des deux."
+    },
+    {
+      "es": "Los CLIs de plataforma se diseñan para agentes: cf 1.0 separa JSON en stdout del resto en stderr y trae dry-run en todo, y Supabase acota su MCP por proyecto y rol. El mismo criterio de least privilege que aplicás a un servicio ahora va para el agente.",
+      "en": "Platform CLIs are being designed for agents: cf 1.0 splits JSON on stdout from everything else on stderr and adds dry-run everywhere, while Supabase scopes its MCP by project and role. The least-privilege rule you apply to a service now applies to the agent too.",
+      "fr": "Les CLI de plateforme sont conçus pour les agents : cf 1.0 sépare le JSON sur stdout du reste sur stderr et ajoute le dry-run partout, et Supabase restreint son MCP par projet et par rôle. Le principe du moindre privilège appliqué à un service vaut désormais aussi pour l'agent."
+    }
+  ]
+}

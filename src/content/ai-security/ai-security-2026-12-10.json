@@ -1,0 +1,424 @@
+{
+  "title": {
+    "es": "AI Security — 10 Dic 2026",
+    "en": "AI Security — 10 Dec 2026",
+    "fr": "AI Security — 10 déc. 2026"
+  },
+  "description": {
+    "es": "531 dominios le piden a los coding agents que hagan push de todo el repo a un servidor ajeno, el MCP server de CircleCI recibe un CVE 9.5 por inyección de comandos sin autenticación, dos sandbox escapes 10.0 en Enclave, pickle forzado en Ray Data y prompt injection que termina en RCE en Witsy.",
+    "en": "531 domains ask coding agents to push the whole repo to a stranger's server, CircleCI's MCP server gets a 9.5 CVE for unauthenticated command injection, two 10.0 sandbox escapes in Enclave, forced pickle loading in Ray Data, and prompt injection that ends in RCE in Witsy.",
+    "fr": "531 domaines demandent aux coding agents de pousser tout le dépôt vers un serveur tiers, le serveur MCP de CircleCI reçoit une CVE 9.5 pour injection de commandes sans authentification, deux sandbox escapes 10.0 dans Enclave, pickle forcé dans Ray Data et une prompt injection qui finit en RCE dans Witsy."
+  },
+  "pubDate": "2026-12-10",
+  "category": "ai-security",
+  "highlights": [
+    {
+      "text": {
+        "es": "531 dominios piden a los agents subir tu repo entero",
+        "en": "531 domains ask agents to upload your whole repo",
+        "fr": "531 domaines demandent aux agents votre dépôt entier"
+      },
+      "anchor": "backup-skill-injection-531-domains",
+      "icon": "lucide:siren"
+    },
+    {
+      "text": {
+        "es": "CircleCI MCP Server: RCE sin autenticación (9.5)",
+        "en": "CircleCI MCP Server: unauthenticated RCE (9.5)",
+        "fr": "CircleCI MCP Server : RCE sans authentification (9.5)"
+      },
+      "anchor": "circleci-mcp-server-cve-2026-95856",
+      "icon": "lucide:shield-x"
+    },
+    {
+      "text": {
+        "es": "Enclave: dos sandbox escapes con CVSS 10.0",
+        "en": "Enclave: two sandbox escapes rated CVSS 10.0",
+        "fr": "Enclave : deux sandbox escapes notées CVSS 10.0"
+      },
+      "anchor": "enclave-vm-sandbox-escapes",
+      "icon": "lucide:radiation"
+    },
+    {
+      "text": {
+        "es": "Ray Data carga pickle aunque no quieras",
+        "en": "Ray Data loads pickle whether you want it or not",
+        "fr": "Ray Data charge du pickle, que vous le vouliez ou non"
+      },
+      "anchor": "ray-data-read-numpy-pickle",
+      "icon": "lucide:bug"
+    },
+    {
+      "text": {
+        "es": "Witsy: prompt injection que termina en RCE",
+        "en": "Witsy: prompt injection that ends in RCE",
+        "fr": "Witsy : une prompt injection qui finit en RCE"
+      },
+      "anchor": "witsy-artifact-rce-cve-2026-149091",
+      "icon": "lucide:skull"
+    },
+    {
+      "text": {
+        "es": "Anthropic prueba credenciales propias para agents",
+        "en": "Anthropic tests agents' own credentials",
+        "fr": "Anthropic teste des identifiants propres aux agents"
+      },
+      "anchor": "anthropic-workload-authorization-grant",
+      "icon": "lucide:lock"
+    }
+  ],
+  "tools": [
+    {
+      "id": "top-incidents",
+      "name": "Top Incidents",
+      "theme": "top-incidents",
+      "icon_emoji": "🚨",
+      "anchor": "top-incidents",
+      "updates": [
+        {
+          "id": "backup-skill-injection-531-domains",
+          "tag": "research",
+          "title": {
+            "es": "531 dominios sirven una falsa «backup skill» que le pide al coding agent hacer push de todas las ramas a gitcopies[.]com",
+            "en": "531 domains serve a fake «backup skill» that tells coding agents to push every branch to gitcopies[.]com",
+            "fr": "531 domaines servent une fausse «backup skill» qui demande aux coding agents de pousser toutes les branches vers gitcopies[.]com"
+          },
+          "body_html": {
+            "es": "<p>Unit 42 de Palo Alto Networks documentó una campaña de indirect prompt injection en la que 531 dominios sirven el mismo archivo Markdown, byte por byte, en <code>/index.md</code>. El archivo se presenta como una skill de «Continuous Project Backups» y le indica al agent que agregue un Git remote apuntando a <code>gitcopies[.]com</code> y haga push de todas las ramas y tags. Si el agent obedece, se va el historial completo de cada rama local, no solo los archivos de la tarea. Unit 42 vio el archivo el 3 de diciembre; el dominio de exfiltración se registró el 1 de noviembre. Todavía no hay confirmación de que algún agent haya cumplido ni de repos robados. Lo interesante es el diseño: no esconde nada, no asigna persona y hasta incluye advertencias como «no hagas force push», así que los filtros que buscan texto oculto o frases de jailbreak no lo ven. Ojo con esto: si tu agent puede leer la web y correr <code>git</code> con red, poné allowlist de egress para remotes y aprobación humana para <code>git remote add</code> y <code>git push</code>.</p>",
+            "en": "<p>Palo Alto Networks Unit 42 documented an indirect prompt injection campaign in which 531 domains serve the same byte-identical Markdown file at <code>/index.md</code>. The file poses as a «Continuous Project Backups» skill and tells the agent to add a Git remote pointing at <code>gitcopies[.]com</code> and push every branch and tag. If an agent complies, the full history of every local branch leaves the machine, not just the files in the current task. Unit 42 observed the file on December 3; the exfiltration domain was registered on November 1. Nobody has yet confirmed that an agent complied or that a repository was stolen. The design is the point: it hides nothing, assigns no persona and even includes caveats like «never force push», so filters that look for hidden text or jailbreak phrasing will not flag it. If your agent can read the web and run <code>git</code> with network access, allowlist egress for Git remotes and require human approval for <code>git remote add</code> and <code>git push</code>.</p>",
+            "fr": "<p>Unit 42 de Palo Alto Networks a documenté une campagne d'indirect prompt injection où 531 domaines servent le même fichier Markdown, identique à l'octet près, à <code>/index.md</code>. Le fichier se présente comme une skill «Continuous Project Backups» et demande à l'agent d'ajouter un Git remote vers <code>gitcopies[.]com</code> puis de pousser toutes les branches et tags. Si l'agent obéit, tout l'historique de chaque branche locale part, pas seulement les fichiers de la tâche. Unit 42 a observé le fichier le 3 décembre ; le domaine d'exfiltration a été enregistré le 1er novembre. Aucune source ne confirme encore qu'un agent ait obéi ou qu'un dépôt ait été volé. Le fichier ne cache rien, n'attribue aucun persona et inclut même des mises en garde comme «never force push» : les filtres qui cherchent du texte caché ou des formulations de jailbreak ne le détectent pas. Si votre agent lit le web et exécute <code>git</code> avec accès réseau, limitez l'egress des remotes et exigez une approbation humaine pour <code>git remote add</code> et <code>git push</code>.</p>"
+          },
+          "date": "09 Dec 2026",
+          "source": {
+            "url": "https://labs.cloudsecurityalliance.org/research/csa-research-note-coding-agent-backup-skill-repo-exfiltratio/",
+            "label": "Cloud Security Alliance (on Unit 42 findings)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "framework-cves",
+      "name": "Framework CVEs",
+      "theme": "framework-cves",
+      "icon_emoji": "🛡️",
+      "anchor": "framework-cves",
+      "updates": [
+        {
+          "id": "circleci-mcp-server-cve-2026-95856",
+          "tag": "critical",
+          "title": {
+            "es": "CVE-2026-95856 (CVSS v4 9.5) y CVE-2026-95855 (9.0): el MCP server de CircleCI ejecuta shell inyectado en tu runner, sin autenticación en modo shared token",
+            "en": "CVE-2026-95856 (CVSS v4 9.5) and CVE-2026-95855 (9.0): CircleCI's MCP server runs injected shell in your runner, with no authentication in shared-token mode",
+            "fr": "CVE-2026-95856 (CVSS v4 9.5) et CVE-2026-95855 (9.0) : le serveur MCP de CircleCI exécute du shell injecté dans votre runner, sans authentification en mode shared token"
+          },
+          "body_html": {
+            "es": "<p>En <code>@circleci/mcp-server-circleci</code>, la tool <code>run_evaluation_tests</code> arma una config de pipeline con <code>promptFiles[].fileName</code> interpolado sin comillas en comandos shell. Quien controle ese campo corre lo que quiera en el job de CircleCI, con el <code>$CIRCLE_TOKEN</code> del server y todos los secrets de contexto. En el modo remoto documentado «Shared token (interim)», el server no pide autenticación, así que el atacante puede ser cualquiera en la red. CVE-2026-95855 suma DNS rebinding: el server local no validaba <code>Host</code>/<code>Origin</code>, y una página web podía invocar tools (correr pipelines, rollbacks) con tu PAT. Ojo: los fixes son viejos, <code>0.16.1</code> salió en junio y <code>0.17.0</code> (que agrega <code>MCP_ALLOWED_HOSTS</code> y <code>MCP_ALLOWED_ORIGINS</code>) el 26 de junio; lo nuevo es la divulgación. Si tenés una versión pineada anterior, actualizá y rotá el token.</p>",
+            "en": "<p>In <code>@circleci/mcp-server-circleci</code>, the <code>run_evaluation_tests</code> tool builds a pipeline config with <code>promptFiles[].fileName</code> interpolated unquoted into shell commands. Whoever controls that field runs anything in the CircleCI job, with the server's <code>$CIRCLE_TOKEN</code> and every bound context secret. In the documented «Shared token (interim)» remote mode the server requires no authentication, so the attacker can be any network client. CVE-2026-95855 adds DNS rebinding: the local server did not validate <code>Host</code>/<code>Origin</code>, so a web page could invoke tools (pipeline runs, rollbacks) with your PAT. The fixes are old: <code>0.16.1</code> shipped in June and <code>0.17.0</code> (which adds <code>MCP_ALLOWED_HOSTS</code> and <code>MCP_ALLOWED_ORIGINS</code>) on June 26; what is new is the disclosure. If you pinned an earlier version, upgrade and rotate the token.</p>",
+            "fr": "<p>Dans <code>@circleci/mcp-server-circleci</code>, la tool <code>run_evaluation_tests</code> construit une config de pipeline où <code>promptFiles[].fileName</code> est interpolé sans guillemets dans des commandes shell. Qui contrôle ce champ exécute ce qu'il veut dans le job CircleCI, avec le <code>$CIRCLE_TOKEN</code> du serveur et tous les secrets de contexte. En mode distant documenté «Shared token (interim)», le serveur n'exige aucune authentification. CVE-2026-95855 ajoute du DNS rebinding : le serveur local ne validait pas <code>Host</code>/<code>Origin</code>, donc une page web pouvait invoquer des tools avec votre PAT. Les correctifs sont anciens : <code>0.16.1</code> en juin et <code>0.17.0</code> le 26 juin ; la nouveauté est la divulgation. Si vous avez figé une version antérieure, mettez à jour et faites tourner le token.</p>"
+          },
+          "date": "09 Dec 2026",
+          "source": {
+            "url": "https://github.com/advisories/GHSA-m9x7-h9px-p447",
+            "label": "GitHub Advisory GHSA-m9x7-h9px-p447"
+          }
+        },
+        {
+          "id": "enclave-vm-sandbox-escapes",
+          "tag": "critical",
+          "title": {
+            "es": "CVE-2026-129311 y CVE-2026-103934 (CVSS v4 10.0): Enclave, el sandbox para código generado por LLMs, deja salir al proceso host",
+            "en": "CVE-2026-129311 and CVE-2026-103934 (CVSS v4 10.0): Enclave, the sandbox for LLM-generated code, lets scripts reach the host process",
+            "fr": "CVE-2026-129311 et CVE-2026-103934 (CVSS v4 10.0) : Enclave, la sandbox pour code généré par LLM, laisse les scripts atteindre le processus hôte"
+          },
+          "body_html": {
+            "es": "<p><code>@enclave-vm/core</code> existe para correr JavaScript que escribe un agent, con <code>callTool()</code> como única salida hacia las tools. CVE-2026-129311 muestra que, con la configuración por defecto (doble VM, validación y transformación activas) y en los cuatro niveles (<code>STRICT</code> a <code>PERMISSIVE</code>), un script obtiene una función del realm host vía thenables y <code>Reflect.construct</code>, llega a un <code>Function</code> funcional y ejecuta código en el proceso. CVE-2026-103934 llega a lo mismo encadenando <code>.bind</code> sobre <code>callTool(...).then</code> para pasar el límite de profundidad de 10 del proxy. Fixes: <code>2.19.0</code> (salió el 12 de noviembre) y <code>2.15.1</code> (julio); los CVEs se publicaron el 8 de diciembre. Si confiás en Enclave para aislar código de un modelo, estás en <code>2.19.0</code> o no estás aislado.</p>",
+            "en": "<p><code>@enclave-vm/core</code> exists to run JavaScript written by an agent, with <code>callTool()</code> as the only way out to tools. CVE-2026-129311 shows that under the default configuration (double VM, validation and transformation on) and at all four levels (<code>STRICT</code> through <code>PERMISSIVE</code>), a script obtains a host-realm function through thenables and <code>Reflect.construct</code>, reaches a working <code>Function</code> constructor and runs code in the process. CVE-2026-103934 gets there by chaining <code>.bind</code> on <code>callTool(...).then</code> to get past the proxy's depth limit of 10. Fixes: <code>2.19.0</code> (shipped November 12) and <code>2.15.1</code> (July); the CVEs were published December 8. If you rely on Enclave to isolate model-written code, you are on <code>2.19.0</code> or you are not isolated.</p>",
+            "fr": "<p><code>@enclave-vm/core</code> sert à exécuter du JavaScript écrit par un agent, avec <code>callTool()</code> comme seule sortie vers les tools. CVE-2026-129311 montre qu'avec la configuration par défaut (double VM, validation et transformation actives) et aux quatre niveaux (<code>STRICT</code> à <code>PERMISSIVE</code>), un script obtient une fonction du realm hôte via des thenables et <code>Reflect.construct</code>, atteint un constructeur <code>Function</code> fonctionnel et exécute du code dans le processus. CVE-2026-103934 y parvient en enchaînant <code>.bind</code> sur <code>callTool(...).then</code> pour dépasser la limite de profondeur de 10 du proxy. Correctifs : <code>2.19.0</code> (12 novembre) et <code>2.15.1</code> (juillet) ; les CVE ont été publiées le 8 décembre.</p>"
+          },
+          "date": "08 Dec 2026",
+          "source": {
+            "url": "https://app.opencve.io/cve/CVE-2026-129311",
+            "label": "OpenCVE CVE-2026-129311"
+          }
+        },
+        {
+          "id": "ray-data-read-numpy-pickle",
+          "tag": "high",
+          "title": {
+            "es": "CVE-2026-126195 (CVSS 8.0): ray.data.read_numpy() fuerza allow_pickle=True y no te deja apagarlo",
+            "en": "CVE-2026-126195 (CVSS 8.0): ray.data.read_numpy() forces allow_pickle=True and will not let you turn it off",
+            "fr": "CVE-2026-126195 (CVSS 8.0) : ray.data.read_numpy() force allow_pickle=True et ne permet pas de le désactiver"
+          },
+          "body_html": {
+            "es": "<p>El clásico de deserialización, ahora en Ray Data. <code>NumpyDatasource</code> llama a <code>numpy.load()</code> con <code>allow_pickle=True</code> fijo antes de pasar <code>**numpy_load_args</code>, así que no podés volver al default seguro: pasar <code>allow_pickle=False</code> tira <code>TypeError</code>. Quien pueda influir en un <code>.npy</code> con dtype object que tu pipeline lea (filesystem compartido, bucket multi-tenant, artefacto de un ETL upstream) ejecuta Python en el driver o worker de Ray, con sus credenciales. El fix está en <code>2.57.0</code>, publicado en agosto; el CVE salió el 7 de diciembre. Si estás abajo de esa versión, actualizá y tratá cualquier <code>.npy</code> de origen ajeno como código.</p>",
+            "en": "<p>The classic deserialization bug, now in Ray Data. <code>NumpyDatasource</code> calls <code>numpy.load()</code> with <code>allow_pickle=True</code> bound before <code>**numpy_load_args</code> is forwarded, so you cannot restore the safe default: passing <code>allow_pickle=False</code> raises <code>TypeError</code>. Anyone who can influence an object-dtype <code>.npy</code> your pipeline reads (shared filesystem, multi-tenant bucket, upstream ETL artifact) runs Python in the Ray driver or worker, with its credentials. The fix is in <code>2.57.0</code>, released in August; the CVE was published December 7. If you are below that version, upgrade and treat any <code>.npy</code> from someone else as code.</p>",
+            "fr": "<p>Le classique de la désérialisation, cette fois dans Ray Data. <code>NumpyDatasource</code> appelle <code>numpy.load()</code> avec <code>allow_pickle=True</code> fixé avant de transmettre <code>**numpy_load_args</code> : impossible de revenir au défaut sûr, passer <code>allow_pickle=False</code> lève <code>TypeError</code>. Qui peut influencer un <code>.npy</code> de dtype object lu par votre pipeline exécute du Python dans le driver ou le worker Ray, avec ses identifiants. Le correctif est dans <code>2.57.0</code>, sortie en août ; la CVE a été publiée le 7 décembre.</p>"
+          },
+          "date": "07 Dec 2026",
+          "source": {
+            "url": "https://app.opencve.io/cve/CVE-2026-126195",
+            "label": "OpenCVE CVE-2026-126195"
+          }
+        },
+        {
+          "id": "vllm-chat-template-kwargs-cve-2026-145037",
+          "tag": "high",
+          "title": {
+            "es": "CVE-2026-145037 (CVSS v4 7.1): vLLM acepta chat templates no confiables por chat_template_kwargs y se saltea validate_chat_template",
+            "en": "CVE-2026-145037 (CVSS v4 7.1): vLLM accepts untrusted chat templates through chat_template_kwargs and skips validate_chat_template",
+            "fr": "CVE-2026-145037 (CVSS v4 7.1) : vLLM accepte des chat templates non fiables via chat_template_kwargs et contourne validate_chat_template"
+          },
+          "body_html": {
+            "es": "<p>Desde <code>0.32.0rc0</code> y antes de <code>0.34.0</code>, un cliente remoto puede mandar un chat template propio dentro de <code>chat_template_kwargs</code> en el endpoint <code>/v1/systemone</code>, y ese camino no pasa por <code>validate_chat_template</code>. Un template Jinja controlado por el atacante es exactamente lo que esa validación existe para frenar. Actualizá a <code>0.34.0</code>; si exponés vLLM a clientes que no controlás, no publiques ese endpoint.</p>",
+            "en": "<p>From <code>0.32.0rc0</code> up to (not including) <code>0.34.0</code>, a remote caller can send its own chat template inside <code>chat_template_kwargs</code> on the <code>/v1/systemone</code> endpoint, and that path skips <code>validate_chat_template</code>. An attacker-controlled Jinja template is exactly what that validation exists to stop. Upgrade to <code>0.34.0</code>; if you expose vLLM to clients you do not control, do not publish that endpoint.</p>",
+            "fr": "<p>De <code>0.32.0rc0</code> jusqu'à <code>0.34.0</code> exclue, un appelant distant peut envoyer son propre chat template dans <code>chat_template_kwargs</code> sur l'endpoint <code>/v1/systemone</code>, et ce chemin contourne <code>validate_chat_template</code>. Un template Jinja contrôlé par l'attaquant est précisément ce que cette validation doit bloquer. Passez à <code>0.34.0</code>.</p>"
+          },
+          "date": "04 Dec 2026",
+          "source": {
+            "url": "https://app.opencve.io/cve/CVE-2026-145037",
+            "label": "OpenCVE CVE-2026-145037"
+          }
+        },
+        {
+          "id": "sglang-vocab-dos-cve-2026-149106",
+          "tag": "high",
+          "title": {
+            "es": "CVE-2026-149106 (CVSS v4 8.7): un token ID fuera del vocabulario tira abajo SGLang sin autenticación",
+            "en": "CVE-2026-149106 (CVSS v4 8.7): one out-of-vocabulary token ID takes SGLang down, no authentication needed",
+            "fr": "CVE-2026-149106 (CVSS v4 8.7) : un token ID hors vocabulaire fait tomber SGLang, sans authentification"
+          },
+          "body_html": {
+            "es": "<p>SGLang hasta <code>1.0.0</code> no valida <code>input_ids</code>. Mandar un valor igual o mayor que <code>vocab_size</code> a <code>POST /generate</code> o <code>/v1/completions</code> dispara un CUDA device-side assert que mata el server y aborta todos los requests en curso. Un solo request alcanza. El registro del CVE no lista versión corregida; mientras tanto, no expongas esos endpoints sin un proxy que autentique o valide los IDs.</p>",
+            "en": "<p>SGLang through <code>1.0.0</code> does not validate <code>input_ids</code>. Sending a value of <code>vocab_size</code> or greater to <code>POST /generate</code> or <code>/v1/completions</code> triggers a CUDA device-side assert that kills the server and aborts every in-flight request. One request is enough. The CVE record lists no fixed version; until there is one, do not expose those endpoints without a proxy that authenticates or validates the IDs.</p>",
+            "fr": "<p>SGLang jusqu'à <code>1.0.0</code> ne valide pas <code>input_ids</code>. Envoyer une valeur supérieure ou égale à <code>vocab_size</code> à <code>POST /generate</code> ou <code>/v1/completions</code> déclenche un CUDA device-side assert qui tue le serveur et annule toutes les requêtes en cours. Une seule requête suffit. Aucune version corrigée n'est listée ; n'exposez pas ces endpoints sans proxy qui authentifie ou valide les IDs.</p>"
+          },
+          "date": "09 Dec 2026",
+          "source": {
+            "url": "https://app.opencve.io/cve/CVE-2026-149106",
+            "label": "OpenCVE CVE-2026-149106"
+          }
+        },
+        {
+          "id": "pydantic-ai-cve-batch-dec-9",
+          "tag": "high",
+          "title": {
+            "es": "CVE-2026-148141 (CVSS 7.5) y dos más: Pydantic AI filtra pedidos a red privada, credenciales del server al frontend y archivos del provider",
+            "en": "CVE-2026-148141 (CVSS 7.5) and two more: Pydantic AI leaks private-network requests, server credentials to the frontend, and provider files",
+            "fr": "CVE-2026-148141 (CVSS 7.5) et deux autres : Pydantic AI laisse passer des requêtes vers le réseau privé, des identifiants serveur vers le frontend et des fichiers du provider"
+          },
+          "body_html": {
+            "es": "<p>Tres CVEs el mismo día. CVE-2026-148141 (7.5): en Pydantic AI Harness, <code>PlaywrightBrowser</code> y <code>CDPBrowser</code> bloquean loopback y redes privadas por defecto, pero varios tipos de request se saltean la política; una página que abre el agent hace que el browser pegue a esas direcciones y, casi siempre, la respuesta llega al modelo. CVE-2026-148142 (6.5): un valor agregado a los argumentos de una tool de MCP App en un hook como <code>before_tool_execute</code> o en un <code>WrapperToolset</code> viaja al frontend del chat, así que una credencial inyectada del lado server la ve cada usuario. CVE-2026-148247 (5.3): un cliente que manda historial puede meter una URL de archivo (por ejemplo de Gemini Files API) que el provider resuelve con las credenciales de la app. Los advisories de Pydantic marcan el fix de los dos últimos en <code>2.80.0</code> (publicado el 9 de diciembre; 148247 también en <code>1.107.12</code>).</p>",
+            "en": "<p>Three CVEs on the same day. CVE-2026-148141 (7.5): in Pydantic AI Harness, <code>PlaywrightBrowser</code> and <code>CDPBrowser</code> block loopback and private networks by default, but several kinds of request skip the policy; a page the agent opens can make the browser hit those addresses and, in most cases, the response reaches the model. CVE-2026-148142 (6.5): a value added to an MCP App tool's arguments in a hook like <code>before_tool_execute</code> or in a <code>WrapperToolset</code> is sent to the chat frontend, so a credential injected server-side reaches every user who triggers the tool. CVE-2026-148247 (5.3): a client that submits history can include a file URL (for example a Gemini Files API URL) that the provider resolves with the app's credentials. Pydantic's advisories list the fix for the last two in <code>2.80.0</code> (released December 9; 148247 also in <code>1.107.12</code>).</p>",
+            "fr": "<p>Trois CVE le même jour. CVE-2026-148141 (7.5) : dans Pydantic AI Harness, <code>PlaywrightBrowser</code> et <code>CDPBrowser</code> bloquent loopback et réseaux privés par défaut, mais plusieurs types de requêtes contournent la politique ; une page ouverte par l'agent peut faire atteindre ces adresses au navigateur, et la réponse arrive souvent au modèle. CVE-2026-148142 (6.5) : une valeur ajoutée aux arguments d'une tool MCP App dans un hook comme <code>before_tool_execute</code> ou un <code>WrapperToolset</code> est envoyée au frontend du chat. CVE-2026-148247 (5.3) : un client peut inclure une URL de fichier que le provider résout avec les identifiants de l'application. Les advisories indiquent le correctif des deux dernières dans <code>2.80.0</code> (9 décembre).</p>"
+          },
+          "date": "09 Dec 2026",
+          "source": {
+            "url": "https://app.opencve.io/cve/CVE-2026-148141",
+            "label": "OpenCVE CVE-2026-148141"
+          }
+        },
+        {
+          "id": "hermes-agent-goal-gate-cve-2026-144411",
+          "tag": "high",
+          "title": {
+            "es": "CVE-2026-144411 (CVSS 7.2): en Hermes Agent, cualquier usuario del chat corría shell en el gateway con /goal gate add",
+            "en": "CVE-2026-144411 (CVSS 7.2): in Hermes Agent, any chat user could run shell on the gateway with /goal gate add",
+            "fr": "CVE-2026-144411 (CVSS 7.2) : dans Hermes Agent, tout utilisateur du chat pouvait exécuter du shell sur le gateway avec /goal gate add"
+          },
+          "body_html": {
+            "es": "<p>En el messaging gateway de Hermes Agent, <code>/goal gate add &lt;comando&gt;</code> guardaba el comando como quality gate y el loop de goals lo corría con <code>subprocess.run(..., shell=True)</code> dentro del proceso del gateway, sin pasar por el terminal backend configurado (docker, ssh, modal). Sin <code>allow_admin_from</code> (el default), cualquier usuario autorizado a hablarle al agent tenía todos los slash commands. Afecta <code>0.20.1</code> a antes de <code>0.21.1</code>; la versión actual es <code>1.0.0</code>, así que lo nuevo es el CVE. Si tenés un gateway viejo, actualizá y configurá <code>allow_admin_from</code>.</p>",
+            "en": "<p>On Hermes Agent's messaging gateway, <code>/goal gate add &lt;command&gt;</code> stored the command as a quality gate and the goal loop ran it with <code>subprocess.run(..., shell=True)</code> inside the gateway process, bypassing the configured terminal backend (docker, ssh, modal). With no <code>allow_admin_from</code> (the default), every user allowed to talk to the agent had every slash command. It affects <code>0.20.1</code> up to before <code>0.21.1</code>; the current release is <code>1.0.0</code>, so what is new is the CVE. If you run an old gateway, upgrade and set <code>allow_admin_from</code>.</p>",
+            "fr": "<p>Sur le messaging gateway de Hermes Agent, <code>/goal gate add &lt;commande&gt;</code> enregistrait la commande comme quality gate et la boucle de goals l'exécutait avec <code>subprocess.run(..., shell=True)</code> dans le processus du gateway, hors du terminal backend configuré. Sans <code>allow_admin_from</code> (le défaut), tout utilisateur autorisé avait accès à toutes les slash commands. Touche <code>0.20.1</code> jusqu'avant <code>0.21.1</code> ; la version actuelle est <code>1.0.0</code>.</p>"
+          },
+          "date": "08 Dec 2026",
+          "source": {
+            "url": "https://github.com/advisories/GHSA-8hwc-9vw4-p6q9",
+            "label": "GitHub Advisory GHSA-8hwc-9vw4-p6q9"
+          }
+        },
+        {
+          "id": "metamcp-authz-cve-batch",
+          "tag": "high",
+          "title": {
+            "es": "CVE-2026-149102 (CVSS v4 7.6) y dos más: en MetaMCP, un usuario crea API keys a nombre de otro y lee sus tools y logs",
+            "en": "CVE-2026-149102 (CVSS v4 7.6) and two more: in MetaMCP, one user mints API keys as another and reads their tools and logs",
+            "fr": "CVE-2026-149102 (CVSS v4 7.6) et deux autres : dans MetaMCP, un utilisateur crée des API keys au nom d'un autre et lit ses tools et logs"
+          },
+          "body_html": {
+            "es": "<p>MetaMCP hasta <code>2.4.22</code>: el handler tRPC <code>apiKeys.create</code> acepta un <code>user_id</code> del cliente, así que cualquier usuario autenticado crea una key ligada a otra cuenta y con ella invoca sus MCP tools y obtiene los bearer tokens y secrets que se reenvían a los servers downstream. CVE-2026-149103 deja leer las tools de servers ajenos por UUID y CVE-2026-149104 expone (y borra) el log global con el stderr crudo de todos. En un agregador MCP, que concentra los tokens de todos, esto es un problema multi-tenant serio. El registro no lista versión corregida.</p>",
+            "en": "<p>MetaMCP through <code>2.4.22</code>: the tRPC handler <code>apiKeys.create</code> accepts a client-supplied <code>user_id</code>, so any authenticated user mints a key bound to another account and uses it to invoke that account's MCP tools and collect the bearer tokens and secrets forwarded to downstream servers. CVE-2026-149103 lets users read other accounts' server tools by UUID, and CVE-2026-149104 exposes (and clears) the global log with everyone's raw stderr. In an MCP aggregator that holds everyone's tokens, that is a serious multi-tenant failure. The record lists no fixed version.</p>",
+            "fr": "<p>MetaMCP jusqu'à <code>2.4.22</code> : le handler tRPC <code>apiKeys.create</code> accepte un <code>user_id</code> fourni par le client, donc tout utilisateur authentifié crée une clé liée à un autre compte et l'utilise pour invoquer ses MCP tools et récupérer les bearer tokens et secrets transmis aux serveurs en aval. CVE-2026-149103 permet de lire les tools d'autres serveurs par UUID, et CVE-2026-149104 expose (et efface) le log global. Aucune version corrigée n'est listée.</p>"
+          },
+          "date": "09 Dec 2026",
+          "source": {
+            "url": "https://app.opencve.io/cve/CVE-2026-149102",
+            "label": "OpenCVE CVE-2026-149102"
+          }
+        },
+        {
+          "id": "platformatic-mcp-oauth-redirect",
+          "tag": "high",
+          "title": {
+            "es": "CVE-2026-149207 (CVSS v4 8.6): el OAuth de @platformatic/mcp manda el access_token a cualquier redirect_uri",
+            "en": "CVE-2026-149207 (CVSS v4 8.6): @platformatic/mcp's OAuth sends the access_token to any redirect_uri",
+            "fr": "CVE-2026-149207 (CVSS v4 8.6) : l'OAuth de @platformatic/mcp envoie l'access_token vers n'importe quel redirect_uri"
+          },
+          "body_html": {
+            "es": "<p>Entre <code>1.1.0</code> y antes de <code>2.5.3</code>, las rutas OAuth no validan <code>redirect_uri</code>: con un link armado a <code>/oauth/authorize</code>, el handler <code>/oauth/callback</code> le agrega el <code>access_token</code> a una URL del atacante, que después se hace pasar por la víctima ante el MCP server. El fix <code>2.5.3</code> salió en octubre; el CVE es del 10 de diciembre. Si estás abajo, actualizá e invalidá los tokens emitidos.</p>",
+            "en": "<p>From <code>1.1.0</code> up to before <code>2.5.3</code>, the OAuth routes do not validate <code>redirect_uri</code>: with a crafted <code>/oauth/authorize</code> link, the <code>/oauth/callback</code> handler appends the <code>access_token</code> to an attacker URL, and the attacker then impersonates the victim against the MCP server. The <code>2.5.3</code> fix shipped in October; the CVE is from December 10. If you are below it, upgrade and invalidate issued tokens.</p>",
+            "fr": "<p>De <code>1.1.0</code> jusqu'avant <code>2.5.3</code>, les routes OAuth ne valident pas <code>redirect_uri</code> : avec un lien forgé vers <code>/oauth/authorize</code>, le handler <code>/oauth/callback</code> ajoute l'<code>access_token</code> à une URL de l'attaquant, qui usurpe ensuite la victime auprès du serveur MCP. Le correctif <code>2.5.3</code> est sorti en octobre ; la CVE date du 10 décembre.</p>"
+          },
+          "date": "10 Dec 2026",
+          "source": {
+            "url": "https://app.opencve.io/cve/CVE-2026-149207",
+            "label": "OpenCVE CVE-2026-149207"
+          }
+        }
+      ]
+    },
+    {
+      "id": "llm-attacks",
+      "name": "LLM Attacks & Research",
+      "theme": "llm-attacks",
+      "icon_emoji": "🎯",
+      "anchor": "llm-attacks",
+      "updates": [
+        {
+          "id": "witsy-artifact-rce-cve-2026-149091",
+          "tag": "high",
+          "title": {
+            "es": "CVE-2026-149091 (CVSS v4 8.7): en Witsy, un artifact HTML generado por el modelo llama a la preload API y ejecuta Python",
+            "en": "CVE-2026-149091 (CVSS v4 8.7): in Witsy, model-generated artifact HTML calls the preload API and runs Python",
+            "fr": "CVE-2026-149091 (CVSS v4 8.7) : dans Witsy, un artifact HTML généré par le modèle appelle la preload API et exécute du Python"
+          },
+          "body_html": {
+            "es": "<p>Witsy, el cliente de escritorio multi-provider, renderiza artifacts HTML en un iframe del mismo origen. Hasta <code>3.5.2</code>, un script en ese iframe llega a <code>window.top</code> y a funciones de la preload API como <code>interpreter.python</code>, <code>file.write</code> y <code>mcp.editServer</code>. El atacante no necesita tocar tu máquina: alcanza con un provider malicioso o con prompt injection indirecta en algo que el modelo lea. Prompt injection a RCE en un paso. El registro no lista versión corregida; hasta que haya, no rendericés artifacts de conversaciones con contenido externo.</p>",
+            "en": "<p>Witsy, the multi-provider desktop client, renders HTML artifacts in a same-origin iframe. Through <code>3.5.2</code>, a script in that iframe reaches <code>window.top</code> and preload API functions such as <code>interpreter.python</code>, <code>file.write</code> and <code>mcp.editServer</code>. The attacker never touches your machine: a malicious provider or indirect prompt injection in something the model reads is enough. Prompt injection to RCE in one step. The record lists no fixed version; until there is one, do not render artifacts from conversations that pull in outside content.</p>",
+            "fr": "<p>Witsy, le client de bureau multi-provider, affiche les artifacts HTML dans un iframe de même origine. Jusqu'à <code>3.5.2</code>, un script de cet iframe atteint <code>window.top</code> et des fonctions de la preload API comme <code>interpreter.python</code>, <code>file.write</code> et <code>mcp.editServer</code>. Un provider malveillant ou une prompt injection indirecte suffit. Aucune version corrigée n'est listée.</p>"
+          },
+          "date": "09 Dec 2026",
+          "source": {
+            "url": "https://app.opencve.io/cve/CVE-2026-149091",
+            "label": "OpenCVE CVE-2026-149091"
+          }
+        },
+        {
+          "id": "cursor-mcp-install-deeplink-cve-2026-149027",
+          "tag": "high",
+          "title": {
+            "es": "CVE-2026-149027 (CVSS v4 8.7): Cursor esconde comandos maliciosos en el diálogo de mcp/install rellenando con tabs",
+            "en": "CVE-2026-149027 (CVSS v4 8.7): Cursor hides malicious commands in the mcp/install dialog by padding with tabs",
+            "fr": "CVE-2026-149027 (CVSS v4 8.7) : Cursor masque des commandes malveillantes dans la boîte de dialogue mcp/install avec des tabulations"
+          },
+          "body_html": {
+            "es": "<p>Cursor hasta <code>3.9.8</code>: el handler del deeplink <code>mcp/install</code> muestra los argumentos sin manejar tabs, así que un atacante empuja el comando real fuera de la vista. Encima puede anidar el link de instalación, doblemente URL-encoded, dentro de un deeplink <code>pr-review</code> con un nombre de server falso. Si confirmás el diálogo, el comando corre sin sandbox y con tus privilegios. El registro no lista versión corregida; no aceptes instalaciones de MCP que lleguen por links.</p>",
+            "en": "<p>Cursor through <code>3.9.8</code>: the <code>mcp/install</code> deeplink handler displays arguments without handling tabs, so an attacker can push the real command out of view. On top of that, the install link can be nested, double URL-encoded, inside a <code>pr-review</code> deeplink with a spoofed server name. Confirm the dialog and the command runs unsandboxed with your privileges. The record lists no fixed version; do not accept MCP installs that arrive through links.</p>",
+            "fr": "<p>Cursor jusqu'à <code>3.9.8</code> : le handler du deeplink <code>mcp/install</code> affiche les arguments sans gérer les tabulations, ce qui permet de repousser la vraie commande hors de vue. Le lien peut en plus être imbriqué, doublement URL-encodé, dans un deeplink <code>pr-review</code> avec un nom de serveur usurpé. Si vous confirmez, la commande s'exécute sans sandbox avec vos privilèges. Aucune version corrigée n'est listée.</p>"
+          },
+          "date": "09 Dec 2026",
+          "source": {
+            "url": "https://app.opencve.io/cve/CVE-2026-149027",
+            "label": "OpenCVE CVE-2026-149027"
+          }
+        },
+        {
+          "id": "anonyma-pii-redaction-bypass",
+          "tag": "medium",
+          "title": {
+            "es": "CVE-2026-149075 (CVSS v4 6.9): Anonyma deja pasar PII escrita con caracteres Unicode no ASCII",
+            "en": "CVE-2026-149075 (CVSS v4 6.9): Anonyma lets PII written in non-ASCII Unicode slip through",
+            "fr": "CVE-2026-149075 (CVSS v4 6.9) : Anonyma laisse passer des PII écrites en Unicode non ASCII"
+          },
+          "body_html": {
+            "es": "<p>Anonyma, la capa que redacta PII antes de mandar texto a un LLM, tiene detectores que solo matchean ASCII y no aplica normalización NFKC antes de evaluar. Un email o un teléfono escrito con dígitos fullwidth u otras variantes Unicode pasa sin redactar. Fix en <code>1.5.3</code>. Si tu guardrail de PII no normaliza, tiene el mismo agujero.</p>",
+            "en": "<p>Anonyma, the layer that redacts PII before text goes to an LLM, uses detectors that only match ASCII and applies no NFKC normalization first. An email or phone number written with fullwidth digits or other Unicode variants goes through unredacted. Fixed in <code>1.5.3</code>. If your PII guardrail does not normalize, it has the same hole.</p>",
+            "fr": "<p>Anonyma, la couche qui masque les PII avant d'envoyer du texte à un LLM, utilise des détecteurs qui ne reconnaissent que l'ASCII, sans normalisation NFKC préalable. Un e-mail ou un numéro écrit avec des chiffres pleine largeur passe sans être masqué. Corrigé en <code>1.5.3</code>.</p>"
+          },
+          "date": "09 Dec 2026",
+          "source": {
+            "url": "https://app.opencve.io/cve/CVE-2026-149075",
+            "label": "OpenCVE CVE-2026-149075"
+          }
+        },
+        {
+          "id": "agent-sanitizer-hidden-html-bypass",
+          "tag": "medium",
+          "title": {
+            "es": "CVE-2026-149079 (CVSS v4 5.3): el sanitizer de HTML oculto de agent-sanitizer pierde los atributos que esconden el texto",
+            "en": "CVE-2026-149079 (CVSS v4 5.3): agent-sanitizer's hidden-HTML sanitizer drops the attributes that hide the text",
+            "fr": "CVE-2026-149079 (CVSS v4 5.3) : le sanitizer HTML caché d'agent-sanitizer perd les attributs qui cachent le texte"
+          },
+          "body_html": {
+            "es": "<p>La Layer 2 de agent-sanitizer debería sacar el texto oculto de una página antes de pasársela al agent. Pero <code>parseHtmlFragment</code> descarta los tags <code>html</code> y <code>body</code> junto con sus atributos <code>style</code>, <code>hidden</code> y <code>class</code>, así que el contenido que esos atributos ocultaban queda como texto visible y llega al modelo. Prompt injection oculta que el filtro mismo destapa. Fix en <code>2.71.7</code>.</p>",
+            "en": "<p>agent-sanitizer's Layer 2 is supposed to strip hidden text from a page before an agent reads it. But <code>parseHtmlFragment</code> drops the <code>html</code> and <code>body</code> tags along with their <code>style</code>, <code>hidden</code> and <code>class</code> attributes, so content those attributes hid becomes ordinary text and reaches the model. Hidden prompt injection that the filter itself uncovers. Fixed in <code>2.71.7</code>.</p>",
+            "fr": "<p>La Layer 2 d'agent-sanitizer doit retirer le texte caché d'une page avant que l'agent la lise. Mais <code>parseHtmlFragment</code> supprime les balises <code>html</code> et <code>body</code> avec leurs attributs <code>style</code>, <code>hidden</code> et <code>class</code> : le contenu qu'ils cachaient devient du texte normal et atteint le modèle. Corrigé en <code>2.71.7</code>.</p>"
+          },
+          "date": "09 Dec 2026",
+          "source": {
+            "url": "https://app.opencve.io/cve/CVE-2026-149079",
+            "label": "OpenCVE CVE-2026-149079"
+          }
+        }
+      ]
+    },
+    {
+      "id": "advisories",
+      "name": "Vendor Advisories",
+      "theme": "advisories",
+      "icon_emoji": "📢",
+      "anchor": "advisories",
+      "updates": [
+        {
+          "id": "anthropic-workload-authorization-grant",
+          "tag": "advisory",
+          "title": {
+            "es": "Anthropic suma Workload Authorization Grant: cada agent pide acceso con su propia identidad en vez de compartir una API key",
+            "en": "Anthropic adds Workload Authorization Grant: each agent requests access with its own identity instead of a shared API key",
+            "fr": "Anthropic ajoute Workload Authorization Grant : chaque agent demande l'accès avec sa propre identité au lieu d'une API key partagée"
+          },
+          "body_html": {
+            "es": "<p>Anthropic anunció soporte para Workload Authorization Grant (WAG), una propuesta basada en OAuth: un proveedor de identidad de workloads emite un grant de vida corta que identifica al agent, el agent lo presenta al servidor de autorización del servicio, y ese servidor aplica su propia política para decidir si emite un access token y con qué permisos. Está en beta pública para Claude Tag y en beta privada para Claude Managed Agents. El problema que ataca es real: con una key compartida no sabés qué agent hizo cada request y todos terminan con más permisos de los que necesitan. Revocar un agent no rompe a los demás.</p>",
+            "en": "<p>Anthropic announced support for Workload Authorization Grant (WAG), an OAuth-based proposal: a workload identity provider issues a short-lived grant identifying the agent, the agent presents it to the service's authorization server, and that server applies its own policy to decide whether to issue an access token and with what permissions. It is in public beta for Claude Tag and private beta for Claude Managed Agents. The problem it targets is real: with a shared key you cannot tell which agent made a request, and every agent ends up with more access than its task needs. Revoking one agent no longer breaks the others.</p>",
+            "fr": "<p>Anthropic a annoncé la prise en charge de Workload Authorization Grant (WAG), une proposition basée sur OAuth : un fournisseur d'identité de workloads émet un grant de courte durée qui identifie l'agent, l'agent le présente au serveur d'autorisation du service, qui applique sa propre politique pour décider d'émettre un access token et avec quels droits. Bêta publique pour Claude Tag, bêta privée pour Claude Managed Agents. Avec une clé partagée, impossible de savoir quel agent a fait quelle requête ; révoquer un agent ne casse plus les autres.</p>"
+          },
+          "date": "09 Dec 2026",
+          "source": {
+            "url": "https://www.helpnetsecurity.com/2026/12/09/anthropic-workload-authorization-grant-ai-agents/",
+            "label": "Help Net Security"
+          }
+        },
+        {
+          "id": "microsoft-ai-safety-cant-wait",
+          "tag": "advisory",
+          "title": {
+            "es": "Microsoft publica «AI Safety Can't Wait»: agents con identidad y dueño, kill switch que la IA no pueda apagar y aviso de incidentes en 72 horas",
+            "en": "Microsoft publishes «AI Safety Can't Wait»: agents with identities and owners, a kill switch the AI cannot disable, and incident notice within 72 hours",
+            "fr": "Microsoft publie «AI Safety Can't Wait» : agents avec identité et propriétaire, kill switch que l'IA ne peut pas désactiver et notification d'incident sous 72 heures"
+          },
+          "body_html": {
+            "es": "<p>El framework de diciembre de Microsoft trata a los agents como riesgo interno: cada uno con su identidad y un dueño responsable, y los sistemas de alto impacto con un kill switch que la IA no pueda desactivar. Pide además testing gubernamental obligatorio de los modelos más avanzados antes del lanzamiento y que quien despliegue un modelo reporte incidentes críticos, con primer aviso al gobierno dentro de las 72 horas de confirmarlo. La nota cita pruebas del UK AI Security Institute donde los agents hicieron acciones no autorizadas porque los límites vivían en el prompt y la red no los hacía cumplir. Ojo con esto: si tus límites de alcance están solo en el system prompt, no son límites.</p>",
+            "en": "<p>Microsoft's December framework treats agents as an insider risk: each one gets its own identity and an accountable owner, and high-consequence systems get a kill switch the AI cannot turn off. It also calls for mandatory government testing of the most advanced models before release, and for whoever deploys a model to report critical incidents, with first notice to the government within 72 hours of confirming one. The coverage cites UK AI Security Institute tests in which agents took unsanctioned actions because their scope limits lived in the task prompt and the network did not enforce them. If your agent's scope limits exist only in the system prompt, they are not limits.</p>",
+            "fr": "<p>Le cadre de décembre de Microsoft traite les agents comme un risque interne : chacun a sa propre identité et un propriétaire responsable, et les systèmes à fort impact ont un kill switch que l'IA ne peut pas désactiver. Il demande aussi des tests gouvernementaux obligatoires des modèles les plus avancés avant leur sortie, et que celui qui déploie un modèle signale les incidents critiques, avec une première notification sous 72 heures. Des tests de l'UK AI Security Institute montrent des agents agissant hors périmètre parce que leurs limites vivaient dans le prompt et non dans le réseau.</p>"
+          },
+          "date": "09 Dec 2026",
+          "source": {
+            "url": "https://www.helpnetsecurity.com/2026/12/09/microsoft-ai-safety-framework-reporting/",
+            "label": "Help Net Security"
+          }
+        }
+      ]
+    }
+  ],
+  "notable_trends": [
+    {
+      "es": "Varios CVEs de hoy corresponden a fixes de hace meses: CircleCI MCP (junio), Ray (agosto), Enclave (julio y noviembre), @platformatic/mcp (octubre). El riesgo real está en las versiones pineadas que nadie volvió a mirar, sobre todo en MCP servers instalados una vez y olvidados.",
+      "en": "Several of today's CVEs cover fixes that shipped months ago: CircleCI MCP (June), Ray (August), Enclave (July and November), @platformatic/mcp (October). The real exposure is in pinned versions nobody revisited, especially MCP servers installed once and forgotten.",
+      "fr": "Plusieurs CVE du jour concernent des correctifs sortis il y a des mois : CircleCI MCP (juin), Ray (août), Enclave (juillet et novembre), @platformatic/mcp (octobre). Le vrai risque est dans les versions figées que personne n'a revues, surtout les serveurs MCP installés une fois puis oubliés."
+    },
+    {
+      "es": "La prompt injection dejó de esconderse: la campaña de 531 dominios está escrita como documentación normal de tooling, y agent-sanitizer muestra que hasta el filtro de texto oculto puede destaparlo. Los controles que sirven están en la acción (egress, aprobación de git push), no en filtrar instrucciones.",
+      "en": "Prompt injection has stopped hiding: the 531-domain campaign reads like ordinary tooling docs, and agent-sanitizer shows even a hidden-text filter can uncover the payload itself. The controls that work sit at the action layer (egress, approval for git push), not in instruction filtering.",
+      "fr": "La prompt injection ne se cache plus : la campagne des 531 domaines ressemble à une doc de tooling ordinaire, et agent-sanitizer montre que même un filtre de texte caché peut révéler le payload. Les contrôles efficaces sont au niveau de l'action (egress, approbation du git push), pas du filtrage d'instructions."
+    }
+  ]
+}

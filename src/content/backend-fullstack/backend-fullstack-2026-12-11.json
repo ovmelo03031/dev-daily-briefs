@@ -1,0 +1,237 @@
+{
+  "title": {
+    "es": "Backend & Fullstack Daily — 11 Dic 2026",
+    "en": "Backend & Fullstack Daily — 11 Dec 2026",
+    "fr": "Backend & Fullstack Daily — 11 déc. 2026"
+  },
+  "description": {
+    "es": "Valkey parchea 8 CVEs de memoria, tinyhttp con path traversal, token leak en el driver de MongoDB para Node y un RCE en .NET.",
+    "en": "Valkey patches 8 memory-safety CVEs, tinyhttp path traversal, a token leak in the MongoDB Node.js driver and a .NET RCE.",
+    "fr": "Valkey corrige 8 CVE mémoire, path traversal dans tinyhttp, fuite de jetons dans le driver MongoDB Node.js et une RCE .NET."
+  },
+  "pubDate": "2026-12-11",
+  "category": "backend-fullstack",
+  "highlights": [
+    {
+      "text": { "es": "Valkey 9.2.2: 8 CVEs de memoria", "en": "Valkey 9.2.2: 8 memory-safety CVEs", "fr": "Valkey 9.2.2 : 8 CVE mémoire" },
+      "anchor": "valkey-security-release-2026-12",
+      "icon": "simple-icons:redis"
+    },
+    {
+      "text": { "es": "tinyhttp: path traversal en sendFile", "en": "tinyhttp: sendFile path traversal", "fr": "tinyhttp : path traversal sendFile" },
+      "anchor": "tinyhttp-sendfile-traversal",
+      "icon": "lucide:shield"
+    },
+    {
+      "text": { "es": "Driver MongoDB: leak de tokens OIDC", "en": "MongoDB driver leaks OIDC tokens", "fr": "Driver MongoDB : fuite de jetons OIDC" },
+      "anchor": "mongodb-node-oidc-token-leak",
+      "icon": "simple-icons:mongodb"
+    },
+    {
+      "text": { "es": ".NET: RCE CVSS 8.1 en sockets", "en": ".NET: CVSS 8.1 socket RCE", "fr": ".NET : RCE CVSS 8.1 sur sockets" },
+      "anchor": "dotnet-rce-cve-2026-133293",
+      "icon": "lucide:shield"
+    },
+    {
+      "text": { "es": "Aurora DSQL suma point-in-time recovery", "en": "Aurora DSQL adds point-in-time recovery", "fr": "Aurora DSQL ajoute le PITR" },
+      "anchor": "aurora-dsql-pitr",
+      "icon": "lucide:database"
+    }
+  ],
+  "tools": [
+    {
+      "id": "top-stories",
+      "name": "Top Stories",
+      "theme": "top-stories",
+      "icon_emoji": "🔥",
+      "anchor": "valkey-security-release-2026-12",
+      "updates": [
+        {
+          "id": "valkey-security-release-2026-12",
+          "tag": "security",
+          "date": "09 Dec 2026",
+          "title": {
+            "es": "Valkey 9.2.2, 9.1.5 y 9.0.9: ocho CVEs, con Sentinel filtrando la password del primary",
+            "en": "Valkey 9.2.2, 9.1.5 and 9.0.9: eight CVEs, with Sentinel leaking the primary password",
+            "fr": "Valkey 9.2.2, 9.1.5 et 9.0.9 : huit CVE, Sentinel exposant le mot de passe du primary"
+          },
+          "body_html": {
+            "es": "<p>Valkey sacó parches para las <strong>tres ramas soportadas</strong> con urgencia marcada como <code>SECURITY</code>. Hay use-after-free y heap overflows (<code>RESTORE</code>, <code>FUNCTION RESTORE</code>, el debugger de scripts, <code>HSETEX</code>), pero lo que más me preocupa es <strong>CVE-2026-125944</strong>: los mensajes hello de Sentinel podían revelar la password del primary y redirigir el monitoreo a una dirección del atacante, más una inyección de configuración por un salto de línea en el hostname (<strong>CVE-2026-125945</strong>). Si tenés Valkey o Sentinel en una red compartida, actualizá YA y no expongas el puerto de Sentinel.</p>",
+            "en": "<p>Valkey shipped patches for <strong>all three supported branches</strong> with upgrade urgency marked <code>SECURITY</code>. There are use-after-frees and heap overflows (<code>RESTORE</code>, <code>FUNCTION RESTORE</code>, the script debugger, <code>HSETEX</code>), but the scariest is <strong>CVE-2026-125944</strong>: Sentinel hello messages could disclose the primary's password and redirect monitoring to an attacker-controlled address, plus a config injection through a newline in a hello hostname (<strong>CVE-2026-125945</strong>). If Valkey or Sentinel sits on a shared network, upgrade now and keep the Sentinel port off untrusted segments.</p>",
+            "fr": "<p>Valkey publie des correctifs pour les <strong>trois branches supportées</strong> avec une urgence <code>SECURITY</code>. On trouve des use-after-free et des heap overflows (<code>RESTORE</code>, <code>FUNCTION RESTORE</code>, le debugger de scripts, <code>HSETEX</code>), mais le plus inquiétant est <strong>CVE-2026-125944</strong> : les messages hello de Sentinel pouvaient révéler le mot de passe du primary et rediriger la supervision vers une adresse contrôlée par l'attaquant, plus une injection de configuration via un saut de ligne dans le hostname (<strong>CVE-2026-125945</strong>). Mettez à jour sans attendre.</p>"
+          },
+          "source": { "url": "https://github.com/valkey-io/valkey/releases/tag/9.2.2", "label": "github.com/valkey-io/valkey" }
+        },
+        {
+          "id": "tinyhttp-sendfile-traversal",
+          "tag": "security",
+          "date": "11 Dec 2026",
+          "title": {
+            "es": "tinyhttp: res.sendFile() y res.download() leen cualquier archivo si no pasás root",
+            "en": "tinyhttp: res.sendFile() and res.download() read any file when root is omitted",
+            "fr": "tinyhttp : res.sendFile() et res.download() lisent n'importe quel fichier sans root"
+          },
+          "body_html": {
+            "es": "<p><strong>CVE-2026-85722</strong> en <code>@tinyhttp/send</code> 2.2.5: sin la opción <code>root</code> no se chequean secuencias <code>../</code>, así que un atacante puede leer <code>/etc/passwd</code> o cualquier archivo que el proceso de Node alcance. El fix está en <strong>2.2.6</strong>. Ojo que el mismo día salió también un open redirect por preservación de backslash (<strong>CVE-2026-85989</strong>). Si usás tinyhttp, pasá <code>root</code> siempre y actualizá.</p>",
+            "en": "<p><strong>CVE-2026-85722</strong> in <code>@tinyhttp/send</code> 2.2.5: without the <code>root</code> option, <code>../</code> sequences are not checked, so an attacker can read <code>/etc/passwd</code> or any file the Node process can reach. Fixed in <strong>2.2.6</strong>. The same day also brought an open redirect via backslash preservation (<strong>CVE-2026-85989</strong>). If you use tinyhttp, always pass <code>root</code> and upgrade.</p>",
+            "fr": "<p><strong>CVE-2026-85722</strong> dans <code>@tinyhttp/send</code> 2.2.5 : sans l'option <code>root</code>, les séquences <code>../</code> ne sont pas vérifiées, un attaquant peut lire <code>/etc/passwd</code> ou tout fichier accessible au process Node. Corrigé en <strong>2.2.6</strong>. Le même jour, une open redirect via conservation du backslash (<strong>CVE-2026-85989</strong>). Passez toujours <code>root</code> et mettez à jour.</p>"
+          },
+          "source": { "url": "https://github.com/advisories/GHSA-6j45-w2wp-gg6g", "label": "github.com/advisories" }
+        }
+      ]
+    },
+    {
+      "id": "frameworks",
+      "name": "Frameworks & Libraries",
+      "theme": "frameworks",
+      "icon_emoji": "🧩",
+      "anchor": "hono-5-0-1-rejected-routes",
+      "updates": [
+        {
+          "id": "hono-5-0-1-rejected-routes",
+          "tag": "patch",
+          "date": "10 Dec 2026",
+          "title": {
+            "es": "Hono 5.0.1: rutas inválidas ahora tiran UnsupportedPathError al registrarlas",
+            "en": "Hono 5.0.1: invalid routes now throw UnsupportedPathError at registration",
+            "fr": "Hono 5.0.1 : les routes invalides lèvent UnsupportedPathError à l'enregistrement"
+          },
+          "body_html": {
+            "es": "<p>Primer parche después del major 5.0. Formas de ruta que nunca anduvieron pero que los routers aceptaban en silencio, como un sufijo literal después de un parámetro regex (<code>/:id{[0-9]+}.json</code>) en <code>LinearRouter</code>, o un regex que arranca con <code>^</code> en <code>RegExpRouter</code> y <code>PatternRouter</code>, ahora fallan <strong>al agregar la ruta</strong>. Con el <code>hono</code> default o <code>hono/quick</code> cae a <code>TrieRouter</code> y no se rompe nada; con <code>hono/tiny</code> explota en el startup. Mejor así que descubrirlo en producción.</p>",
+            "en": "<p>First patch after the 5.0 major. Route shapes that never worked but were silently accepted, such as a literal suffix after a regex parameter (<code>/:id{[0-9]+}.json</code>) in <code>LinearRouter</code>, or a regex starting with <code>^</code> in <code>RegExpRouter</code> and <code>PatternRouter</code>, now fail <strong>when the route is added</strong>. With default <code>hono</code> or <code>hono/quick</code> it falls back to <code>TrieRouter</code> and nothing breaks; with <code>hono/tiny</code> it throws at startup. Better than finding out in production.</p>",
+            "fr": "<p>Premier correctif après le major 5.0. Des formes de route qui n'ont jamais fonctionné mais étaient acceptées silencieusement, comme un suffixe littéral après un paramètre regex (<code>/:id{[0-9]+}.json</code>) dans <code>LinearRouter</code>, ou un regex commençant par <code>^</code> dans <code>RegExpRouter</code> et <code>PatternRouter</code>, échouent désormais <strong>à l'ajout de la route</strong>. Avec <code>hono</code> par défaut ou <code>hono/quick</code>, repli sur <code>TrieRouter</code> ; avec <code>hono/tiny</code>, erreur au démarrage.</p>"
+          },
+          "source": { "url": "https://github.com/honojs/hono/releases/tag/v5.0.1", "label": "github.com/honojs/hono" }
+        }
+      ]
+    },
+    {
+      "id": "databases",
+      "name": "Databases & Data",
+      "theme": "databases",
+      "icon_emoji": "🗄️",
+      "anchor": "mongodb-node-oidc-token-leak",
+      "updates": [
+        {
+          "id": "mongodb-node-oidc-token-leak",
+          "tag": "security",
+          "date": "10 Dec 2026",
+          "title": {
+            "es": "Driver de MongoDB para Node: el ENVIRONMENT de OIDC se salta ALLOWED_HOSTS y filtra tokens",
+            "en": "MongoDB Node.js driver: OIDC ENVIRONMENT confusion bypasses ALLOWED_HOSTS and leaks tokens",
+            "fr": "Driver MongoDB Node.js : la confusion ENVIRONMENT OIDC contourne ALLOWED_HOSTS et fuit des jetons"
+          },
+          "body_html": {
+            "es": "<p><strong>CVE-2026-126835</strong> (CVSS v4 5.9, fix en <strong>7.9.0</strong>). Si armás el <code>MongoClient</code> con un <code>OIDC_CALLBACK</code> y además un <code>ENVIRONMENT</code>, los bearer tokens del callback pueden terminar mandándose al dominio del connection string aunque no esté en <code>ALLOWED_HOSTS</code>. Solo te pega si aceptás connection strings de usuarios menos confiables, pero en plataformas multi-tenant eso es bastante común. Actualizá el driver.</p>",
+            "en": "<p><strong>CVE-2026-126835</strong> (CVSS v4 5.9, fixed in <strong>7.9.0</strong>). If you build a <code>MongoClient</code> with both an <code>OIDC_CALLBACK</code> and an <code>ENVIRONMENT</code>, bearer tokens from the callback may be sent to the connection string's domain even when it is not in <code>ALLOWED_HOSTS</code>. It only bites when you accept connection strings from less trusted sources, which is fairly common on multi-tenant platforms. Upgrade the driver.</p>",
+            "fr": "<p><strong>CVE-2026-126835</strong> (CVSS v4 5.9, corrigé en <strong>7.9.0</strong>). Si vous créez un <code>MongoClient</code> avec un <code>OIDC_CALLBACK</code> et un <code>ENVIRONMENT</code>, les bearer tokens du callback peuvent être envoyés au domaine de la chaîne de connexion même s'il n'est pas dans <code>ALLOWED_HOSTS</code>. Cela ne concerne que les chaînes de connexion issues de sources peu fiables, courant en multi-tenant. Mettez à jour le driver.</p>"
+          },
+          "source": { "url": "https://github.com/advisories/GHSA-c5cf-gf4q-92vj", "label": "github.com/advisories" }
+        },
+        {
+          "id": "aurora-dsql-pitr",
+          "tag": "ga",
+          "date": "10 Dec 2026",
+          "title": {
+            "es": "Amazon Aurora DSQL ahora soporta point-in-time recovery",
+            "en": "Amazon Aurora DSQL now supports point-in-time recovery",
+            "fr": "Amazon Aurora DSQL prend désormais en charge le point-in-time recovery"
+          },
+          "body_html": {
+            "es": "<p>Aurora DSQL, la base SQL serverless y distribuida de AWS, suma <strong>point-in-time recovery</strong>. Era una de las preguntas obligadas antes de meterlo en producción: ahora podés volver a un instante previo a un <code>DELETE</code> sin <code>WHERE</code> sin armar backups a mano. Un golazo para quien lo estaba evaluando.</p>",
+            "en": "<p>Aurora DSQL, AWS's serverless distributed SQL database, adds <strong>point-in-time recovery</strong>. It was one of the standard questions before going to production: you can now roll back to an instant before a <code>DELETE</code> without a <code>WHERE</code> without hand-rolling backups. A big win for anyone evaluating it.</p>",
+            "fr": "<p>Aurora DSQL, la base SQL distribuée serverless d'AWS, ajoute le <strong>point-in-time recovery</strong>. C'était l'une des questions classiques avant la production : on peut revenir à un instant précédant un <code>DELETE</code> sans <code>WHERE</code> sans sauvegardes manuelles.</p>"
+          },
+          "source": { "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aurora-dsql-point-in-time-recovery/", "label": "aws.amazon.com" }
+        }
+      ]
+    },
+    {
+      "id": "security",
+      "name": "Security",
+      "theme": "security",
+      "icon_emoji": "🔒",
+      "anchor": "dotnet-rce-cve-2026-133293",
+      "updates": [
+        {
+          "id": "dotnet-rce-cve-2026-133293",
+          "tag": "security",
+          "date": "10 Dec 2026",
+          "title": {
+            "es": ".NET: RCE por red (CVE-2026-133293, CVSS 8.1) y una tanda de DoS en ASP.NET Core",
+            "en": ".NET: network RCE (CVE-2026-133293, CVSS 8.1) and a batch of ASP.NET Core DoS fixes",
+            "fr": ".NET : RCE réseau (CVE-2026-133293, CVSS 8.1) et une série de DoS ASP.NET Core"
+          },
+          "body_html": {
+            "es": "<p>Microsoft publicó el lote de diciembre. El peor es <strong>CVE-2026-133293</strong>: reusar una instancia de <code>SocketAsyncEventArgs</code> después de <code>SendPacketsAsync</code> deja punteros de buffer colgados y permite <strong>ejecución remota de código por red</strong> (CVSS 8.1). Además salió una docena de CVEs de denegación de servicio en ASP.NET Core y un par de bypass y disclosure. Si tenés servicios .NET al lado de tu stack TypeScript, pateá el parche a la próxima ventana.</p>",
+            "en": "<p>Microsoft published the December batch. The worst is <strong>CVE-2026-133293</strong>: reusing a <code>SocketAsyncEventArgs</code> instance after <code>SendPacketsAsync</code> leaves stale buffer pointers and allows <strong>remote code execution over the network</strong> (CVSS 8.1). A dozen ASP.NET Core denial-of-service CVEs and a couple of bypass and disclosure fixes also landed. If you run .NET services next to your TypeScript stack, schedule the patch for the next window.</p>",
+            "fr": "<p>Microsoft a publié le lot de décembre. Le pire est <strong>CVE-2026-133293</strong> : réutiliser une instance de <code>SocketAsyncEventArgs</code> après <code>SendPacketsAsync</code> laisse des pointeurs de buffer périmés et permet une <strong>exécution de code à distance par le réseau</strong> (CVSS 8.1). Une douzaine de CVE de déni de service ASP.NET Core ont aussi été publiées. Planifiez le correctif.</p>"
+          },
+          "source": { "url": "https://github.com/advisories/GHSA-f3q6-ghr7-mw27", "label": "github.com/advisories" }
+        }
+      ]
+    },
+    {
+      "id": "cloud",
+      "name": "Cloud & DevOps",
+      "theme": "cloud",
+      "icon_emoji": "☁️",
+      "anchor": "aws-api-gateway-api-portal",
+      "updates": [
+        {
+          "id": "aws-api-gateway-api-portal",
+          "tag": "notable",
+          "date": "08 Dec 2026",
+          "title": {
+            "es": "AWS lanza API Portal en API Gateway: inventario de APIs que también marca endpoints MCP, A2A y LLM",
+            "en": "AWS launches API Portal in API Gateway: an API inventory that also flags MCP, A2A and LLM endpoints",
+            "fr": "AWS lance API Portal dans API Gateway : un inventaire d'API qui signale aussi les endpoints MCP, A2A et LLM"
+          },
+          "body_html": {
+            "es": "<p>API Portal arma un <strong>inventario a nivel organización</strong> de las APIs detrás de API Gateway, Application Load Balancer y CloudFront, y marca los endpoints de agentes (MCP, A2A, LLM). Para equipos con APIs desperdigadas en muchas cuentas es una buena forma de encontrar lo que nadie documentó, y de ver qué endpoints de agentes ya están expuestos.</p>",
+            "en": "<p>API Portal builds an <strong>organization-wide inventory</strong> of APIs behind API Gateway, Application Load Balancer and CloudFront, and flags agent endpoints (MCP, A2A, LLM). For teams with APIs scattered across many accounts, it is a good way to find what nobody documented and to see which agent endpoints are already exposed.</p>",
+            "fr": "<p>API Portal construit un <strong>inventaire à l'échelle de l'organisation</strong> des API derrière API Gateway, Application Load Balancer et CloudFront, et signale les endpoints d'agents (MCP, A2A, LLM). Utile pour retrouver ce que personne n'a documenté.</p>"
+          },
+          "source": { "url": "https://www.infoq.com/news/2026/12/aws-api-gateway-api-portal/", "label": "infoq.com" }
+        }
+      ]
+    },
+    {
+      "id": "architecture",
+      "name": "Architecture & Best Practices",
+      "theme": "architecture",
+      "icon_emoji": "🏗️",
+      "anchor": "linkedin-k8s-bare-metal",
+      "updates": [
+        {
+          "id": "linkedin-k8s-bare-metal",
+          "tag": "notable",
+          "date": "10 Dec 2026",
+          "title": {
+            "es": "LinkedIn cuenta cómo opera Kubernetes sobre más de 500.000 servidores bare-metal",
+            "en": "LinkedIn describes running Kubernetes on more than 500,000 bare-metal servers",
+            "fr": "LinkedIn décrit son Kubernetes sur plus de 500 000 serveurs bare-metal"
+          },
+          "body_html": {
+            "es": "<p>La parte jugosa es el <strong>protocolo de mantenimiento consciente de la carga</strong>: coordina las interrupciones de nodos con la disponibilidad de cada aplicación, en vez de drenar a ciegas. No vas a operar medio millón de máquinas, pero la idea de que el mantenimiento negocie con las apps (en lugar de ser un PodDisruptionBudget y rezar) es aplicable a clusters mucho más chicos.</p>",
+            "en": "<p>The juicy part is the <strong>workload-aware maintenance protocol</strong>: it coordinates node disruption with each application's availability instead of draining blindly. You will not run half a million machines, but the idea of maintenance negotiating with apps (rather than a PodDisruptionBudget and a prayer) applies to much smaller clusters.</p>",
+            "fr": "<p>Le point intéressant est le <strong>protocole de maintenance conscient de la charge</strong> : il coordonne les interruptions de nœuds avec la disponibilité de chaque application au lieu de drainer à l'aveugle. L'idée s'applique à des clusters bien plus petits.</p>"
+          },
+          "source": { "url": "https://www.infoq.com/news/2026/12/linkedin-kubernetes-bare-metal/", "label": "infoq.com" }
+        }
+      ]
+    }
+  ],
+  "notable_trends": [
+    {
+      "es": "Los parches de seguridad de hoy atacan la misma raíz: datos que cruzan una frontera de confianza sin validar (rutas de archivo en tinyhttp, connection strings en el driver de MongoDB, hostnames en Sentinel).",
+      "en": "Today's security patches share a root cause: data crossing a trust boundary without validation (file paths in tinyhttp, connection strings in the MongoDB driver, hostnames in Sentinel).",
+      "fr": "Les correctifs de sécurité du jour ont la même cause : des données franchissant une frontière de confiance sans validation (chemins de fichiers dans tinyhttp, chaînes de connexion dans le driver MongoDB, hostnames dans Sentinel)."
+    },
+    {
+      "es": "Valkey publicó parches coordinados en tres ramas a la vez: señal de que la cadencia de seguridad del fork ya es madura.",
+      "en": "Valkey shipped coordinated patches across three branches at once, a sign its security cadence has matured.",
+      "fr": "Valkey a publié des correctifs coordonnés sur trois branches à la fois, signe d'une cadence de sécurité mature."
+    }
+  ]
+}

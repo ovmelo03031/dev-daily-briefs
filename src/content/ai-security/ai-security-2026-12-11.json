@@ -1,0 +1,188 @@
+{
+  "title": {
+    "es": "AI Security — 11 Dic 2026",
+    "en": "AI Security — 11 Dec 2026",
+    "fr": "AI Security — 11 déc. 2026"
+  },
+  "description": {
+    "es": "Kubeflow Model Registry sin autorización entre tenants (CVSS 9.9), Braintrust filtrando API keys de LiteLLM y Claude Agent SDK en las trazas, vLLM y Open WebUI.",
+    "en": "Kubeflow Model Registry open across tenants (CVSS 9.9), Braintrust recording LiteLLM and Claude Agent SDK API keys in traces, plus vLLM and Open WebUI fixes.",
+    "fr": "Kubeflow Model Registry ouvert entre tenants (CVSS 9.9), Braintrust qui enregistre les clés API de LiteLLM et Claude Agent SDK dans les traces, plus vLLM et Open WebUI."
+  },
+  "pubDate": "2026-12-11",
+  "category": "ai-security",
+  "highlights": [
+    {
+      "text": {
+        "es": "Kubeflow Model Registry: acceso entre tenants (9.9)",
+        "en": "Kubeflow Model Registry: cross-tenant access (9.9)",
+        "fr": "Kubeflow Model Registry : accès inter-tenants (9.9)"
+      },
+      "anchor": "framework-cves",
+      "icon": "lucide:shield-alert"
+    },
+    {
+      "text": {
+        "es": "Braintrust guarda keys de LiteLLM en las trazas",
+        "en": "Braintrust stores LiteLLM keys in traces",
+        "fr": "Braintrust stocke les clés LiteLLM dans les traces"
+      },
+      "anchor": "braintrust-litellm",
+      "icon": "lucide:lock"
+    },
+    {
+      "text": {
+        "es": "Braintrust filtra API keys del Claude Agent SDK",
+        "en": "Braintrust leaks Claude Agent SDK API keys",
+        "fr": "Braintrust fuit les clés API du Claude Agent SDK"
+      },
+      "anchor": "braintrust-claude-sdk",
+      "icon": "lucide:bug"
+    },
+    {
+      "text": {
+        "es": "vLLM: video fuerza OOM de GPU sin auth",
+        "en": "vLLM: video requests force GPU OOM, no auth",
+        "fr": "vLLM : requêtes vidéo forcent un OOM GPU sans auth"
+      },
+      "anchor": "vllm-video-oom",
+      "icon": "lucide:siren"
+    },
+    {
+      "text": {
+        "es": "Open WebUI actúa desde un link sin confirmar",
+        "en": "Open WebUI acts on a link with no confirmation",
+        "fr": "Open WebUI agit sur un lien sans confirmation"
+      },
+      "anchor": "open-webui-deeplink",
+      "icon": "lucide:package"
+    }
+  ],
+  "tools": [
+    {
+      "id": "framework-cves",
+      "name": "Framework CVEs",
+      "theme": "framework-cves",
+      "icon_emoji": "🛡️",
+      "anchor": "framework-cves",
+      "updates": [
+        {
+          "id": "kubeflow-model-registry",
+          "tag": "critical",
+          "title": {
+            "es": "CVE-2026-63631 (CVSS 9.9): cualquier pod del cluster puede leer, modificar y borrar el Model Registry de otro tenant",
+            "en": "CVE-2026-63631 (CVSS 9.9): any pod in the cluster can read, modify and delete another tenant's Model Registry",
+            "fr": "CVE-2026-63631 (CVSS 9.9) : n'importe quel pod du cluster peut lire, modifier et supprimer le Model Registry d'un autre tenant"
+          },
+          "body_html": {
+            "es": "<p>El servidor REST del Model Registry de Kubeflow no autentica ni autoriza nada por sí mismo. La separación entre tenants depende de una <code>AuthorizationPolicy</code> de Istio que deja pasar cualquier request con un header <code>Authorization</code> no vacío, siempre que no traiga <code>kubeflow-userid</code>. Como el proyecto no incluye ningún <code>RequestAuthentication</code> que valide el token, un pod de otro namespace puede mandar su propio token de ServiceAccount y tocar modelos, versiones y artefactos ajenos. El autor del reporte confirmó lectura, alteración y borrado entre tenants en un mesh real.</p><p>Ojo con esto si compartís el cluster entre equipos: el fix está en <strong>kubeflow/hub 0.3.11</strong>. Mientras tanto, cerrá esa regla de la policy.</p>",
+            "en": "<p>Kubeflow's Model Registry REST server performs no authentication or authorization of its own. Tenant isolation rests on an Istio <code>AuthorizationPolicy</code> that allows any request carrying a non-empty <code>Authorization</code> header as long as it has no <code>kubeflow-userid</code> header. The project ships no <code>RequestAuthentication</code> to validate the token, so a pod in any namespace can present its own ServiceAccount token and read, modify and remove another tenant's registered models, versions and artifacts. The reporter confirmed cross-tenant read, tamper and removal on a live mesh.</p><p>If you share a cluster between teams, upgrade to <strong>kubeflow/hub 0.3.11</strong>; until then, tighten that policy rule.</p>",
+            "fr": "<p>Le serveur REST du Model Registry de Kubeflow n'authentifie ni n'autorise rien par lui-même. L'isolation entre tenants repose sur une <code>AuthorizationPolicy</code> Istio qui laisse passer toute requête avec un header <code>Authorization</code> non vide dès lors qu'elle n'a pas de <code>kubeflow-userid</code>. Le projet ne fournit aucun <code>RequestAuthentication</code> pour valider le token : un pod de n'importe quel namespace peut donc présenter son propre token de ServiceAccount et lire, modifier ou supprimer les modèles, versions et artefacts d'un autre tenant. Le rapporteur a confirmé la lecture, l'altération et la suppression inter-tenants sur un mesh réel.</p><p>Si vous partagez un cluster entre équipes, passez à <strong>kubeflow/hub 0.3.11</strong> ; en attendant, resserrez cette règle.</p>"
+          },
+          "date": "10 Dec 2026",
+          "source": {
+            "url": "https://github.com/advisories/GHSA-r7g8-78wq-m666",
+            "label": "GitHub Advisory GHSA-r7g8-78wq-m666"
+          }
+        },
+        {
+          "id": "vllm-video-oom",
+          "tag": "medium",
+          "title": {
+            "es": "CVE-2026-149677 (CVSS v4 6.9): en vLLM, un request de video se lleva 2-3 veces la memoria de GPU que se le contó",
+            "en": "CVE-2026-149677 (CVSS v4 6.9): in vLLM, a video request consumes two to three times the GPU memory it was charged for",
+            "fr": "CVE-2026-149677 (CVSS v4 6.9) : dans vLLM, une requête vidéo consomme 2 à 3 fois la mémoire GPU comptabilisée"
+          },
+          "body_html": {
+            "es": "<p><code>decode_frames_pynvvideocodec()</code> subestima los leases del pool de memoria IPC de GPU para los frames de video decodificados. Un atacante sin autenticación elige <code>num_frames</code> vía <code>media_io_kwargs</code> y consume entre dos y tres veces la memoria reservada, lo que provoca fallos CUDA out-of-memory en los requests concurrentes. Afecta a vLLM <strong>0.25.0 hasta antes de 0.35.0</strong>; es denegación de servicio, no ejecución de código.</p>",
+            "en": "<p><code>decode_frames_pynvvideocodec()</code> undercounts the GPU IPC memory pool leases for decoded video frames. An unauthenticated attacker picks <code>num_frames</code> through <code>media_io_kwargs</code> and consumes two to three times the leased memory, causing CUDA out-of-memory failures for concurrent requests. It affects vLLM <strong>0.25.0 up to but not including 0.35.0</strong>; this is denial of service, not code execution.</p>",
+            "fr": "<p><code>decode_frames_pynvvideocodec()</code> sous-estime les leases du pool de mémoire IPC GPU pour les frames vidéo décodées. Un attaquant non authentifié choisit <code>num_frames</code> via <code>media_io_kwargs</code> et consomme deux à trois fois la mémoire réservée, provoquant des erreurs CUDA out-of-memory pour les requêtes concurrentes. Versions vLLM <strong>0.25.0 jusqu'à 0.35.0 exclue</strong> ; déni de service, pas d'exécution de code.</p>"
+          },
+          "date": "10 Dec 2026",
+          "source": {
+            "url": "https://app.opencve.io/cve/CVE-2026-149677",
+            "label": "OpenCVE CVE-2026-149677"
+          }
+        },
+        {
+          "id": "open-webui-deeplink",
+          "tag": "medium",
+          "title": {
+            "es": "CVE-2026-140117 (CVSS 4.3): Open WebUI crea notas y manda prompts como vos con solo abrir un link",
+            "en": "CVE-2026-140117 (CVSS 4.3): Open WebUI creates notes and submits prompts as you when you open a crafted link",
+            "fr": "CVE-2026-140117 (CVSS 4.3) : Open WebUI crée des notes et envoie des prompts à votre place via un lien piégé"
+          },
+          "body_html": {
+            "es": "<p>Open WebUI ejecutaba acciones que cambian estado a partir de parámetros de la URL apenas cargaba la página, sin pedir confirmación. Un usuario con sesión iniciada que abre un link del atacante termina con una nota de contenido elegido o con un prompt enviado en su nombre. Pasa en la configuración por defecto y el atacante no necesita cuenta. Cada link de prompt además gasta capacidad del modelo (cuatro llamadas al proveedor por link). Corregido en <strong>0.12.0</strong>.</p>",
+            "en": "<p>Open WebUI performed state-changing actions from URL query parameters as soon as a page loaded, with no confirmation step. A signed-in user who opens an attacker-supplied link ends up with an attacker-chosen note in their account or an attacker-chosen prompt submitted as them. It happens in the default configuration and the attacker needs no account. Each prompt link also spends model capacity (four provider calls per link). Fixed in <strong>0.12.0</strong>.</p>",
+            "fr": "<p>Open WebUI exécutait des actions modifiant l'état à partir des paramètres d'URL dès le chargement de la page, sans confirmation. Un utilisateur connecté qui ouvre un lien de l'attaquant se retrouve avec une note choisie par l'attaquant ou un prompt envoyé en son nom. Cela se produit en configuration par défaut et l'attaquant n'a pas besoin de compte. Chaque lien de prompt consomme aussi de la capacité du modèle (quatre appels fournisseur par lien). Corrigé en <strong>0.12.0</strong>.</p>"
+          },
+          "date": "10 Dec 2026",
+          "source": {
+            "url": "https://github.com/advisories/GHSA-vmv4-587g-282m",
+            "label": "GitHub Advisory GHSA-vmv4-587g-282m"
+          }
+        }
+      ]
+    },
+    {
+      "id": "advisories",
+      "name": "Vendor Advisories",
+      "theme": "advisories",
+      "icon_emoji": "📢",
+      "anchor": "advisories",
+      "updates": [
+        {
+          "id": "braintrust-litellm",
+          "tag": "high",
+          "title": {
+            "es": "CVE-2026-85276 (CVSS 7.7): la instrumentación de LiteLLM de Braintrust guardaba credenciales del proveedor en las trazas",
+            "en": "CVE-2026-85276 (CVSS 7.7): Braintrust's LiteLLM instrumentation recorded provider credentials in trace metadata",
+            "fr": "CVE-2026-85276 (CVSS 7.7) : l'instrumentation LiteLLM de Braintrust enregistrait les identifiants du fournisseur dans les traces"
+          },
+          "body_html": {
+            "es": "<p>Un bug en <code>wrap_litellm()</code> hizo que casi todos los kwargs pasados a las llamadas instrumentadas de LiteLLM terminaran en la metadata de los spans: <code>api_key</code>, headers de autorización, tokens de Azure, claves AWS y credenciales de Vertex AI. Esos valores viajaron a Braintrust y quedaron guardados, visibles para quien tenga acceso al proyecto. Braintrust aclara que <strong>no</strong> fue un ataque de supply chain ni un compromiso del paquete. Actualizá a <strong>braintrust 0.28.0</strong> y rotá las credenciales que hayan pasado por llamadas instrumentadas.</p>",
+            "en": "<p>A bug in <code>wrap_litellm()</code> caused most keyword arguments passed to instrumented LiteLLM calls to land in span metadata: <code>api_key</code>, authorization headers, Azure tokens, AWS keys and Vertex AI credentials. Those values were sent to Braintrust and stored, visible to anyone with access to the project. Braintrust states this was <strong>not</strong> a supply chain attack or a compromise of its package. Upgrade to <strong>braintrust 0.28.0</strong> and rotate any credentials that went through instrumented calls.</p>",
+            "fr": "<p>Un bug dans <code>wrap_litellm()</code> faisait atterrir la plupart des kwargs des appels LiteLLM instrumentés dans les métadonnées des spans : <code>api_key</code>, headers d'autorisation, tokens Azure, clés AWS et identifiants Vertex AI. Ces valeurs ont été envoyées à Braintrust et stockées, visibles par toute personne ayant accès au projet. Braintrust précise qu'il ne s'agit <strong>pas</strong> d'une attaque supply chain ni d'une compromission de son paquet. Passez à <strong>braintrust 0.28.0</strong> et faites tourner les identifiants concernés.</p>"
+          },
+          "date": "10 Dec 2026",
+          "source": {
+            "url": "https://github.com/advisories/GHSA-xwg7-7579-vg67",
+            "label": "GitHub Advisory GHSA-xwg7-7579-vg67"
+          }
+        },
+        {
+          "id": "braintrust-claude-sdk",
+          "tag": "high",
+          "title": {
+            "es": "CVE-2026-85273 (CVSS 7.7): wrapClaudeAgentSDK() de Braintrust copiaba la API key de Anthropic a las trazas",
+            "en": "CVE-2026-85273 (CVSS 7.7): Braintrust's wrapClaudeAgentSDK() copied the Anthropic API key into traces",
+            "fr": "CVE-2026-85273 (CVSS 7.7) : wrapClaudeAgentSDK() de Braintrust copiait la clé API Anthropic dans les traces"
+          },
+          "body_html": {
+            "es": "<p>Misma familia de bug en el SDK de JavaScript: las API keys pasadas con <code>query({ options: { apiKey } })</code> se incluían en la metadata de los spans de Braintrust. Está presente desde <code>wrapClaudeAgentSDK()</code> en <code>braintrust@0.4.0</code> (2 de octubre de 2025) y afecta a <strong>&gt;=0.4.0, &lt;3.23.1</strong>. El fix es <strong>3.23.1</strong>. Si pasabas la key por opciones y no por variable de entorno, asumí la key expuesta y rotala.</p>",
+            "en": "<p>Same bug family in the JavaScript SDK: API keys passed through <code>query({ options: { apiKey } })</code> were included in Braintrust span metadata. It has been present since <code>wrapClaudeAgentSDK()</code> shipped in <code>braintrust@0.4.0</code> (2 October 2025) and affects <strong>&gt;=0.4.0, &lt;3.23.1</strong>. The fix is <strong>3.23.1</strong>. If you passed the key through options rather than an environment variable, treat it as exposed and rotate it.</p>",
+            "fr": "<p>Même famille de bug dans le SDK JavaScript : les clés API passées via <code>query({ options: { apiKey } })</code> étaient incluses dans les métadonnées des spans Braintrust. Présent depuis <code>wrapClaudeAgentSDK()</code> dans <code>braintrust@0.4.0</code> (2 octobre 2025), il touche <strong>&gt;=0.4.0, &lt;3.23.1</strong>. Le correctif est <strong>3.23.1</strong>. Si vous passiez la clé par les options plutôt que par une variable d'environnement, considérez-la exposée et faites-la tourner.</p>"
+          },
+          "date": "10 Dec 2026",
+          "source": {
+            "url": "https://github.com/advisories/GHSA-h8xp-g5cq-35xw",
+            "label": "GitHub Advisory GHSA-h8xp-g5cq-35xw"
+          }
+        }
+      ]
+    }
+  ],
+  "notable_trends": [
+    {
+      "es": "Dos CVEs de Braintrust el mismo día muestran un patrón: la capa de observabilidad de LLM se convierte en un almacén de credenciales sin que nadie lo decida. Revisá qué kwargs capturan tus wrappers de tracing.",
+      "en": "Two Braintrust CVEs on the same day show a pattern: the LLM observability layer quietly becomes a credential store. Check which kwargs your tracing wrappers capture.",
+      "fr": "Deux CVE Braintrust le même jour montrent un schéma : la couche d'observabilité LLM devient discrètement un coffre d'identifiants. Vérifiez quels kwargs vos wrappers de tracing capturent."
+    },
+    {
+      "es": "El aislamiento multi-tenant en MLOps (Kubeflow) depende de políticas de service mesh que nadie testea: un header presente alcanzó para saltarlo.",
+      "en": "Multi-tenant isolation in MLOps (Kubeflow) leans on service-mesh policies nobody tests: a merely present header was enough to bypass it.",
+      "fr": "L'isolation multi-tenant en MLOps (Kubeflow) repose sur des politiques de service mesh que personne ne teste : la simple présence d'un header a suffi à la contourner."
+    }
+  ]
+}

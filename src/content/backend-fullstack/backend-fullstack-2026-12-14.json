@@ -1,0 +1,267 @@
+{
+  "title": {
+    "es": "Backend & Fullstack Daily — 14 Dic 2026",
+    "en": "Backend & Fullstack Daily — 14 Dec 2026",
+    "fr": "Backend & Fullstack Daily — 14 déc. 2026"
+  },
+  "description": {
+    "es": "Fastify parcha un bypass de autenticación, Convex Auth tiene un CVSS 9.3, el MCP de CircleCI queda expuesto, y Kargo, Docker y Canva completan el lote.",
+    "en": "Fastify patches an authentication bypass, Convex Auth carries a CVSS 9.3, the CircleCI MCP server is exposed, and Kargo, Docker and Canva round out the batch.",
+    "fr": "Fastify corrige un contournement d'authentification, Convex Auth affiche un CVSS 9.3, le serveur MCP de CircleCI est exposé, et Kargo, Docker et Canva complètent le lot."
+  },
+  "pubDate": "2026-12-14",
+  "category": "backend-fullstack",
+  "highlights": [
+    {
+      "text": {
+        "es": "Fastify 5.12.9: bypass de auth",
+        "en": "Fastify 5.12.9: auth bypass",
+        "fr": "Fastify 5.12.9 : contournement d'auth"
+      },
+      "anchor": "fastify-security-5-12-9",
+      "icon": "lucide:shield"
+    },
+    {
+      "text": {
+        "es": "Convex Auth: takeover CVSS 9.3",
+        "en": "Convex Auth: CVSS 9.3 takeover",
+        "fr": "Convex Auth : takeover CVSS 9.3"
+      },
+      "anchor": "convex-auth-brute-force",
+      "icon": "lucide:shield"
+    },
+    {
+      "text": {
+        "es": "MCP de CircleCI expuesto (CVSS 9)",
+        "en": "CircleCI MCP exposed (CVSS 9)",
+        "fr": "MCP CircleCI exposé (CVSS 9)"
+      },
+      "anchor": "circleci-mcp-host-bypass",
+      "icon": "lucide:server"
+    },
+    {
+      "text": {
+        "es": "Kargo: escalada de privilegios 9.3",
+        "en": "Kargo: privilege escalation 9.3",
+        "fr": "Kargo : escalade de privilèges 9.3"
+      },
+      "anchor": "kargo-privilege-escalation",
+      "icon": "simple-icons:kubernetes"
+    },
+    {
+      "text": {
+        "es": "ELB para Envoy llega a GA",
+        "en": "ELB for Envoy goes GA",
+        "fr": "ELB pour Envoy passe en GA"
+      },
+      "anchor": "aws-elb-envoy-ga",
+      "icon": "simple-icons:amazonwebservices"
+    },
+    {
+      "text": {
+        "es": "Canva: backpressure en workers",
+        "en": "Canva: worker backpressure",
+        "fr": "Canva : backpressure des workers"
+      },
+      "anchor": "canva-worker-backpressure",
+      "icon": "lucide:layers"
+    }
+  ],
+  "tools": [
+    {
+      "id": "top-stories",
+      "name": "Top Stories",
+      "theme": "top-stories",
+      "icon_emoji": "🔥",
+      "anchor": "fastify-security-5-12-9",
+      "updates": [
+        {
+          "id": "fastify-security-5-12-9",
+          "tag": "security",
+          "date": "11 Dec 2026",
+          "title": {
+            "es": "Fastify 5.12.9: bypass de autenticación por desconexión temprana y dos DoS",
+            "en": "Fastify 5.12.9: authentication bypass via early disconnect, plus two DoS",
+            "fr": "Fastify 5.12.9 : contournement d'authentification par déconnexion précoce, plus deux DoS"
+          },
+          "body_html": {
+            "es": "<p>Release de seguridad con cuatro CVEs. El grave es <strong>CVE-2026-133326</strong> (alto): si el cliente se desconecta durante un hook async que rechaza, el lifecycle podía seguir y <strong>saltarse tu check de auth</strong>. Además, <strong>CVE-2026-135218</strong> (DoS por amplificación de memoria con chunks diminutos), <strong>CVE-2026-147697</strong> (crash con <code>handlerTimeout</code> y hooks pendientes) y <strong>CVE-2026-147708</strong> (validación de headers salteada con schemas que tienen <code>$id</code> registrado). Si tu auth vive en un hook <code>preHandler</code> async, actualizá YA.</p>",
+            "en": "<p>Security release with four CVEs. The serious one is <strong>CVE-2026-133326</strong> (high): if the client disconnects while an async hook is rejecting, the lifecycle could continue and <strong>skip your auth check</strong>. Also <strong>CVE-2026-135218</strong> (memory-amplification DoS with tiny body chunks), <strong>CVE-2026-147697</strong> (crash on <code>handlerTimeout</code> with pending hooks) and <strong>CVE-2026-147708</strong> (header validation bypass for schemas with a registered <code>$id</code>). If your auth lives in an async <code>preHandler</code> hook, upgrade now.</p>",
+            "fr": "<p>Release de sécurité avec quatre CVE. La grave est <strong>CVE-2026-133326</strong> (haute) : si le client se déconnecte pendant qu'un hook async rejette, le lifecycle pouvait continuer et <strong>contourner votre contrôle d'auth</strong>. S'y ajoutent <strong>CVE-2026-135218</strong> (DoS par amplification mémoire), <strong>CVE-2026-147697</strong> (crash avec <code>handlerTimeout</code>) et <strong>CVE-2026-147708</strong> (validation des headers contournée avec un <code>$id</code> enregistré). Mettez à jour sans attendre.</p>"
+          },
+          "source": {
+            "url": "https://github.com/fastify/fastify/releases/tag/v5.12.9",
+            "label": "github.com/fastify/fastify"
+          }
+        },
+        {
+          "id": "convex-auth-brute-force",
+          "tag": "security",
+          "date": "12 Dec 2026",
+          "title": {
+            "es": "@convex-dev/auth: takeover de cuentas por fuerza bruta de códigos (CVSS 9.3)",
+            "en": "@convex-dev/auth: account takeover via verification-code brute force (CVSS 9.3)",
+            "fr": "@convex-dev/auth : prise de contrôle de compte par force brute des codes (CVSS 9.3)"
+          },
+          "body_html": {
+            "es": "<p>Las versiones <code>0.0.25</code> a <code>0.0.96</code> permiten que un atacante sin autenticar entre como otro usuario fuerza-brutando los códigos de verificación por email o teléfono (OTP, verificación de email, reset de password). Fix en <strong>0.0.98</strong>. Convex no publica los detalles hasta 30 días después, así que no hay forma de evaluar si tu config zafa: <strong>actualizá todo y listo</strong>.</p>",
+            "en": "<p>Versions <code>0.0.25</code> through <code>0.0.96</code> let an unauthenticated attacker sign in as another user by brute-forcing email or phone verification codes (OTP sign-in, email verification, password reset). Fixed in <strong>0.0.98</strong>. Convex is withholding details for 30 days, so you can't judge whether your config is safe: <strong>just upgrade</strong>.</p>",
+            "fr": "<p>Les versions <code>0.0.25</code> à <code>0.0.96</code> permettent à un attaquant non authentifié de se connecter en tant qu'un autre utilisateur par force brute des codes de vérification (OTP, vérification d'email, reset de mot de passe). Correctif en <strong>0.0.98</strong>. Les détails sont retenus 30 jours : mettez à jour sans évaluer.</p>"
+          },
+          "source": {
+            "url": "https://github.com/advisories/GHSA-hmvv-g278-4x95",
+            "label": "github.com/advisories"
+          }
+        }
+      ]
+    },
+    {
+      "id": "frameworks",
+      "name": "Frameworks & Libraries",
+      "theme": "frameworks",
+      "icon_emoji": "🧩",
+      "anchor": "convex-dev-cli-cors",
+      "updates": [
+        {
+          "id": "convex-dev-cli-cors",
+          "tag": "security",
+          "date": "12 Dec 2026",
+          "title": {
+            "es": "Convex CLI: cualquier sitio web podía ejecutar código en tu máquina en modo anónimo",
+            "en": "Convex CLI: any website could run code on your machine in anonymous mode",
+            "fr": "Convex CLI : n'importe quel site pouvait exécuter du code sur votre machine en mode anonyme"
+          },
+          "body_html": {
+            "es": "<p>Entre <code>convex</code> 1.22.0 y 1.40.0, <code>npx convex dev</code> en modo anónimo (incluido el agent mode) levantaba un servidor local que devolvía la URL y la admin key de cada deployment con <code>Access-Control-Allow-Origin: *</code>. Cualquier web que visitaras mientras corría podía leer las keys, <strong>deployar código y ejecutarlo en tu laptop</strong>. Fix en <strong>1.41.0</strong> (el aviso recomienda 1.48.0 o superior). Cloud y self-hosted no están afectados. Es otro caso de manual de dev server local sin protección contra DNS rebinding y CORS abierto.</p>",
+            "en": "<p>From <code>convex</code> 1.22.0 to 1.40.0, <code>npx convex dev</code> in anonymous mode (agent mode included) started a local server that returned the URL and admin key of every deployment with <code>Access-Control-Allow-Origin: *</code>. Any website you visited meanwhile could read the keys, <strong>deploy code and run it on your laptop</strong>. Fixed in <strong>1.41.0</strong> (the advisory recommends 1.48.0 or later). Cloud and self-hosted deployments are unaffected. Yet another textbook case of a local dev server with open CORS and no DNS-rebinding protection.</p>",
+            "fr": "<p>De <code>convex</code> 1.22.0 à 1.40.0, <code>npx convex dev</code> en mode anonyme (agent mode inclus) lançait un serveur local renvoyant l'URL et la clé admin de chaque déploiement avec <code>Access-Control-Allow-Origin: *</code>. N'importe quel site visité pouvait lire les clés, <strong>déployer du code et l'exécuter sur votre machine</strong>. Corrigé en <strong>1.41.0</strong> (l'avis recommande 1.48.0 ou plus). Cloud et self-hosted ne sont pas concernés.</p>"
+          },
+          "source": {
+            "url": "https://github.com/advisories/GHSA-p8mc-r577-q897",
+            "label": "github.com/advisories"
+          }
+        },
+        {
+          "id": "circleci-mcp-host-bypass",
+          "tag": "security",
+          "date": "11 Dec 2026",
+          "title": {
+            "es": "MCP server de CircleCI: transporte remoto sin auth con bypass de Host/Origin (CVSS 9)",
+            "en": "CircleCI MCP server: unauthenticated remote transport via Host/Origin bypass (CVSS 9)",
+            "fr": "Serveur MCP CircleCI : transport distant sans auth via contournement Host/Origin (CVSS 9)"
+          },
+          "body_html": {
+            "es": "<p>Con <code>REQUIRE_REQUEST_TOKEN=false</code> el token personal de la org vive en el servidor y nadie presenta credenciales; el transporte bindea a <code>0.0.0.0</code> y el check de Host/Origin lo salta cualquier cliente no-browser mandando <code>Host: localhost</code>. Resultado: un atacante en la red usa tu token de CircleCI. Afecta <strong>0.16.1 a 0.19.1</strong>, fix en <strong>0.19.2</strong>. Si tenés MCP servers remotos con token compartido, ponelos detrás de auth real y no los dejes en <code>0.0.0.0</code>.</p>",
+            "en": "<p>With <code>REQUIRE_REQUEST_TOKEN=false</code> the org personal token lives on the server and callers present no credential; the transport binds to <code>0.0.0.0</code> and the Host/Origin check is bypassed by any non-browser client sending <code>Host: localhost</code>. Result: a network-adjacent attacker uses your CircleCI token. Affects <strong>0.16.1 to 0.19.1</strong>, fixed in <strong>0.19.2</strong>. If you run remote MCP servers with a shared token, put real auth in front and stop binding to <code>0.0.0.0</code>.</p>",
+            "fr": "<p>Avec <code>REQUIRE_REQUEST_TOKEN=false</code>, le token personnel de l'org reste sur le serveur et personne ne présente de credential ; le transport écoute sur <code>0.0.0.0</code> et le contrôle Host/Origin est contourné par tout client non-navigateur envoyant <code>Host: localhost</code>. Versions <strong>0.16.1 à 0.19.1</strong>, corrigé en <strong>0.19.2</strong>.</p>"
+          },
+          "source": {
+            "url": "https://github.com/advisories/GHSA-xv5j-cwgj-22r4",
+            "label": "github.com/advisories"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cloud",
+      "name": "Cloud & DevOps",
+      "theme": "cloud",
+      "icon_emoji": "☁️",
+      "anchor": "kargo-privilege-escalation",
+      "updates": [
+        {
+          "id": "kargo-privilege-escalation",
+          "tag": "security",
+          "date": "11 Dec 2026",
+          "title": {
+            "es": "Kargo: escalada de privilegios por los endpoints genéricos de recursos (CVSS 9.3)",
+            "en": "Kargo: privilege escalation via generic resource endpoints (CVSS 9.3)",
+            "fr": "Kargo : escalade de privilèges via les endpoints génériques de ressources (CVSS 9.3)"
+          },
+          "body_html": {
+            "es": "<p>El fix anterior de RBAC vivía en la capa de Roles, pero <code>POST</code>/<code>PUT /v1beta1/resources</code> (lo que usan <code>kargo create -f</code> y <code>kargo apply -f</code>) escribe recursos RBAC crudos con los permisos amplios del API server. Un usuario con permiso de crear puede <strong>otorgarse más de lo que tiene</strong>. Parches en <strong>1.9.10</strong>, <strong>1.10.9</strong> y <strong>1.11.12</strong>. Si hacés GitOps con Kargo, actualizá YA.</p>",
+            "en": "<p>The earlier RBAC fix lived in the Role-management layer, but <code>POST</code>/<code>PUT /v1beta1/resources</code> (behind <code>kargo create -f</code> and <code>kargo apply -f</code>) writes raw RBAC resources with the API server's broad permissions. A user allowed to create can <strong>grant themselves more than they hold</strong>. Patched in <strong>1.9.10</strong>, <strong>1.10.9</strong> and <strong>1.11.12</strong>. If you do GitOps with Kargo, upgrade now.</p>",
+            "fr": "<p>Le correctif RBAC précédent vivait dans la couche Roles, mais <code>POST</code>/<code>PUT /v1beta1/resources</code> (derrière <code>kargo create -f</code> et <code>kargo apply -f</code>) écrit des ressources RBAC brutes avec les permissions larges de l'API server. Un utilisateur peut <strong>s'accorder plus qu'il n'en a</strong>. Corrigé en <strong>1.9.10</strong>, <strong>1.10.9</strong> et <strong>1.11.12</strong>.</p>"
+          },
+          "source": {
+            "url": "https://github.com/advisories/GHSA-xx8h-gw9m-m95p",
+            "label": "github.com/advisories"
+          }
+        },
+        {
+          "id": "docker-29-10-2",
+          "tag": "patch",
+          "date": "10 Dec 2026",
+          "title": {
+            "es": "Docker 29.10.2: fix de junctions en Windows y TLS post-cuántico por defecto en el CLI",
+            "en": "Docker 29.10.2: Windows junction fix and post-quantum TLS by default in the CLI",
+            "fr": "Docker 29.10.2 : correctif des junctions Windows et TLS post-quantique par défaut dans le CLI"
+          },
+          "body_html": {
+            "es": "<p>Parche de <strong>CVE-2026-115540</strong> (resolución de paths con junctions de Windows, vía <code>moby/sys/symlink</code> 0.3.1), Go 1.27.5 y <code>x/crypto</code> 0.60.0 con fixes de validación de certificados SSH. Lo lindo: el CLI ahora habilita <strong>intercambio de claves TLS híbrido post-cuántico</strong> por defecto.</p>",
+            "en": "<p>Patches <strong>CVE-2026-115540</strong> (scoped path resolution with Windows junctions, via <code>moby/sys/symlink</code> 0.3.1), Go 1.27.5 and <code>x/crypto</code> 0.60.0 with SSH certificate validation fixes. The nice bit: the CLI now enables <strong>hybrid post-quantum TLS key exchange</strong> by default.</p>",
+            "fr": "<p>Corrige <strong>CVE-2026-115540</strong> (résolution de chemins avec junctions Windows), met à jour Go 1.27.5 et <code>x/crypto</code> 0.60.0. Le CLI active désormais l'<strong>échange de clés TLS hybride post-quantique</strong> par défaut.</p>"
+          },
+          "source": {
+            "url": "https://github.com/moby/moby/releases/tag/docker-v29.10.2",
+            "label": "github.com/moby/moby"
+          }
+        },
+        {
+          "id": "aws-elb-envoy-ga",
+          "tag": "ga",
+          "date": "12 Dec 2026",
+          "title": {
+            "es": "AWS lanza Elastic Load Balancing para Envoy en GA",
+            "en": "AWS makes Elastic Load Balancing for Envoy generally available",
+            "fr": "AWS rend Elastic Load Balancing pour Envoy disponible en GA"
+          },
+          "body_html": {
+            "es": "<p>Un nuevo tipo de load balancer que corre Envoy open source en instancias Nitro dedicadas dentro de tu VPC. Mantenés tu config, extensiones y control planes xDS; AWS se encarga de escalar, parchear y calificar releases. Para quien ya armó malla con Envoy, <strong>es sacarse de encima la operación</strong> sin perder control.</p>",
+            "en": "<p>A new load balancer type that runs open-source Envoy on dedicated Nitro-isolated instances in your VPC. You keep your Envoy configuration, extensions and xDS control planes; AWS handles scaling, patching and release qualification. If you already built on Envoy, <strong>this offloads the operations</strong> without giving up control.</p>",
+            "fr": "<p>Un nouveau type de load balancer qui exécute Envoy open source sur des instances Nitro dédiées dans votre VPC. Vous gardez configuration, extensions et control planes xDS ; AWS gère scaling, patching et qualification des releases.</p>"
+          },
+          "source": {
+            "url": "https://www.infoq.com/news/2026/12/elb-envoy-generally-available/",
+            "label": "infoq.com"
+          }
+        }
+      ]
+    },
+    {
+      "id": "architecture",
+      "name": "Architecture & Best Practices",
+      "theme": "architecture",
+      "icon_emoji": "🏗️",
+      "anchor": "canva-worker-backpressure",
+      "updates": [
+        {
+          "id": "canva-worker-backpressure",
+          "tag": "notable",
+          "date": "11 Dec 2026",
+          "title": {
+            "es": "Canva ajusta la concurrencia de workers según fallos, sin coordinador externo",
+            "en": "Canva adapts queue worker concurrency to failures, with no external coordinator",
+            "fr": "Canva adapte la concurrence des workers selon les échecs, sans coordinateur externe"
+          },
+          "body_html": {
+            "es": "<p>Worker Backpressure vive dentro de la librería de colas compartida y baja la concurrencia cuando aumentan los fallos, para no ahogar una dependencia enferma. En una sobrecarga sostenida de 32,5 horas los workers completaron <strong>63,3 millones de mensajes</strong>, con 1,8 millones de intentos fallidos y solo <strong>22 en la Dead Letter Queue</strong>. Es el patrón que le falta a muchas colas con BullMQ o SQS: <strong>reaccionar al error, no solo reintentar</strong>.</p>",
+            "en": "<p>Worker Backpressure lives inside the shared queue library and lowers concurrency as failures rise, so an unhealthy dependency isn't hammered. During a sustained 32.5-hour overload the workers completed <strong>63.3 million messages</strong>, with 1.8 million failed attempts and just <strong>22 reaching the Dead Letter Queue</strong>. It's the pattern many BullMQ or SQS setups lack: <strong>react to errors, don't just retry</strong>.</p>",
+            "fr": "<p>Worker Backpressure vit dans la bibliothèque de files partagée et réduit la concurrence quand les échecs augmentent. Lors d'une surcharge de 32,5 heures, les workers ont traité <strong>63,3 millions de messages</strong>, avec 1,8 million de tentatives échouées et seulement <strong>22 en Dead Letter Queue</strong>.</p>"
+          },
+          "source": {
+            "url": "https://www.infoq.com/news/2026/12/canva-worker-backpressure/",
+            "label": "infoq.com"
+          }
+        }
+      ]
+    }
+  ],
+  "notable_trends": [
+    {
+      "es": "Tres de los avisos de hoy (Convex CLI, CircleCI MCP, y el bypass de Fastify con desconexión temprana) son fallas de borde: servidores locales o remotos que confían en el origen o en el timing del cliente. Validá auth del lado del servidor, siempre.",
+      "en": "Three of today's advisories (Convex CLI, CircleCI MCP and Fastify's early-disconnect bypass) are edge failures: local or remote servers trusting the client's origin or timing. Enforce auth server-side, always.",
+      "fr": "Trois des avis du jour (Convex CLI, MCP CircleCI et le contournement Fastify par déconnexion précoce) sont des défaillances de bord : des serveurs qui font confiance à l'origine ou au timing du client. Appliquez toujours l'auth côté serveur."
+    }
+  ]
+}

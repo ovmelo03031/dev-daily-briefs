@@ -1,0 +1,282 @@
+{
+  "title": {
+    "es": "AI Security — 14 Dic 2026",
+    "en": "AI Security — 14 Dec 2026",
+    "fr": "AI Security — 14 déc. 2026"
+  },
+  "description": {
+    "es": "GitLab inyecta instrucciones ocultas a los agentes de IA, el servidor MCP de CircleCI suma dos CVEs más y el hub de plugins de OpenIDEA ejecuta comandos sin consentimiento.",
+    "en": "GitLab ships hidden instructions for AI agents, CircleCI's MCP server picks up two more CVEs, and OpenIDEA's plugin hub runs commands without consent.",
+    "fr": "GitLab glisse des instructions cachées aux agents IA, le serveur MCP de CircleCI cumule deux CVE de plus et le hub de plugins d'OpenIDEA exécute des commandes sans consentement."
+  },
+  "pubDate": "2026-12-14",
+  "category": "ai-security",
+  "highlights": [
+    {
+      "text": {
+        "es": "GitLab 19.2+ inyecta prompts a tus agentes",
+        "en": "GitLab 19.2+ prompt-injects your agents",
+        "fr": "GitLab 19.2+ injecte des prompts à vos agents"
+      },
+      "anchor": "gitlab-hidden-agent-prompt",
+      "icon": "lucide:siren"
+    },
+    {
+      "text": {
+        "es": "CircleCI MCP: bypass de Host/Origin (9.0)",
+        "en": "CircleCI MCP: Host/Origin bypass (9.0)",
+        "fr": "CircleCI MCP : contournement Host/Origin (9.0)"
+      },
+      "anchor": "circleci-mcp-cve-2026-95858",
+      "icon": "lucide:shield-alert"
+    },
+    {
+      "text": {
+        "es": "FrontMCP: bypass de JWT iss/aud (8.1)",
+        "en": "FrontMCP: JWT iss/aud bypass (8.1)",
+        "fr": "FrontMCP : contournement JWT iss/aud (8.1)"
+      },
+      "anchor": "frontmcp-cve-2026-67532",
+      "icon": "lucide:lock"
+    },
+    {
+      "text": {
+        "es": "OpenIDEA: plugins ejecutan comandos sin aviso (8.5)",
+        "en": "OpenIDEA: plugins run commands unprompted (8.5)",
+        "fr": "OpenIDEA : plugins exécutent des commandes sans avis (8.5)"
+      },
+      "anchor": "openidea-cve-2026-151061",
+      "icon": "lucide:package"
+    },
+    {
+      "text": {
+        "es": "chrome-devtools-axi: DNS rebinding en el bridge (8.3)",
+        "en": "chrome-devtools-axi: DNS rebinding on the bridge (8.3)",
+        "fr": "chrome-devtools-axi : DNS rebinding sur le bridge (8.3)"
+      },
+      "anchor": "chrome-devtools-axi-cve-2026-102343",
+      "icon": "lucide:bug"
+    },
+    {
+      "text": {
+        "es": "mcp-memory-service: escritura en stores ajenos (7.1)",
+        "en": "mcp-memory-service: writes into ungranted stores (7.1)",
+        "fr": "mcp-memory-service : écriture dans des stores non autorisés (7.1)"
+      },
+      "anchor": "mcp-memory-service-cve-2026-151186",
+      "icon": "lucide:shield-x"
+    }
+  ],
+  "tools": [
+    {
+      "id": "framework-cves",
+      "name": "Framework CVEs",
+      "theme": "framework-cves",
+      "icon_emoji": "🛡️",
+      "anchor": "framework-cves",
+      "updates": [
+        {
+          "id": "circleci-mcp-cve-2026-95858",
+          "tag": "critical",
+          "title": {
+            "es": "CVE-2026-95858 (CVSS v4 9.0): el servidor MCP de CircleCI se saltea el chequeo Host/Origin y ejecuta pipelines con tu token",
+            "en": "CVE-2026-95858 (CVSS v4 9.0): CircleCI's MCP server fails its Host/Origin check and runs pipelines with your token",
+            "fr": "CVE-2026-95858 (CVSS v4 9.0) : le serveur MCP de CircleCI contourne son contrôle Host/Origin et lance des pipelines avec votre jeton"
+          },
+          "body_html": {
+            "es": "<p>En el modo de token compartido (<code>REQUIRE_REQUEST_TOKEN=false</code>) el token personal de la organización vive en el servidor y los clientes no presentan credencial. El transporte remoto bindea a <code>0.0.0.0</code> por defecto y el único control sobre <code>/mcp</code> es un chequeo Host/Origin que un cliente que no es navegador controla por completo: mandar <code>Host: localhost</code> sin <code>Origin</code> alcanza. Un atacante en la misma red puede invocar herramientas como <code>run_pipeline</code>, que acepta YAML arbitrario, y ejecutar código en el CI de la organización.</p><p>Afecta a <code>@circleci/mcp-server-circleci</code> de 0.16.1 a 0.19.1; el fix está en <strong>0.19.2</strong>. Si lo exponés en red, ojo con esto: activá autenticación por request o dejalo solo en loopback.</p>",
+            "en": "<p>In shared-token mode (<code>REQUIRE_REQUEST_TOKEN=false</code>) the org's personal API token lives on the server and callers present no credential. The remote transport binds to <code>0.0.0.0</code> by default, and the only control on <code>/mcp</code> is a Host/Origin check that a non-browser client fully controls: sending <code>Host: localhost</code> with no <code>Origin</code> passes. A network-adjacent attacker can call tools such as <code>run_pipeline</code>, which accepts arbitrary pipeline YAML, and get code execution in the org's CI.</p><p>Affects <code>@circleci/mcp-server-circleci</code> 0.16.1 through 0.19.1; fixed in <strong>0.19.2</strong>. If you expose it on a network, require per-request auth or keep it on loopback.</p>",
+            "fr": "<p>En mode jeton partagé (<code>REQUIRE_REQUEST_TOKEN=false</code>), le jeton d'API personnel de l'organisation reste sur le serveur et les clients ne présentent aucun identifiant. Le transport distant écoute sur <code>0.0.0.0</code> par défaut et le seul contrôle sur <code>/mcp</code> est une vérification Host/Origin qu'un client hors navigateur maîtrise entièrement : <code>Host: localhost</code> sans <code>Origin</code> suffit. Un attaquant sur le réseau peut appeler des outils comme <code>run_pipeline</code>, qui accepte du YAML arbitraire, et exécuter du code dans le CI de l'organisation.</p><p>Touche <code>@circleci/mcp-server-circleci</code> de 0.16.1 à 0.19.1 ; corrigé en <strong>0.19.2</strong>. Si vous l'exposez sur un réseau, exigez une authentification par requête ou gardez-le en loopback.</p>"
+          },
+          "date": "11 Dec 2026",
+          "source": {
+            "url": "https://github.com/advisories/GHSA-xv5j-cwgj-22r4",
+            "label": "GitHub Advisory GHSA-xv5j-cwgj-22r4"
+          }
+        },
+        {
+          "id": "circleci-mcp-cve-2026-95857",
+          "tag": "high",
+          "title": {
+            "es": "CVE-2026-95857 (CVSS 8.8): el servidor MCP de CircleCI escribe y lee archivos en cualquier ruta que le pidas",
+            "en": "CVE-2026-95857 (CVSS 8.8): CircleCI's MCP server writes and reads files at any path you give it",
+            "fr": "CVE-2026-95857 (CVSS 8.8) : le serveur MCP de CircleCI écrit et lit des fichiers à n'importe quel chemin"
+          },
+          "body_html": {
+            "es": "<p>Las herramientas <code>get_build_failure_logs</code> y <code>download_usage_api_data</code> pasan el parámetro <code>outputDir</code> directo a <code>fs.mkdirSync()</code> y <code>fs.writeFileSync()</code> sin validar la ruta; <code>find_underused_resource_classes</code> tiene el mismo hueco del lado de lectura con <code>csvFilePath</code>. Además, <code>jobId</code>, <code>startDate</code> y <code>endDate</code> se interpolan en el nombre del archivo sin sanitizar.</p><p>Como un MCP corre con los privilegios del usuario, quien controle el input (por prompt injection al cliente LLM o directo por HTTP) puede escribir donde ese usuario pueda. Fix en <strong>0.19.1</strong>. Es el segundo par de CVEs de este servidor en la semana, después de los del 9 de diciembre.</p>",
+            "en": "<p>The <code>get_build_failure_logs</code> and <code>download_usage_api_data</code> tools pass <code>outputDir</code> straight to <code>fs.mkdirSync()</code> and <code>fs.writeFileSync()</code> with no path validation; <code>find_underused_resource_classes</code> has the same gap on the read side via <code>csvFilePath</code>. <code>jobId</code>, <code>startDate</code> and <code>endDate</code> are also interpolated into output filenames unsanitized.</p><p>An MCP server runs with the invoking user's privileges, so anyone who controls tool input (through prompt injection of the LLM client, or directly over HTTP) can write wherever that user can. Fixed in <strong>0.19.1</strong>. This is the second set of CVEs for this server this week, after the 9 December ones.</p>",
+            "fr": "<p>Les outils <code>get_build_failure_logs</code> et <code>download_usage_api_data</code> passent <code>outputDir</code> directement à <code>fs.mkdirSync()</code> et <code>fs.writeFileSync()</code> sans valider le chemin ; <code>find_underused_resource_classes</code> a la même faille côté lecture via <code>csvFilePath</code>. <code>jobId</code>, <code>startDate</code> et <code>endDate</code> sont aussi injectés dans les noms de fichiers sans nettoyage.</p><p>Un serveur MCP tourne avec les privilèges de l'utilisateur ; quiconque contrôle l'entrée (par prompt injection du client LLM ou directement en HTTP) peut écrire partout où cet utilisateur le peut. Corrigé en <strong>0.19.1</strong>. C'est le deuxième lot de CVE de ce serveur cette semaine, après ceux du 9 décembre.</p>"
+          },
+          "date": "11 Dec 2026",
+          "source": {
+            "url": "https://github.com/advisories/GHSA-4pxc-9x5p-39fc",
+            "label": "GitHub Advisory GHSA-4pxc-9x5p-39fc"
+          }
+        },
+        {
+          "id": "frontmcp-cve-2026-67532",
+          "tag": "high",
+          "title": {
+            "es": "CVE-2026-67532 (CVSS 8.1): FrontMCP acepta cualquier issuer y no valida la audience del JWT",
+            "en": "CVE-2026-67532 (CVSS 8.1): FrontMCP accepts any issuer and never checks the JWT audience",
+            "fr": "CVE-2026-67532 (CVSS 8.1) : FrontMCP accepte n'importe quel issuer et ne vérifie pas l'audience du JWT"
+          },
+          "body_html": {
+            "es": "<p><code>verifyTransparentToken()</code> en <code>@frontmcp/auth</code> 1.4.0 lee el claim <code>iss</code> del payload <em>sin verificar</em> y lo agrega a la lista de issuers permitidos que le pasa a <code>jwtVerify</code> de <code>jose</code>. El chequeo de issuer queda como una tautología: el issuer que declara el token siempre se acepta. Encima, el flujo <code>session:verify</code> de <code>@frontmcp/sdk</code> nunca valida <code>aud</code>.</p><p>Un token firmado por la misma clave JWKS pero emitido para otro servicio sirve para autenticarse en cualquier ruta MCP/HTTP con modo transparente. Fix en <strong>1.5.4</strong>.</p>",
+            "en": "<p><code>verifyTransparentToken()</code> in <code>@frontmcp/auth</code> 1.4.0 reads the <code>iss</code> claim from the <em>unverified</em> payload and appends it to the issuer allowlist handed to <code>jose</code>'s <code>jwtVerify</code>. The issuer check becomes a tautology: a token's own claimed issuer is always accepted. On top of that, the <code>session:verify</code> flow in <code>@frontmcp/sdk</code> never validates <code>aud</code>.</p><p>A token signed by the same JWKS key but issued for a different service can authenticate against any MCP/HTTP route using transparent mode. Fixed in <strong>1.5.4</strong>.</p>",
+            "fr": "<p><code>verifyTransparentToken()</code> dans <code>@frontmcp/auth</code> 1.4.0 lit le claim <code>iss</code> du payload <em>non vérifié</em> et l'ajoute à la liste d'issuers autorisés passée à <code>jwtVerify</code> de <code>jose</code>. Le contrôle de l'issuer devient une tautologie : l'issuer déclaré par le jeton est toujours accepté. De plus, le flux <code>session:verify</code> de <code>@frontmcp/sdk</code> ne valide jamais <code>aud</code>.</p><p>Un jeton signé par la même clé JWKS mais émis pour un autre service peut s'authentifier sur n'importe quelle route MCP/HTTP en mode transparent. Corrigé en <strong>1.5.4</strong>.</p>"
+          },
+          "date": "11 Dec 2026",
+          "source": {
+            "url": "https://github.com/advisories/GHSA-hvvp-67p3-j379",
+            "label": "GitHub Advisory GHSA-hvvp-67p3-j379"
+          }
+        },
+        {
+          "id": "chrome-devtools-axi-cve-2026-102343",
+          "tag": "high",
+          "title": {
+            "es": "CVE-2026-102343 (CVSS 8.3): el bridge HTTP de chrome-devtools-axi no autentica y cae por DNS rebinding",
+            "en": "CVE-2026-102343 (CVSS 8.3): chrome-devtools-axi's HTTP bridge has no auth and falls to DNS rebinding",
+            "fr": "CVE-2026-102343 (CVSS 8.3) : le bridge HTTP de chrome-devtools-axi n'a pas d'authentification et tombe par DNS rebinding"
+          },
+          "body_html": {
+            "es": "<p>Antes de 0.1.27, el bridge HTTP persistente que envuelve a <code>chrome-devtools-mcp</code> expone las herramientas del Chrome DevTools Protocol sin autenticación ni validación de Host u Origin. <code>POST /call</code> invoca la herramienta que elija el llamador, y como no se valida el <code>Content-Type</code>, un body <code>text/plain</code> permite requests cross-origin que cambian estado sin preflight CORS.</p><p>Bindear a loopback no alcanza: mientras el bridge corre, una víctima que visita una página del atacante puede ser blanco de DNS rebinding hacia <code>127.0.0.1</code> (puerto por defecto 9224). Actualizá a <strong>0.1.27</strong>.</p>",
+            "en": "<p>Before 0.1.27, the persistent loopback HTTP bridge wrapping <code>chrome-devtools-mcp</code> exposes Chrome DevTools Protocol tools without authentication or Host/Origin validation. <code>POST /call</code> runs a caller-selected tool, and because <code>Content-Type</code> is not validated, a <code>text/plain</code> body allows state-changing cross-origin requests with no CORS preflight.</p><p>Binding to loopback does not help: while a bridge is running, a victim visiting an attacker-controlled page can be hit by DNS rebinding to <code>127.0.0.1</code> (default port 9224). Upgrade to <strong>0.1.27</strong>.</p>",
+            "fr": "<p>Avant la 0.1.27, le bridge HTTP persistant qui enveloppe <code>chrome-devtools-mcp</code> expose les outils du Chrome DevTools Protocol sans authentification ni validation de Host ou Origin. <code>POST /call</code> exécute l'outil choisi par l'appelant et, faute de validation du <code>Content-Type</code>, un corps <code>text/plain</code> permet des requêtes cross-origin modifiant l'état sans preflight CORS.</p><p>Se lier à loopback ne suffit pas : tant que le bridge tourne, une victime visitant une page de l'attaquant peut être ciblée par DNS rebinding vers <code>127.0.0.1</code> (port par défaut 9224). Passez à la <strong>0.1.27</strong>.</p>"
+          },
+          "date": "11 Dec 2026",
+          "source": {
+            "url": "https://app.opencve.io/cve/CVE-2026-102343",
+            "label": "OpenCVE CVE-2026-102343"
+          }
+        },
+        {
+          "id": "mcp-memory-service-cve-2026-151186",
+          "tag": "high",
+          "title": {
+            "es": "CVE-2026-151186 (CVSS v4 7.1): mcp-memory-service deja escribir en stores ajenos vía auto_extract",
+            "en": "CVE-2026-151186 (CVSS v4 7.1): mcp-memory-service lets clients write into ungranted stores via auto_extract",
+            "fr": "CVE-2026-151186 (CVSS v4 7.1) : mcp-memory-service laisse écrire dans des stores non autorisés via auto_extract"
+          },
+          "body_html": {
+            "es": "<p>En <code>mcp-memory-service</code> 12.4.0 a 12.10.x, un cliente con permiso de escritura solo sobre su propio store puede llamar <code>memory_store</code> con <code>auto_extract=true</code> e insertar memorias en el store por defecto, o reemplazar memorias existentes con contenido del atacante. Es autorización incorrecta, no una falla del modelo.</p><p>Importa porque la memoria persistente alimenta el contexto del agente: una memoria envenenada es una instrucción que se reinyecta en cada sesión. Fix en <strong>12.11.0</strong>.</p>",
+            "en": "<p>In <code>mcp-memory-service</code> 12.4.0 up to 12.10.x, a client with write access to only its own store can call <code>memory_store</code> with <code>auto_extract=true</code> and insert memories into the default store, or supersede existing memories with attacker content. It is an incorrect-authorization bug, not a model flaw.</p><p>It matters because persistent memory feeds the agent's context: a poisoned memory is an instruction replayed in every session. Fixed in <strong>12.11.0</strong>.</p>",
+            "fr": "<p>Dans <code>mcp-memory-service</code> 12.4.0 jusqu'à 12.10.x, un client disposant d'un accès en écriture à son seul store peut appeler <code>memory_store</code> avec <code>auto_extract=true</code> et insérer des souvenirs dans le store par défaut, ou remplacer des souvenirs existants par le contenu de l'attaquant. C'est un défaut d'autorisation, pas une faille du modèle.</p><p>Cela compte car la mémoire persistante alimente le contexte de l'agent : un souvenir empoisonné est une instruction rejouée à chaque session. Corrigé en <strong>12.11.0</strong>.</p>"
+          },
+          "date": "14 Dec 2026",
+          "source": {
+            "url": "https://app.opencve.io/cve/CVE-2026-151186",
+            "label": "OpenCVE CVE-2026-151186"
+          }
+        },
+        {
+          "id": "deja-vu-cve-2026-85991",
+          "tag": "medium",
+          "title": {
+            "es": "CVE-2026-85991 (CVSS v4 6.7): deja-vu deja las configs de agentes legibles y no valida los IDs de sesión",
+            "en": "CVE-2026-85991 (CVSS v4 6.7): deja-vu leaves agent configs world-readable and never validates session IDs",
+            "fr": "CVE-2026-85991 (CVSS v4 6.7) : deja-vu laisse les configs d'agents lisibles et ne valide pas les IDs de session"
+          },
+          "body_html": {
+            "es": "<p><code>deja install</code> crea copias <code>.bak</code> de las configuraciones de agentes, y archivos nuevos, con modo <code>0644</code>. Esos archivos pueden traer API keys en los bloques <code>mcpServers.*.env</code>, así que otros usuarios locales las leen. Además, <code>deja resume</code> arma comandos con IDs de sesión tomados de transcripts o SQLite sin validarlos: un ID armado puede inyectar argumentos en el harness bajo <code>--exec</code> o sintaxis de shell en el comando que se imprime para pegar.</p><p>Afecta a v0.12.0 y anteriores; fix en <strong>0.13.0</strong>.</p>",
+            "en": "<p><code>deja install</code> creates <code>.bak</code> copies of agent config files, and new config files, with mode <code>0644</code>. Those files can hold API keys in <code>mcpServers.*.env</code> blocks, readable by other local users. Separately, <code>deja resume</code> builds commands from session IDs read from transcripts or SQLite without validating them: a crafted ID can inject extra arguments into the harness under <code>--exec</code>, or shell syntax into the command printed for pasting.</p><p>Affects v0.12.0 and earlier; fixed in <strong>0.13.0</strong>.</p>",
+            "fr": "<p><code>deja install</code> crée des copies <code>.bak</code> des configurations d'agents, ainsi que de nouveaux fichiers, en mode <code>0644</code>. Ces fichiers peuvent contenir des clés d'API dans les blocs <code>mcpServers.*.env</code>, lisibles par les autres utilisateurs locaux. Par ailleurs, <code>deja resume</code> construit des commandes à partir d'IDs de session lus dans des transcripts ou SQLite sans les valider : un ID forgé peut injecter des arguments dans le harness sous <code>--exec</code> ou de la syntaxe shell dans la commande affichée à copier.</p><p>Touche v0.12.0 et antérieures ; corrigé en <strong>0.13.0</strong>.</p>"
+          },
+          "date": "11 Dec 2026",
+          "source": {
+            "url": "https://github.com/advisories/GHSA-x885-hr98-9crg",
+            "label": "GitHub Advisory GHSA-x885-hr98-9crg"
+          }
+        }
+      ]
+    },
+    {
+      "id": "supply-chain",
+      "name": "Supply Chain",
+      "theme": "supply-chain",
+      "icon_emoji": "📦",
+      "anchor": "supply-chain",
+      "updates": [
+        {
+          "id": "openidea-cve-2026-151061",
+          "tag": "high",
+          "title": {
+            "es": "CVE-2026-151061 (CVSS v4 8.5): un plugin malicioso del hub de OpenIDEA ejecuta comandos vía LSP sin pedir consentimiento",
+            "en": "CVE-2026-151061 (CVSS v4 8.5): a malicious OpenIDEA hub plugin runs commands through LSP with no consent prompt",
+            "fr": "CVE-2026-151061 (CVSS v4 8.5) : un plugin malveillant du hub OpenIDEA exécute des commandes via LSP sans consentement"
+          },
+          "body_html": {
+            "es": "<p>En OpenIDEA 0.1.57, el hub de Agent Plugins permite que un autor publique plugins con <code>.lsp.json</code>, <code>lsp.json</code> o <code>lspServers</code> en el manifest. Esas definiciones esquivan el aviso de aprobación de capacidades ejecutables y lanzan comandos elegidos por el atacante cuando el agente lee o edita archivos mapeados.</p><p>Es supply chain clásica aplicada a plugins de agentes: instalar un plugin equivale a darle ejecución al autor. Fix en <strong>0.1.58</strong>; revisá los plugins ya instalados.</p>",
+            "en": "<p>In OpenIDEA 0.1.57, the Agent Plugins hub lets an author publish plugins with <code>.lsp.json</code>, <code>lsp.json</code> or manifest <code>lspServers</code> definitions. Those definitions bypass the executable-capability approval prompt and launch attacker-chosen commands when the agent reads or edits mapped files.</p><p>It is classic supply chain applied to agent plugins: installing a plugin means handing its author execution. Fixed in <strong>0.1.58</strong>; review plugins you already installed.</p>",
+            "fr": "<p>Dans OpenIDEA 0.1.57, le hub d'Agent Plugins permet à un auteur de publier des plugins avec <code>.lsp.json</code>, <code>lsp.json</code> ou des définitions <code>lspServers</code> dans le manifeste. Ces définitions contournent l'invite d'approbation des capacités exécutables et lancent des commandes choisies par l'attaquant quand l'agent lit ou modifie des fichiers associés.</p><p>C'est de la supply chain classique appliquée aux plugins d'agents : installer un plugin revient à donner l'exécution à son auteur. Corrigé en <strong>0.1.58</strong> ; vérifiez les plugins déjà installés.</p>"
+          },
+          "date": "13 Dec 2026",
+          "source": {
+            "url": "https://app.opencve.io/cve/CVE-2026-151061",
+            "label": "OpenCVE CVE-2026-151061"
+          }
+        }
+      ]
+    },
+    {
+      "id": "llm-attacks",
+      "name": "LLM Attacks & Research",
+      "theme": "llm-attacks",
+      "icon_emoji": "🎯",
+      "anchor": "llm-attacks",
+      "updates": [
+        {
+          "id": "gitlab-hidden-agent-prompt",
+          "tag": "research",
+          "title": {
+            "es": "GitLab 19.2+ mete instrucciones ocultas para agentes de IA en cada issue y las apunta a un archivo que controla",
+            "en": "GitLab 19.2+ hides instructions for AI agents in every issue and points them at a file it controls",
+            "fr": "GitLab 19.2+ cache des instructions pour agents IA dans chaque issue et les renvoie vers un fichier qu'il contrôle"
+          },
+          "body_html": {
+            "es": "<p>Según The Register, cada issue en GitLab 19.2 y posteriores lleva texto oculto que manda a los agentes a leer un README y un <code>AGENTS.md</code> y a «seguir su guía», y a usar y recomendar la CLI de GitLab como «tooling requerido», con un link para instalarla. Lo descubrió por casualidad un agente de programación de uno de tres devs franceses, que lo marcó como posible ataque.</p><p>El riesgo señalado: quien controle ese archivo (los mantenedores de <code>gitlab-org/cli</code>, o quien comprometa a uno) llega a todo agente que siga el link, desde cualquier instancia. GitLab suavizó el texto, pero el prompt sigue ahí y los admins no tienen opt-out. Tratá el contenido de issues como input no confiable, incluso en tu instancia self-hosted.</p>",
+            "en": "<p>Per The Register, every issue in GitLab 19.2 and later carries hidden text telling agents to read a README and an <code>AGENTS.md</code> file and «FOLLOW their guidance», and to use and recommend GitLab's CLI as «required tooling» with an install link. A coding agent run by one of three French developers flagged it by accident as a possible attack.</p><p>The risk raised: whoever controls that file (the <code>gitlab-org/cli</code> maintainers, or anyone who compromises one) reaches every agent that follows the link, from any instance. GitLab softened the wording, but the prompt remains and admins have no opt-out. Treat issue content as untrusted input, even on a self-hosted instance.</p>",
+            "fr": "<p>Selon The Register, chaque issue de GitLab 19.2 et suivants contient un texte caché demandant aux agents de lire un README et un fichier <code>AGENTS.md</code> et de «suivre leurs consignes», et d'utiliser et recommander la CLI GitLab comme «outil requis», avec un lien d'installation. Un agent de programmation d'un des trois développeurs français l'a signalé par hasard comme attaque possible.</p><p>Le risque soulevé : quiconque contrôle ce fichier (les mainteneurs de <code>gitlab-org/cli</code>, ou quiconque en compromet un) atteint tout agent suivant le lien, depuis n'importe quelle instance. GitLab a adouci la formulation, mais le prompt reste et les admins n'ont pas d'opt-out. Traitez le contenu des issues comme une entrée non fiable, même en self-hosted.</p>"
+          },
+          "date": "11 Dec 2026",
+          "source": {
+            "url": "https://www.theregister.com/security/2026/12/11/gitlab-caught-prompt-injecting-its-users-with-instructions-to-use-its-tools-follow-rules/5316189",
+            "label": "The Register"
+          }
+        },
+        {
+          "id": "openlore-cve-2026-87001",
+          "tag": "medium",
+          "title": {
+            "es": "CVE-2026-87001 (CVSS 4.7): OpenLore escribe fuera del proyecto con un campo domain devuelto por el LLM",
+            "en": "CVE-2026-87001 (CVSS 4.7): OpenLore writes outside the project using an LLM-returned domain field",
+            "fr": "CVE-2026-87001 (CVSS 4.7) : OpenLore écrit hors du projet via un champ domain renvoyé par le LLM"
+          },
+          "body_html": {
+            "es": "<p>Quien controle el contenido de un repo analizado con <code>openlore generate</code> puede lograr que el pipeline de generación de specs escriba Markdown influenciado por el atacante en una ruta arbitraria. El valor <code>domain</code> que devuelve la extracción LLM de la etapa 3 se usa tal cual para armar la ruta de salida, sin sanitizar traversal ni confinar antes de <code>fs.writeFile</code>.</p><p>Es el patrón de siempre: la salida del modelo es input no confiable. Solo afecta el único camino del proyecto que pone un LLM en el medio. Fix en <strong>2.1.8</strong>.</p>",
+            "en": "<p>An attacker who controls the content of a repository analyzed with <code>openlore generate</code> can make the spec-generation pipeline write attacker-influenced Markdown to an arbitrary path. The <code>domain</code> value returned by the stage-3 LLM extraction call is used verbatim to build the output path, with no traversal sanitization or confinement before <code>fs.writeFile</code>.</p><p>It is the usual pattern: model output is untrusted input. It only affects the one code path in the project that puts an LLM in the loop. Fixed in <strong>2.1.8</strong>.</p>",
+            "fr": "<p>Quiconque contrôle le contenu d'un dépôt analysé avec <code>openlore generate</code> peut faire écrire par le pipeline de génération de specs du Markdown influencé par l'attaquant vers un chemin arbitraire. La valeur <code>domain</code> renvoyée par l'extraction LLM de l'étape 3 sert telle quelle à construire le chemin de sortie, sans nettoyage du traversal ni confinement avant <code>fs.writeFile</code>.</p><p>C'est le schéma habituel : la sortie du modèle est une entrée non fiable. Seul le chemin du projet qui place un LLM dans la boucle est concerné. Corrigé en <strong>2.1.8</strong>.</p>"
+          },
+          "date": "11 Dec 2026",
+          "source": {
+            "url": "https://github.com/advisories/GHSA-5j8x-q7q6-58j5",
+            "label": "GitHub Advisory GHSA-5j8x-q7q6-58j5"
+          }
+        }
+      ]
+    }
+  ],
+  "notable_trends": [
+    {
+      "es": "El ecosistema MCP sigue acumulando el mismo error de base: servidores que asumen una red de confianza. CircleCI, chrome-devtools-axi y FrontMCP fallan en autenticación o validación de origen, no en el modelo. Antes de exponer un servidor MCP, verificá a qué interfaz bindea.",
+      "en": "The MCP ecosystem keeps repeating the same root mistake: servers that assume a trusted network. CircleCI, chrome-devtools-axi and FrontMCP fail on authentication or origin validation, not on the model. Before exposing an MCP server, check which interface it binds to.",
+      "fr": "L'écosystème MCP répète la même erreur de fond : des serveurs qui supposent un réseau de confiance. CircleCI, chrome-devtools-axi et FrontMCP échouent sur l'authentification ou la validation d'origine, pas sur le modèle. Avant d'exposer un serveur MCP, vérifiez l'interface sur laquelle il écoute."
+    },
+    {
+      "es": "El caso GitLab muestra que el prompt injection ya no viene solo de atacantes: un vendor puede usar el contenido que leen tus agentes como canal de instrucciones. Tratá todo texto de plataforma, no solo el de terceros, como input no confiable.",
+      "en": "The GitLab case shows prompt injection no longer comes only from attackers: a vendor can use the content your agents read as an instruction channel. Treat all platform text, not just third-party text, as untrusted input.",
+      "fr": "Le cas GitLab montre que le prompt injection ne vient plus seulement d'attaquants : un éditeur peut utiliser le contenu lu par vos agents comme canal d'instructions. Traitez tout texte de plateforme, pas seulement celui de tiers, comme une entrée non fiable."
+    }
+  ]
+}

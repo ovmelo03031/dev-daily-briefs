@@ -1,0 +1,198 @@
+{
+  "title": {
+    "es": "Backend & Fullstack Daily — 15 Dic 2026",
+    "en": "Backend & Fullstack Daily — 15 Dec 2026",
+    "fr": "Backend & Fullstack Daily — 15 déc. 2026"
+  },
+  "description": {
+    "es": "Hono corrige cuatro bypass de middleware y validación, middleware-if-unless rompe auth por colisión de cache, y AWS suma Cognito SDK v10 y DynamoDB MRSC sobre tablas con datos.",
+    "en": "Hono fixes four middleware and validation bypasses, middleware-if-unless breaks auth through a cache collision, and AWS ships Cognito SDK v10 and DynamoDB MRSC conversion for tables with data.",
+    "fr": "Hono corrige quatre contournements de middleware et de validation, middleware-if-unless casse l'auth via une collision de cache, et AWS lance Cognito SDK v10 et la conversion DynamoDB MRSC."
+  },
+  "pubDate": "2026-12-15",
+  "category": "backend-fullstack",
+  "highlights": [
+    {
+      "text": { "es": "Hono 5.0.3: bypass de middleware", "en": "Hono 5.0.3: middleware bypass", "fr": "Hono 5.0.3 : contournement middleware" },
+      "anchor": "hono-security-5-0-3",
+      "icon": "lucide:shield"
+    },
+    {
+      "text": { "es": "middleware-if-unless: auth bypass", "en": "middleware-if-unless: auth bypass", "fr": "middleware-if-unless : contournement d'auth" },
+      "anchor": "middleware-if-unless-cache-collision",
+      "icon": "lucide:shield"
+    },
+    {
+      "text": { "es": "Cognito Identity SDK v10 para JS", "en": "Cognito Identity SDK v10 for JS", "fr": "Cognito Identity SDK v10 pour JS" },
+      "anchor": "cognito-js-sdk-v10",
+      "icon": "simple-icons:amazonwebservices"
+    },
+    {
+      "text": { "es": "DynamoDB MRSC sobre tablas con datos", "en": "DynamoDB MRSC on tables with data", "fr": "DynamoDB MRSC sur tables avec données" },
+      "anchor": "dynamodb-mrsc-convert",
+      "icon": "lucide:database"
+    },
+    {
+      "text": { "es": "Lyft: proveedor de pagos falso en prod", "en": "Lyft: fake payment provider in prod", "fr": "Lyft : faux fournisseur de paiement en prod" },
+      "anchor": "lyft-fake-payment-provider",
+      "icon": "lucide:layers"
+    }
+  ],
+  "tools": [
+    {
+      "id": "top-stories",
+      "name": "Top Stories",
+      "theme": "top-stories",
+      "icon_emoji": "🔥",
+      "anchor": "hono-security-5-0-3",
+      "updates": [
+        {
+          "id": "hono-security-5-0-3",
+          "tag": "security",
+          "date": "14 Dec 2026",
+          "title": {
+            "es": "Hono 5.0.3 y 4.13.27: middleware que no corre y validator() que se saltea",
+            "en": "Hono 5.0.3 and 4.13.27: middleware that does not run and a validator() that gets skipped",
+            "fr": "Hono 5.0.3 et 4.13.27 : middleware qui ne s'exécute pas et validator() contourné"
+          },
+          "body_html": {
+            "es": "<p>Release de seguridad con avisos de severidad media. Lo jodido: en rutas con un parámetro regexp seguido de barra final, <strong>el middleware directamente no corría</strong> (GHSA-4g8q-x826-x59j), y <code>validator('json')</code> o <code>validator('form')</code> <strong>salteaba la validación</strong> si el <code>Content-Type</code> traía más de un media type (GHSA-j3r2-rrfw-mq2r). La rama 4.x además corrige <code>app.mount()</code> con <code>/*</code> y dos bugs de routers. Si tu auth es un middleware de Hono, actualizá YA y revisá tus rutas con regexp.</p>",
+            "en": "<p>Security release with medium-severity advisories. The nasty part: on routes ending in a regexp parameter followed by a trailing slash, <strong>the middleware simply did not run</strong> (GHSA-4g8q-x826-x59j), and <code>validator('json')</code> or <code>validator('form')</code> <strong>skipped validation</strong> when <code>Content-Type</code> carried more than one media type (GHSA-j3r2-rrfw-mq2r). The 4.x branch also fixes <code>app.mount()</code> with <code>/*</code> and two router bugs. If your auth is a Hono middleware, upgrade now and review routes with regexp params.</p>",
+            "fr": "<p>Release de sécurité avec des avis de sévérité moyenne. Le plus gênant : sur les routes finissant par un paramètre regexp suivi d'un slash final, <strong>le middleware ne s'exécutait tout simplement pas</strong> (GHSA-4g8q-x826-x59j), et <code>validator('json')</code> ou <code>validator('form')</code> <strong>sautait la validation</strong> si <code>Content-Type</code> contenait plusieurs media types (GHSA-j3r2-rrfw-mq2r). La branche 4.x corrige aussi <code>app.mount()</code> avec <code>/*</code> et deux bugs de routeurs. Si votre auth est un middleware Hono, mettez à jour maintenant.</p>"
+          },
+          "source": { "url": "https://github.com/honojs/hono/releases/tag/v5.0.3", "label": "github.com/honojs/hono" }
+        },
+        {
+          "id": "middleware-if-unless-cache-collision",
+          "tag": "security",
+          "date": "11 Dec 2026",
+          "title": {
+            "es": "middleware-if-unless: colisión de cache de rutas deja saltear el middleware de auth",
+            "en": "middleware-if-unless: route cache collision lets requests skip auth middleware",
+            "fr": "middleware-if-unless : collision du cache de routes, l'auth peut être contournée"
+          },
+          "body_html": {
+            "es": "<p><strong>CVE-2026-85710</strong> (alta): <code>fastHashEndpoints()</code> arma la clave de cache con solo el largo, el primer y el último endpoint. Dos listas que difieren en el medio colisionan, y un segundo <code>auth.unless()</code> reutiliza el router del primero: <strong>auth bypass sin credenciales</strong> sobre la red. Ojo, es una lección de diseño: una clave de cache incompleta es un bug de seguridad. Si usás esta librería con más de un <code>unless()</code>, revisá YA.</p>",
+            "en": "<p><strong>CVE-2026-85710</strong> (high): <code>fastHashEndpoints()</code> builds its cache key from only the array length, first and last endpoint. Two lists that differ in the middle collide, and a second <code>auth.unless()</code> reuses the first one's router: <strong>unauthenticated auth bypass</strong> over the network. It is a design lesson too: an incomplete cache key is a security bug. If you use this library with more than one <code>unless()</code>, audit it now.</p>",
+            "fr": "<p><strong>CVE-2026-85710</strong> (haute) : <code>fastHashEndpoints()</code> construit sa clé de cache avec seulement la longueur, le premier et le dernier endpoint. Deux listes différant au milieu entrent en collision, et un second <code>auth.unless()</code> réutilise le routeur du premier : <strong>contournement d'auth sans identifiants</strong> par le réseau. Une clé de cache incomplète est un bug de sécurité. Auditez si vous utilisez plusieurs <code>unless()</code>.</p>"
+          },
+          "source": { "url": "https://github.com/advisories/GHSA-qh3v-q696-68m4", "label": "github.com/advisories" }
+        }
+      ]
+    },
+    {
+      "id": "cloud",
+      "name": "Cloud & DevOps",
+      "theme": "cloud",
+      "icon_emoji": "☁️",
+      "anchor": "cognito-js-sdk-v10",
+      "updates": [
+        {
+          "id": "cognito-js-sdk-v10",
+          "tag": "release",
+          "date": "14 Dec 2026",
+          "title": {
+            "es": "Amazon Cognito lanza la versión 10 del Identity SDK para JavaScript",
+            "en": "Amazon Cognito launches version 10 of the Identity SDK for JavaScript",
+            "fr": "Amazon Cognito lance la version 10 du Identity SDK pour JavaScript"
+          },
+          "body_html": {
+            "es": "<p>Una sola librería para sign-up, sign-in y manejo de sesión en <strong>browser, server y edge</strong>. Antes había que elegir entre un SDK viejo sin las features recientes de Cognito y alternativas más pesadas. Esto es un golazo para la DX si tenés auth en Cognito con TypeScript; revisá el changelog por cambios de API antes de migrar.</p>",
+            "en": "<p>One library for sign-up, sign-in and session management across <strong>browser, server and edge</strong>. Before, you had to pick between an older SDK missing recent Cognito features and heavier alternatives. A win for DX if you run Cognito auth with TypeScript; check the changelog for API changes before migrating.</p>",
+            "fr": "<p>Une seule bibliothèque pour l'inscription, la connexion et la gestion de session sur <strong>navigateur, serveur et edge</strong>. Avant, il fallait choisir entre un ancien SDK sans les fonctionnalités récentes de Cognito et des alternatives plus lourdes. Vérifiez le changelog avant de migrer.</p>"
+          },
+          "source": { "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/cognito-js-sdk-v10/", "label": "aws.amazon.com" }
+        },
+        {
+          "id": "codebuild-lambda-microvm",
+          "tag": "notable",
+          "date": "14 Dec 2026",
+          "title": {
+            "es": "AWS CodeBuild ahora corre builds en Lambda MicroVM",
+            "en": "AWS CodeBuild now runs builds on Lambda MicroVMs",
+            "fr": "AWS CodeBuild exécute désormais les builds sur Lambda MicroVM"
+          },
+          "body_html": {
+            "es": "<p>Cada build obtiene su propia MicroVM: <strong>arranque rápido, soporte de Docker, timeouts de hasta 8 horas</strong> y aislamiento fuerte. Interesante para CI con muchos builds cortos donde el cold start de las instancias clásicas duele.</p>",
+            "en": "<p>Every build gets its own MicroVM: <strong>fast startup, Docker support, timeouts up to 8 hours</strong> and strong isolation. Interesting for CI with many short builds where classic instance cold starts hurt.</p>",
+            "fr": "<p>Chaque build obtient sa propre MicroVM : <strong>démarrage rapide, support Docker, timeouts jusqu'à 8 heures</strong> et forte isolation. Utile pour une CI avec beaucoup de builds courts.</p>"
+          },
+          "source": { "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/codebuild-lambda-microvm-support/", "label": "aws.amazon.com" }
+        }
+      ]
+    },
+    {
+      "id": "databases",
+      "name": "Databases & Data",
+      "theme": "databases",
+      "icon_emoji": "🗄️",
+      "anchor": "dynamodb-mrsc-convert",
+      "updates": [
+        {
+          "id": "dynamodb-mrsc-convert",
+          "tag": "notable",
+          "date": "14 Dec 2026",
+          "title": {
+            "es": "DynamoDB: convertí una tabla single-Region con datos a global table con consistencia fuerte multi-Region",
+            "en": "DynamoDB: convert a single-Region table with data to a multi-Region strong consistency global table",
+            "fr": "DynamoDB : convertissez une table mono-Région avec données en global table à cohérence forte multi-Région"
+          },
+          "body_html": {
+            "es": "<p>DynamoDB copia los datos existentes a las réplicas <strong>mientras la tabla original sigue sirviendo lecturas y escrituras</strong>. Se acabó crear una tabla nueva y armar un pipeline de migración para adoptar MRSC. Útil si necesitás RPO cero entre regiones sin reescribir tu app.</p>",
+            "en": "<p>DynamoDB copies existing data to the replicas <strong>while the original table keeps serving reads and writes</strong>. No more creating a replacement table and building a migration pipeline to adopt MRSC. Useful when you need zero RPO across Regions without rewriting your app.</p>",
+            "fr": "<p>DynamoDB copie les données existantes vers les réplicas <strong>pendant que la table d'origine continue de servir lectures et écritures</strong>. Fini la table de remplacement et le pipeline de migration pour adopter MRSC.</p>"
+          },
+          "source": { "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/dynamodb-mrsc-convert-tables-data/", "label": "aws.amazon.com" }
+        }
+      ]
+    },
+    {
+      "id": "architecture",
+      "name": "Architecture & Best Practices",
+      "theme": "architecture",
+      "icon_emoji": "🏗️",
+      "anchor": "lyft-fake-payment-provider",
+      "updates": [
+        {
+          "id": "lyft-fake-payment-provider",
+          "tag": "notable",
+          "date": "14 Dec 2026",
+          "title": {
+            "es": "Lyft extiende el load testing en producción a pagos con un proveedor falso",
+            "en": "Lyft extends production load testing to payments with a fake provider",
+            "fr": "Lyft étend les tests de charge en production aux paiements avec un faux fournisseur"
+          },
+          "body_html": {
+            "es": "<p>Lyft armó un <strong>fake payment provider</strong> que simula fallas del procesador, reintentos y escenarios de pago, y deja que riders simulados validen workflows nuevos en producción. Patrón copiable: un doble de dependencia externa en prod para probar retries e idempotencia sin tocar plata real.</p>",
+            "en": "<p>Lyft built a <strong>fake payment provider</strong> that simulates processor failures, retries and payment scenarios, letting simulated riders validate new workflows in production. A copyable pattern: an external-dependency double in prod to exercise retries and idempotency without touching real money.</p>",
+            "fr": "<p>Lyft a construit un <strong>faux fournisseur de paiement</strong> qui simule pannes du processeur, retries et scénarios de paiement, et laisse des riders simulés valider de nouveaux workflows en production. Un double de dépendance externe en prod pour tester retries et idempotence sans argent réel.</p>"
+          },
+          "source": { "url": "https://www.infoq.com/news/2026/12/lyft-fake-payment-provider/", "label": "infoq.com" }
+        },
+        {
+          "id": "cloudflare-targeted-dns-builds",
+          "tag": "notable",
+          "date": "14 Dec 2026",
+          "title": {
+            "es": "Cloudflare baja 85% el pico de memoria del Zone Builder con builds DNS dirigidos",
+            "en": "Cloudflare cuts Zone Builder peak memory by 85% with targeted DNS builds",
+            "fr": "Cloudflare réduit de 85 % le pic mémoire du Zone Builder grâce aux builds DNS ciblés"
+          },
+          "body_html": {
+            "es": "<p>En vez de reconstruir la zona entera ante cada cambio, extendieron los <strong>builds dirigidos</strong> a más cambios de settings y juntaron el trabajo en cola en un solo scheduler. Lección de performance: recalcular solo lo que cambió y coalescer trabajo pendiente rinde más que escalar memoria.</p>",
+            "en": "<p>Instead of rebuilding the whole zone on every change, they extended <strong>targeted builds</strong> to more settings changes and merged queued work into a single scheduler. Performance lesson: recompute only what changed and coalesce pending work before scaling memory.</p>",
+            "fr": "<p>Au lieu de reconstruire toute la zone à chaque changement, ils ont étendu les <strong>builds ciblés</strong> à davantage de changements de réglages et fusionné le travail en file dans un seul scheduler. Recalculer seulement ce qui a changé vaut mieux que d'ajouter de la mémoire.</p>"
+          },
+          "source": { "url": "https://www.infoq.com/news/2026/12/cloudflare-targeted-dns-builds/", "label": "infoq.com" }
+        }
+      ]
+    }
+  ],
+  "notable_trends": [
+    {
+      "es": "Hono y middleware-if-unless fallan igual: el middleware de auth no corre porque el router o el cache decidió mal qué ruta es. Testeá tus rutas protegidas con paths raros (barra final, regexp, Content-Type duplicado), no solo con el happy path.",
+      "en": "Hono and middleware-if-unless fail the same way: auth middleware does not run because the router or a cache misjudged which route it is. Test protected routes with odd paths (trailing slash, regexp, duplicated Content-Type), not just the happy path.",
+      "fr": "Hono et middleware-if-unless échouent de la même façon : le middleware d'auth ne s'exécute pas car le routeur ou un cache a mal identifié la route. Testez vos routes protégées avec des chemins inhabituels, pas seulement le cas nominal."
+    }
+  ]
+}

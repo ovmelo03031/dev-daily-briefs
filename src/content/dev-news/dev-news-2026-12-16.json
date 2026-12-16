@@ -1,0 +1,85 @@
+{
+  "title": {"es": "Dev News — 16 Dic 2026", "en": "Dev News — Dec 16, 2026", "fr": "Dev News — 16 déc. 2026"},
+  "description": {
+    "es": "Next.js parchea 8 advisories (5 High) en 16.5.2 y 15.5.31, VS Code 1.151 suma GitHub environments y Vite 8.4.4 arregla sourcemaps.",
+    "en": "Next.js patches 8 advisories (5 High) in 16.5.2 and 15.5.31, VS Code 1.151 adds GitHub environments and Vite 8.4.4 fixes sourcemaps.",
+    "fr": "Next.js corrige 8 advisories (5 High) dans 16.5.2 et 15.5.31, VS Code 1.151 ajoute les GitHub environments et Vite 8.4.4 corrige les sourcemaps."
+  },
+  "pubDate": "2026-12-16",
+  "category": "dev-news",
+  "highlights": [
+    {"text": {"es": "Next.js 16.5.2: 8 advisories, 5 High", "en": "Next.js 16.5.2: 8 advisories, 5 High", "fr": "Next.js 16.5.2 : 8 advisories, 5 High"}, "anchor": "nextjs-security-dec-2026", "icon": "simple-icons:nextdotjs"},
+    {"text": {"es": "Next.js: bypass de auth en middleware", "en": "Next.js: middleware auth bypass", "fr": "Next.js : contournement d'auth middleware"}, "anchor": "top-stories", "icon": "lucide:shield"},
+    {"text": {"es": "VS Code 1.151: GitHub environments GA", "en": "VS Code 1.151: GitHub environments GA", "fr": "VS Code 1.151 : GitHub environments GA"}, "anchor": "vscode-1-151", "icon": "simple-icons:visualstudiocode"},
+    {"text": {"es": "Vite 8.4.4: arreglos de sourcemaps y dev", "en": "Vite 8.4.4: sourcemap and dev fixes", "fr": "Vite 8.4.4 : correctifs sourcemaps et dev"}, "anchor": "vite-8-4-4", "icon": "simple-icons:vite"}
+  ],
+  "tools": [
+    {
+      "id": "top-stories", "name": "Top Stories", "theme": "top-stories", "icon_emoji": "🔥", "anchor": "top-stories",
+      "updates": [
+        {
+          "id": "nextjs-security-dec-2026", "tag": "security", "date": "15 Dec 2026",
+          "title": {"es": "Next.js 16.5.2 y 15.5.31: ocho advisories, cinco High", "en": "Next.js 16.5.2 and 15.5.31: eight advisories, five High", "fr": "Next.js 16.5.2 et 15.5.31 : huit advisories, cinq High"},
+          "body_html": {
+            "es": "<p>Vercel publicó ocho advisories de una sola vez. Los más serios: filtración de credenciales de plataforma vía cadenas de redirect en Server Actions (CVSS v4 8.2), DoS sin autenticación en el manejo automático de <code>HEAD</code> en Route Handlers con streaming, dos DoS de Image Optimization (uno por TIFF armado) y exposición de artefactos de build y claves de Server Actions por un <code>distDir</code> inseguro. Ojo con esto: también hay un bypass de autorización en middleware (proxy) con query params duplicados, y XSS por prefetch cross-origin. Actualizá a <strong>16.5.2</strong> (o <strong>15.5.31</strong> si seguís en 15.x); en el de credenciales no hay workaround.</p>",
+            "en": "<p>Vercel disclosed eight advisories at once. The most serious: platform credential disclosure through Server Action redirect chains (CVSS v4 8.2), unauthenticated DoS in automatic <code>HEAD</code> handling of streaming Route Handlers, two Image Optimization DoS bugs (one via a crafted TIFF), and exposure of build artifacts and Server Action encryption keys through an unsafe <code>distDir</code>. There is also a middleware (proxy) authorization bypass via duplicate query parameters and XSS via cross-origin link prefetch. Upgrade to <strong>16.5.2</strong> (or <strong>15.5.31</strong> on 15.x); the credential issue has no workaround.</p>",
+            "fr": "<p>Vercel a publié huit advisories d'un coup. Les plus sérieux : fuite d'identifiants de plateforme via des chaînes de redirections dans les Server Actions (CVSS v4 8.2), DoS non authentifié dans la gestion automatique de <code>HEAD</code> des Route Handlers en streaming, deux DoS d'Image Optimization (dont un via un TIFF forgé) et exposition d'artefacts de build et de clés de Server Actions via un <code>distDir</code> non sûr. Il y a aussi un contournement d'autorisation du middleware (proxy) via des query params dupliqués et un XSS via le prefetch cross-origin. Passez à <strong>16.5.2</strong> (ou <strong>15.5.31</strong> en 15.x) ; le problème d'identifiants n'a pas de contournement.</p>"
+          },
+          "source": {"url": "https://github.com/vercel/next.js/releases/tag/v16.5.2", "label": "github.com/vercel/next.js"}
+        },
+        {
+          "id": "nextjs-middleware-bypass", "tag": "security", "date": "15 Dec 2026",
+          "title": {"es": "Next.js: bypass de autorización en middleware con query params duplicados", "en": "Next.js: middleware authorization bypass via duplicate query parameters", "fr": "Next.js : contournement d'autorisation du middleware via des query params dupliqués"},
+          "body_html": {
+            "es": "<p>El advisory <code>GHSA-v3w4-h9c5-whmh</code> (severidad media) afecta a <code>&gt;= 16.0.0, &lt;= 16.5.1</code> y <code>&gt;= 15.5.0, &lt;= 15.5.29</code>. Si tu lógica de auth vive en el middleware (proxy), revisá que estés en 16.5.2 o 15.5.31; es el tipo de bug que pasa desapercibido en code review.</p>",
+            "en": "<p>Advisory <code>GHSA-v3w4-h9c5-whmh</code> (medium severity) affects <code>&gt;= 16.0.0, &lt;= 16.5.1</code> and <code>&gt;= 15.5.0, &lt;= 15.5.29</code>. If your auth logic lives in the middleware (proxy), confirm you are on 16.5.2 or 15.5.31; this kind of bug slips through code review.</p>",
+            "fr": "<p>L'advisory <code>GHSA-v3w4-h9c5-whmh</code> (sévérité moyenne) touche <code>&gt;= 16.0.0, &lt;= 16.5.1</code> et <code>&gt;= 15.5.0, &lt;= 15.5.29</code>. Si votre logique d'auth est dans le middleware (proxy), vérifiez que vous êtes en 16.5.2 ou 15.5.31.</p>"
+          },
+          "source": {"url": "https://github.com/vercel/next.js/security/advisories/GHSA-v3w4-h9c5-whmh", "label": "GHSA-v3w4-h9c5-whmh"}
+        }
+      ]
+    },
+    {
+      "id": "build-tools", "name": "Build Tools & Runtimes", "theme": "build-tools", "icon_emoji": "🔧", "anchor": "build-tools",
+      "updates": [
+        {
+          "id": "vite-8-4-4", "tag": "patch", "date": "15 Dec 2026",
+          "title": {"es": "Vite 8.4.4: sourcemaps, bundled dev y errores con posición de código", "en": "Vite 8.4.4: sourcemaps, bundled dev and source-positioned errors", "fr": "Vite 8.4.4 : sourcemaps, bundled dev et erreurs positionnées"},
+          "body_html": {
+            "es": "<p>Los errores de worker y de imports de <code>/public</code> ahora apuntan a la posición exacta en el código. Además: se vigilan los assets importados en bundled dev, se arregla una race del fallback page, se habilita sourcemap en el plugin nativo de import glob y <code>server.sourcemapIgnoreList</code> también aplica a <code>ignoreList</code>. Release chico, pero útil si usás bundled dev.</p>",
+            "en": "<p>Worker and <code>/public</code> import errors now point at the exact source position. Also: imported assets are watched in bundled dev, a fallback page race is fixed, sourcemaps are enabled for the native import glob plugin, and <code>server.sourcemapIgnoreList</code> also applies to <code>ignoreList</code>. Small release, useful if you run bundled dev.</p>",
+            "fr": "<p>Les erreurs de worker et d'imports <code>/public</code> pointent désormais la position exacte. Aussi : surveillance des assets importés en bundled dev, correction d'une race du fallback page, sourcemap activé pour le plugin natif d'import glob et <code>server.sourcemapIgnoreList</code> appliqué aussi à <code>ignoreList</code>.</p>"
+          },
+          "source": {"url": "https://github.com/vitejs/vite/releases/tag/v8.4.4", "label": "github.com/vitejs/vite"}
+        }
+      ]
+    },
+    {
+      "id": "dev-tools", "name": "Developer Tools", "theme": "dev-tools", "icon_emoji": "🛠️", "anchor": "dev-tools",
+      "updates": [
+        {
+          "id": "vscode-1-151", "tag": "notable", "date": "15 Dec 2026",
+          "title": {"es": "VS Code 1.151: GitHub environments GA y Dev Containers sin Docker", "en": "VS Code 1.151: GitHub environments GA and Dev Containers without Docker", "fr": "VS Code 1.151 : GitHub environments GA et Dev Containers sans Docker"},
+          "body_html": {
+            "es": "<p>Los <strong>GitHub environments</strong> llegan a GA: compartís tu máquina de desarrollo y seguís una sesión de agente desde otro dispositivo, incluido GitHub Mobile. Se suman, como experimentales, Dev Containers en la ventana Agents con <strong>Apple container</strong> (sin Docker, en Apple silicon con macOS 26+) y handoffs entre custom agents. Ojo: la máquina host tiene que quedar prendida para que las sesiones remotas sigan.</p>",
+            "en": "<p><strong>GitHub environments</strong> are generally available: share your development machine and continue an agent session from another device, including GitHub Mobile. Experimental additions: Dev Containers in the Agents window running on <strong>Apple container</strong> (no Docker, Apple silicon with macOS 26+) and handoffs between custom agents. The host machine must stay online for remote sessions to continue.</p>",
+            "fr": "<p>Les <strong>GitHub environments</strong> passent en GA : partagez votre machine de dev et reprenez une session d'agent depuis un autre appareil, GitHub Mobile inclus. Nouveautés expérimentales : Dev Containers dans la fenêtre Agents via <strong>Apple container</strong> (sans Docker, Apple silicon avec macOS 26+) et handoffs entre custom agents. La machine hôte doit rester allumée.</p>"
+          },
+          "source": {"url": "https://code.visualstudio.com/updates/v1_151", "label": "code.visualstudio.com"}
+        }
+      ]
+    }
+  ],
+  "notable_trends": [
+    {
+      "es": "Next.js suelta ocho advisories en un solo release: auth en middleware, credenciales en Server Actions y DoS en Image Optimization ya no se pueden dar por sentados.",
+      "en": "Next.js ships eight advisories in one release: middleware auth, Server Action credentials and Image Optimization can no longer be taken for granted.",
+      "fr": "Next.js publie huit advisories dans une seule release : auth du middleware, identifiants des Server Actions et Image Optimization ne vont plus de soi."
+    },
+    {
+      "es": "Los editores siguen volviéndose hosts de agentes: VS Code 1.151 apunta a sesiones que sobreviven al cambio de dispositivo.",
+      "en": "Editors keep turning into agent hosts: VS Code 1.151 targets sessions that survive switching devices.",
+      "fr": "Les éditeurs deviennent des hôtes d'agents : VS Code 1.151 vise des sessions qui survivent au changement d'appareil."
+    }
+  ]
+}

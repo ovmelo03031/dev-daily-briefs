@@ -1,0 +1,466 @@
+{
+  "title": {
+    "es": "Backend & Fullstack Daily — 17 Dic 2026",
+    "en": "Backend & Fullstack Daily — Dec 17, 2026",
+    "fr": "Backend & Fullstack Daily — 17 déc. 2026"
+  },
+  "description": {
+    "es": "RCE en el dev server de Vite (CVSS v4 9.1), Kubernetes v1.38 con remociones de APIs y kubectl, bindings OIDC en Cloudflare Workers, NestJS 12.7.2 arregla regresiones y Valkey 9.2 llega a ElastiCache.",
+    "en": "Vite dev server RCE (CVSS v4 9.1), Kubernetes v1.38 with API and kubectl removals, OIDC bindings for Cloudflare Workers, NestJS 12.7.2 fixes regressions and Valkey 9.2 lands on ElastiCache.",
+    "fr": "RCE dans le serveur de dev de Vite (CVSS v4 9.1), Kubernetes v1.38 avec suppressions d'API et de kubectl, bindings OIDC pour Cloudflare Workers, NestJS 12.7.2 corrige des régressions et Valkey 9.2 arrive sur ElastiCache."
+  },
+  "pubDate": "2026-12-17",
+  "category": "backend-fullstack",
+  "highlights": [
+    {
+      "text": {
+        "es": "Vite: RCE en dev server expuesto (9.1)",
+        "en": "Vite: RCE on exposed dev server (9.1)",
+        "fr": "Vite : RCE sur serveur de dev exposé (9.1)"
+      },
+      "anchor": "vite-cve-2026-140097",
+      "icon": "lucide:shield"
+    },
+    {
+      "text": {
+        "es": "Kubernetes v1.38: 12 features a Stable",
+        "en": "Kubernetes v1.38: 12 features go Stable",
+        "fr": "Kubernetes v1.38 : 12 features en Stable"
+      },
+      "anchor": "kubernetes-1-38",
+      "icon": "simple-icons:kubernetes"
+    },
+    {
+      "text": {
+        "es": "Workers: credenciales sin secretos",
+        "en": "Workers: credentials without secrets",
+        "fr": "Workers : identifiants sans secrets"
+      },
+      "anchor": "cloudflare-oidc-bindings",
+      "icon": "simple-icons:cloudflare"
+    },
+    {
+      "text": {
+        "es": "NestJS 12.7.2 arregla regresiones",
+        "en": "NestJS 12.7.2 fixes 12.7 regressions",
+        "fr": "NestJS 12.7.2 corrige des régressions"
+      },
+      "anchor": "nestjs-12-7-2",
+      "icon": "lucide:blocks"
+    },
+    {
+      "text": {
+        "es": "ElastiCache suma Valkey 9.2",
+        "en": "ElastiCache adds Valkey 9.2",
+        "fr": "ElastiCache passe à Valkey 9.2"
+      },
+      "anchor": "elasticache-valkey-9-2",
+      "icon": "simple-icons:redis"
+    },
+    {
+      "text": {
+        "es": "pnpm 12.30: tools aislados en .bin",
+        "en": "pnpm 12.30: isolated tools in .bin",
+        "fr": "pnpm 12.30 : outils isolés dans .bin"
+      },
+      "anchor": "pnpm-12-30",
+      "icon": "lucide:package"
+    }
+  ],
+  "tools": [
+    {
+      "id": "top-stories",
+      "name": "Top Stories",
+      "theme": "top-stories",
+      "icon_emoji": "🔥",
+      "anchor": "vite-cve-2026-140097",
+      "updates": [
+        {
+          "id": "vite-cve-2026-140097",
+          "tag": "security",
+          "date": "16 Dec 2026",
+          "title": {
+            "es": "CVE-2026-140097: RCE en el dev server de Vite expuesto a la red (CVSS v4 9.1)",
+            "en": "CVE-2026-140097: RCE on a network-exposed Vite dev server (CVSS v4 9.1)",
+            "fr": "CVE-2026-140097 : RCE sur un serveur de dev Vite exposé au réseau (CVSS v4 9.1)"
+          },
+          "body_html": {
+            "es": "<p>Los módulos virtuales <code>__vite-browser-external:</code> y <code>__vite-optional-peer-dep:</code> embebían el ID derivado de la URL sin escapar. Con una sola request se inyecta código: primero se saltea el chequeo de <code>server.fs</code> para leer archivos fuera del allow list, y después Vite hace <code>eval</code> del código inyectado (vía <code>new Worker</code> / <code>import.meta.glob</code>) con bypass por <code>globalThis.process.getBuiltinModule</code>. Solo afecta si exponés el dev server con <code>--host</code> o <code>server.host</code>. Ojo: es una divulgación tardía, los fixes salieron el 9 de noviembre en <strong>8.3.7, 8.2.5, 8.1.7, 7.3.8 y 6.4.6</strong> (y <code>vite-plus</code> 1.5.1); la línea 8.4.x no figura como afectada. Si tenés un dev server colgado en la red del equipo o en un container con puerto abierto, revisá la versión YA.</p>",
+            "en": "<p>The <code>__vite-browser-external:</code> and <code>__vite-optional-peer-dep:</code> virtual modules embedded the URL-derived ID without escaping. One request injects code: first it bypasses the <code>server.fs</code> check to read files outside the allow list, then Vite <code>eval</code>s the injected code (through <code>new Worker</code> / <code>import.meta.glob</code>), escaping its guards via <code>globalThis.process.getBuiltinModule</code>. Only servers exposed with <code>--host</code> or <code>server.host</code> are affected. This is a late disclosure: fixes shipped on November 9 in <strong>8.3.7, 8.2.5, 8.1.7, 7.3.8 and 6.4.6</strong> (and <code>vite-plus</code> 1.5.1); the 8.4.x line is not listed as affected. If a dev server listens on your team network or a container with an open port, check its version now.</p>",
+            "fr": "<p>Les modules virtuels <code>__vite-browser-external:</code> et <code>__vite-optional-peer-dep:</code> intégraient l'ID dérivé de l'URL sans échappement. Une seule requête injecte du code : elle contourne d'abord la vérification <code>server.fs</code> pour lire des fichiers hors de l'allow list, puis Vite fait un <code>eval</code> du code injecté (via <code>new Worker</code> / <code>import.meta.glob</code>), avec un contournement par <code>globalThis.process.getBuiltinModule</code>. Seuls les serveurs exposés avec <code>--host</code> ou <code>server.host</code> sont concernés. Divulgation tardive : les correctifs sont sortis le 9 novembre dans <strong>8.3.7, 8.2.5, 8.1.7, 7.3.8 et 6.4.6</strong> (et <code>vite-plus</code> 1.5.1) ; la branche 8.4.x n'est pas listée comme affectée. Si un serveur de dev écoute sur le réseau de l'équipe ou dans un container au port ouvert, vérifiez sa version tout de suite.</p>"
+          },
+          "source": {
+            "url": "https://github.com/advisories/GHSA-p4f5-76q4-ffq7",
+            "label": "github.com/advisories"
+          }
+        },
+        {
+          "id": "kubernetes-1-38",
+          "tag": "breaking",
+          "date": "16 Dec 2026",
+          "title": {
+            "es": "Kubernetes v1.38: recursos a nivel de Pod en Stable, Dynamic Pods en Alpha y remociones en kubectl",
+            "en": "Kubernetes v1.38: Pod-level resources go Stable, Dynamic Pods enter Alpha, kubectl removals",
+            "fr": "Kubernetes v1.38 : ressources au niveau du Pod en Stable, Dynamic Pods en Alpha et suppressions dans kubectl"
+          },
+          "body_html": {
+            "es": "<p>69 enhancements: 12 a Stable, 28 a Beta y 29 en Alpha. En Stable entran los <strong>recursos a nivel de Pod</strong> con resize in-place (un presupuesto de CPU/memoria compartido por todos los containers), las particiones de dispositivos en DRA, el streaming por WebSocket en <code>kubectl</code> y el <em>streaming list</em> para informers, que le baja la memoria al kube-apiserver en clusters grandes. En Alpha aparece <code>pods/dynamic</code> para agregar y sacar containers de un Pod vivo, pensado para agentes de IA. Lo que te puede romper: se fueron las variables <code>KUBECTL_REMOTE_COMMAND_WEBSOCKETS</code> y <code>KUBECTL_PORT_FORWARD_WEBSOCKETS</code>, el alias <code>name</code> en el allowlist de kuberc, las APIs <code>metrics.k8s.io/v1alpha1</code> y <code>apidiscovery.k8s.io/v2beta1</code>, y kubectl ya no baja <code>/openapi/v2</code>. Si usás <code>LimitedSwap</code>, un Pod con request igual al límite a nivel de Pod se queda sin swap.</p>",
+            "en": "<p>69 enhancements: 12 to Stable, 28 to Beta and 29 new in Alpha. Stable now covers <strong>Pod-level resources</strong> with in-place resize (one CPU/memory budget shared by every container), DRA partitionable devices, WebSocket streaming in <code>kubectl</code>, and streaming list for informers, which cuts kube-apiserver memory in large clusters. Alpha adds <code>pods/dynamic</code> to add and remove containers in a running Pod, aimed at AI agents. What can break: the <code>KUBECTL_REMOTE_COMMAND_WEBSOCKETS</code> and <code>KUBECTL_PORT_FORWARD_WEBSOCKETS</code> variables are gone, so is the <code>name</code> alias in kuberc allowlists, the <code>metrics.k8s.io/v1alpha1</code> and <code>apidiscovery.k8s.io/v2beta1</code> APIs are removed, and kubectl no longer downloads <code>/openapi/v2</code>. On <code>LimitedSwap</code> nodes, a Pod whose Pod-level memory request equals its limit gets no swap at all.</p>",
+            "fr": "<p>69 enhancements : 12 en Stable, 28 en Beta et 29 en Alpha. Passent en Stable les <strong>ressources au niveau du Pod</strong> avec redimensionnement à chaud (un budget CPU/mémoire partagé par tous les containers), les périphériques partitionnables DRA, le streaming WebSocket de <code>kubectl</code> et le <em>streaming list</em> des informers, qui réduit la mémoire du kube-apiserver sur les gros clusters. En Alpha arrive <code>pods/dynamic</code> pour ajouter et retirer des containers d'un Pod en cours d'exécution, pensé pour les agents IA. Ce qui peut casser : les variables <code>KUBECTL_REMOTE_COMMAND_WEBSOCKETS</code> et <code>KUBECTL_PORT_FORWARD_WEBSOCKETS</code> disparaissent, tout comme l'alias <code>name</code> des allowlists kuberc, les API <code>metrics.k8s.io/v1alpha1</code> et <code>apidiscovery.k8s.io/v2beta1</code>, et kubectl ne télécharge plus <code>/openapi/v2</code>. Sur les nœuds en <code>LimitedSwap</code>, un Pod dont la requête mémoire au niveau du Pod égale sa limite n'a plus de swap.</p>"
+          },
+          "source": {
+            "url": "https://kubernetes.io/blog/2026/12/16/kubernetes-v1-38-release/",
+            "label": "kubernetes.io"
+          }
+        },
+        {
+          "id": "cloudflare-oidc-bindings",
+          "tag": "beta",
+          "date": "16 Dec 2026",
+          "title": {
+            "es": "Cloudflare Workers: bindings federated_credentials y oidc_tokens en beta abierta",
+            "en": "Cloudflare Workers: federated_credentials and oidc_tokens bindings in open beta",
+            "fr": "Cloudflare Workers : bindings federated_credentials et oidc_tokens en bêta ouverte"
+          },
+          "body_html": {
+            "es": "<p>La idea es simple y es un golazo: no podés filtrar un token que tu código nunca ve. Con <code>federated_credentials</code> el Worker recibe un <code>fetch()</code> con scope y el runtime hace el intercambio OIDC e inyecta la credencial de corta vida en la request saliente; arranca con AWS, Google Cloud, Anthropic y OpenAI. Para APIs internas o providers propios, <code>oidc_tokens</code> devuelve el JWT firmado vía <code>getToken()</code>. Es el patrón de egress proxy que inyecta credenciales, pero sin sidecar, sin CA que mantener y sin claves estáticas en el entorno.</p>",
+            "en": "<p>The pitch is simple: you can't leak a token your code never sees. With <code>federated_credentials</code>, the Worker gets a scoped <code>fetch()</code> while the runtime performs the OIDC exchange and injects the short-lived credential into the outbound request; AWS, Google Cloud, Anthropic and OpenAI are supported first. For internal APIs or custom providers, <code>oidc_tokens</code> returns the signed JWT through <code>getToken()</code>. It is the credential-injecting egress proxy pattern without a sidecar, without a CA to run and without static keys in the environment.</p>",
+            "fr": "<p>L'idée est simple : impossible de fuiter un token que votre code ne voit jamais. Avec <code>federated_credentials</code>, le Worker reçoit un <code>fetch()</code> restreint pendant que le runtime fait l'échange OIDC et injecte l'identifiant à courte durée de vie dans la requête sortante ; AWS, Google Cloud, Anthropic et OpenAI sont pris en charge d'abord. Pour les API internes ou des fournisseurs maison, <code>oidc_tokens</code> renvoie le JWT signé via <code>getToken()</code>. C'est le pattern du proxy d'egress qui injecte les identifiants, sans sidecar, sans CA à gérer et sans clés statiques dans l'environnement.</p>"
+          },
+          "source": {
+            "url": "https://blog.cloudflare.com/oidc-workers-bindings/",
+            "label": "blog.cloudflare.com"
+          }
+        },
+        {
+          "id": "nestjs-12-7-2",
+          "tag": "patch",
+          "date": "16 Dec 2026",
+          "title": {
+            "es": "NestJS 12.7.1 y 12.7.2: arreglan las regresiones de 12.7.0",
+            "en": "NestJS 12.7.1 and 12.7.2: fixes for the 12.7.0 regressions",
+            "fr": "NestJS 12.7.1 et 12.7.2 : correctifs des régressions de 12.7.0"
+          },
+          "body_html": {
+            "es": "<p>Si saltaste a 12.7.0 ayer, actualizá. La <strong>12.7.1</strong> deja de cortar respuestas completas detrás de middlewares que reemplazan <code>res.end()</code> (<code>express-session</code>, <code>compression</code>): un guard que redirigía al login con <code>false</code> mandaba un 302 incompleto; ahora la respuesta tiene hasta 5 segundos para terminar. En Fastify, un <code>setHeaders</code> de <code>useStaticAssets()</code> que tira error ya no tumba el proceso. La <strong>12.7.2</strong> devuelve los datos del mensaje a los exception filters de gateways WebSocket detrás de interceptors (<code>getData()</code> venía <code>undefined</code>) y sube Fastify a 5.12.10.</p>",
+            "en": "<p>If you jumped to 12.7.0 yesterday, upgrade. <strong>12.7.1</strong> stops cutting off complete responses behind middleware that replaces <code>res.end()</code> (<code>express-session</code>, <code>compression</code>): a guard that redirected to login by returning <code>false</code> sent an incomplete 302; responses now get up to 5 seconds to end. On Fastify, a throwing <code>setHeaders</code> in <code>useStaticAssets()</code> no longer kills the process. <strong>12.7.2</strong> restores message data for WebSocket gateway exception filters behind interceptors (<code>getData()</code> was <code>undefined</code>) and bumps Fastify to 5.12.10.</p>",
+            "fr": "<p>Si vous êtes passé à 12.7.0 hier, mettez à jour. <strong>12.7.1</strong> ne coupe plus les réponses complètes derrière un middleware qui remplace <code>res.end()</code> (<code>express-session</code>, <code>compression</code>) : un guard qui redirigeait vers le login en renvoyant <code>false</code> envoyait un 302 incomplet ; la réponse a désormais jusqu'à 5 secondes pour se terminer. Sous Fastify, un <code>setHeaders</code> de <code>useStaticAssets()</code> qui lève une erreur ne fait plus tomber le processus. <strong>12.7.2</strong> rend les données du message aux exception filters des gateways WebSocket derrière des interceptors (<code>getData()</code> valait <code>undefined</code>) et passe Fastify en 5.12.10.</p>"
+          },
+          "source": {
+            "url": "https://github.com/nestjs/nest/releases/tag/v12.7.2",
+            "label": "github.com/nestjs/nest"
+          }
+        }
+      ]
+    },
+    {
+      "id": "frameworks",
+      "name": "Frameworks & Libraries",
+      "theme": "frameworks",
+      "icon_emoji": "🧩",
+      "anchor": "nestjs-11-2-14",
+      "updates": [
+        {
+          "id": "nestjs-11-2-14",
+          "tag": "patch",
+          "date": "16 Dec 2026",
+          "title": {
+            "es": "NestJS 11.2.14: fixes de versionado, CORS async y static assets para la rama 11",
+            "en": "NestJS 11.2.14: versioning, async CORS and static asset fixes for the 11 line",
+            "fr": "NestJS 11.2.14 : correctifs de versioning, CORS async et assets statiques pour la branche 11"
+          },
+          "body_html": {
+            "es": "<p>Para los que siguen en 11: con versionado por URI y <code>defaultVersion</code>, un middleware con <code>forRoutes('{:tenant}/profile')</code> ahora también corre en <code>/v1/acme/profile</code>. En Express, un <code>origin</code> de CORS async que rechaza devuelve 500 en vez de colgar la request, y un <code>setHeaders</code> que tira error termina solo esa respuesta.</p>",
+            "en": "<p>For teams still on 11: with URI versioning and a <code>defaultVersion</code>, middleware bound with <code>forRoutes('{:tenant}/profile')</code> now also runs for <code>/v1/acme/profile</code>. On Express, an async CORS <code>origin</code> that rejects now fails the request with a 500, and a throwing <code>setHeaders</code> ends only that response.</p>",
+            "fr": "<p>Pour ceux qui restent en 11 : avec le versioning par URI et un <code>defaultVersion</code>, un middleware lié par <code>forRoutes('{:tenant}/profile')</code> s'exécute aussi pour <code>/v1/acme/profile</code>. Sous Express, un <code>origin</code> CORS async qui rejette renvoie désormais un 500, et un <code>setHeaders</code> qui lève une erreur ne termine que cette réponse.</p>"
+          },
+          "source": {
+            "url": "https://github.com/nestjs/nest/releases/tag/v11.2.14",
+            "label": "github.com/nestjs/nest"
+          }
+        },
+        {
+          "id": "mikro-orm-7-2-15",
+          "tag": "minor",
+          "date": "16 Dec 2026",
+          "title": {
+            "es": "MikroORM 7.2.15: valida claves de upsert en Mongo y respeta encrypt en MSSQL",
+            "en": "MikroORM 7.2.15: validates Mongo upsert keys and honors MSSQL encrypt",
+            "fr": "MikroORM 7.2.15 : valide les clés d'upsert Mongo et respecte encrypt sous MSSQL"
+          },
+          "body_html": {
+            "es": "<p>Patch chico pero con un fix que importa: el driver de Mongo ahora valida las claves de primer nivel de los datos de upsert, y el de MSSQL respeta <code>encrypt</code> y <code>trustServerCertificate</code>. También se clonan por referencia los objetos con slots internos. Salió en paralelo <code>6.6.21</code> para la rama 6.</p>",
+            "en": "<p>Small patch with one fix that matters: the Mongo driver now validates top-level keys in upsert data, and the MSSQL driver honors <code>encrypt</code> and <code>trustServerCertificate</code>. Objects with internal slots are also kept by reference when cloning. <code>6.6.21</code> shipped alongside for the 6 line.</p>",
+            "fr": "<p>Petit patch avec un correctif important : le driver Mongo valide désormais les clés de premier niveau des données d'upsert, et celui de MSSQL respecte <code>encrypt</code> et <code>trustServerCertificate</code>. Les objets à slots internes sont aussi gardés par référence lors du clonage. <code>6.6.21</code> est sortie en parallèle pour la branche 6.</p>"
+          },
+          "source": {
+            "url": "https://github.com/mikro-orm/mikro-orm/releases/tag/v7.2.15",
+            "label": "github.com/mikro-orm"
+          }
+        }
+      ]
+    },
+    {
+      "id": "databases",
+      "name": "Databases & Data",
+      "theme": "databases",
+      "icon_emoji": "🗄️",
+      "anchor": "elasticache-valkey-9-2",
+      "updates": [
+        {
+          "id": "elasticache-valkey-9-2",
+          "tag": "release",
+          "date": "16 Dec 2026",
+          "title": {
+            "es": "Amazon ElastiCache soporta Valkey 9.2: Path Hash, HOTKEYS y búsqueda híbrida",
+            "en": "Amazon ElastiCache supports Valkey 9.2: Path Hash, HOTKEYS and hybrid search",
+            "fr": "Amazon ElastiCache prend en charge Valkey 9.2 : Path Hash, HOTKEYS et recherche hybride"
+          },
+          "body_html": {
+            "es": "<p>Valkey 9.2 mete en el engine lógica que hoy armás en el cliente. <strong>Path Hash</strong> es un tipo de dato nuevo para lookups exactos por path, longest-prefix match y recorrido por prefijo. El comando <code>HOTKEYS</code> detecta las claves más calientes de cada nodo sin escanear el keyspace ni usar política LFU. Y Valkey Search 1.3 trae <code>FT.HYBRID</code>, que fusiona ranking de texto y vectorial para RAG y memoria de agentes.</p>",
+            "en": "<p>Valkey 9.2 moves into the engine logic you build in client code today. <strong>Path Hash</strong> is a new data type for exact path lookups, longest-prefix matching and prefix traversal. The <code>HOTKEYS</code> command finds the most accessed keys on each node without keyspace scans or an LFU eviction policy. Valkey Search 1.3 adds <code>FT.HYBRID</code>, which fuses text and vector ranking for RAG and agent memory.</p>",
+            "fr": "<p>Valkey 9.2 intègre au moteur une logique que l'on code aujourd'hui côté client. <strong>Path Hash</strong> est un nouveau type de données pour les lookups exacts par chemin, le longest-prefix match et le parcours par préfixe. La commande <code>HOTKEYS</code> trouve les clés les plus sollicitées de chaque nœud sans scanner le keyspace ni utiliser de politique LFU. Valkey Search 1.3 ajoute <code>FT.HYBRID</code>, qui fusionne classement textuel et vectoriel pour le RAG et la mémoire d'agents.</p>"
+          },
+          "source": {
+            "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-elasticache-valkey-9-2/",
+            "label": "aws.amazon.com"
+          }
+        },
+        {
+          "id": "aurora-dsql-savepoints",
+          "tag": "notable",
+          "date": "16 Dec 2026",
+          "title": {
+            "es": "Aurora DSQL suma SAVEPOINT, RELEASE SAVEPOINT y ROLLBACK TO SAVEPOINT",
+            "en": "Aurora DSQL adds SAVEPOINT, RELEASE SAVEPOINT and ROLLBACK TO SAVEPOINT",
+            "fr": "Aurora DSQL ajoute SAVEPOINT, RELEASE SAVEPOINT et ROLLBACK TO SAVEPOINT"
+          },
+          "body_html": {
+            "es": "<p>Ahora podés deshacer parte de una transacción, por ejemplo después de un unique key violation, sin reiniciarla entera. Importa más de lo que parece: varios ORMs usan savepoints para transacciones anidadas, así que esto cierra un hueco de compatibilidad con PostgreSQL. Sin costo extra y en todas las regiones de DSQL.</p>",
+            "en": "<p>You can now undo part of a transaction, for example after a unique key violation, without restarting it. This matters more than it looks: several ORMs use savepoints for nested transactions, so it closes a PostgreSQL compatibility gap. No extra cost, in every DSQL Region.</p>",
+            "fr": "<p>On peut désormais annuler une partie d'une transaction, par exemple après une violation de clé unique, sans la relancer entièrement. Plus important qu'il n'y paraît : plusieurs ORMs utilisent les savepoints pour les transactions imbriquées, ce qui comble un manque de compatibilité avec PostgreSQL. Sans surcoût, dans toutes les régions DSQL.</p>"
+          },
+          "source": {
+            "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aurora-dsql-savepoints/",
+            "label": "aws.amazon.com"
+          }
+        },
+        {
+          "id": "rds-encryption-restore",
+          "tag": "notable",
+          "date": "16 Dec 2026",
+          "title": {
+            "es": "Amazon RDS permite cifrar o cambiar la clave KMS al restaurar, sin copiar el snapshot",
+            "en": "Amazon RDS can encrypt or switch KMS keys on restore, without copying the snapshot",
+            "fr": "Amazon RDS chiffre ou change de clé KMS à la restauration, sans copier le snapshot"
+          },
+          "body_html": {
+            "es": "<p>Pasás <code>KmsKeyId</code> a <code>RestoreDBInstanceFromDBSnapshot</code>, <code>RestoreDBInstanceToPointInTime</code> o <code>CreateDBInstanceReadReplica</code> y listo: se acabó el baile de snapshot, copia con otra clave y restore. Para downtime mínimo, <code>TargetKmsKeyId</code> en un blue/green arma el entorno green con la clave nueva. Además se puede restaurar directo un snapshot cifrado compartido desde otra cuenta.</p>",
+            "en": "<p>Pass <code>KmsKeyId</code> to <code>RestoreDBInstanceFromDBSnapshot</code>, <code>RestoreDBInstanceToPointInTime</code> or <code>CreateDBInstanceReadReplica</code> and you are done: no more snapshot, copy with a new key, then restore. For minimal downtime, <code>TargetKmsKeyId</code> on a blue/green deployment builds the green environment with the new key. You can also restore an encrypted snapshot shared from another account directly.</p>",
+            "fr": "<p>Il suffit de passer <code>KmsKeyId</code> à <code>RestoreDBInstanceFromDBSnapshot</code>, <code>RestoreDBInstanceToPointInTime</code> ou <code>CreateDBInstanceReadReplica</code> : fini le snapshot, la copie avec une nouvelle clé puis la restauration. Pour un downtime minimal, <code>TargetKmsKeyId</code> sur un déploiement blue/green construit l'environnement green avec la nouvelle clé. On peut aussi restaurer directement un snapshot chiffré partagé depuis un autre compte.</p>"
+          },
+          "source": {
+            "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-rds-simplifies-encryption-changes-cross-account-snapshot-restores/",
+            "label": "aws.amazon.com"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cloud",
+      "name": "Cloud & DevOps",
+      "theme": "cloud",
+      "icon_emoji": "☁️",
+      "anchor": "iam-coda",
+      "updates": [
+        {
+          "id": "iam-coda",
+          "tag": "release",
+          "date": "16 Dec 2026",
+          "title": {
+            "es": "AWS IAM lanza Cross Organization Delegation and Access (CODA)",
+            "en": "AWS IAM launches Cross Organization Delegation and Access (CODA)",
+            "fr": "AWS IAM lance Cross Organization Delegation and Access (CODA)"
+          },
+          "body_html": {
+            "es": "<p>Para partners, MSPs y equipos de IT central que administran cuentas ajenas: el proveedor pide acceso una vez (a una cuenta, una OU o toda la organización), el cliente revisa permisos y fecha de fin en una sola página, y CODA despliega los roles IAM. Cada ingeniero o agente recibe credenciales de corta vida atadas a su identidad, y el CloudTrail del cliente registra quién entró y cuándo. Chau a los roles armados a mano en cada cuenta.</p>",
+            "en": "<p>For partners, MSPs and central IT teams managing other people's accounts: the provider requests access once (to an account, an OU or a whole organization), the customer reviews permissions and the end date on one page, and CODA deploys the IAM roles. Each engineer or agent gets short-lived credentials tied to its own identity, and the customer's CloudTrail records who accessed what and when. No more hand-built roles in every account.</p>",
+            "fr": "<p>Pour les partenaires, MSPs et équipes IT centrales qui gèrent les comptes d'autrui : le fournisseur demande l'accès une fois (un compte, une OU ou toute l'organisation), le client vérifie permissions et date de fin sur une seule page, et CODA déploie les rôles IAM. Chaque ingénieur ou agent reçoit des identifiants à courte durée liés à sa propre identité, et le CloudTrail du client enregistre qui a accédé à quoi et quand. Fini les rôles créés à la main dans chaque compte.</p>"
+          },
+          "source": {
+            "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-iam-crossorgdelegationaccess/",
+            "label": "aws.amazon.com"
+          }
+        },
+        {
+          "id": "iam-identity-center-multi-idp",
+          "tag": "notable",
+          "date": "16 Dec 2026",
+          "title": {
+            "es": "IAM Identity Center acepta hasta tres IdPs externos por instancia",
+            "en": "IAM Identity Center accepts up to three external IdPs per instance",
+            "fr": "IAM Identity Center accepte jusqu'à trois IdP externes par instance"
+          },
+          "body_html": {
+            "es": "<p>Hasta ahora era un IdP por instancia, así que una adquisición o una subsidiaria con Okta mientras vos usás Entra ID te obligaba a consolidar, meter un broker o duplicar instancias. Ahora conectás hasta tres IdPs SAML 2.0, cada uno con su propio provisioning, y también sirve para darle acceso a partners externos con su propio IdP.</p>",
+            "en": "<p>Until now it was one IdP per instance, so an acquisition or a subsidiary on Okta while you run Entra ID forced you to consolidate, add a broker or run duplicate instances. You can now connect up to three SAML 2.0 IdPs, each provisioning its own users and groups, which also covers giving external partners access through their own IdP.</p>",
+            "fr": "<p>Jusqu'ici c'était un IdP par instance : une acquisition ou une filiale sous Okta alors que vous utilisez Entra ID imposait de consolider, d'ajouter un broker ou de dupliquer les instances. On peut désormais connecter jusqu'à trois IdP SAML 2.0, chacun avec son propre provisioning, ce qui permet aussi d'ouvrir l'accès à des partenaires via leur propre IdP.</p>"
+          },
+          "source": {
+            "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/iam-identity-center-multiple-idps/",
+            "label": "aws.amazon.com"
+          }
+        },
+        {
+          "id": "gh-cli-expiring-tokens",
+          "tag": "security",
+          "date": "16 Dec 2026",
+          "title": {
+            "es": "GitHub CLI 2.108 pide tokens OAuth que expiran por defecto",
+            "en": "GitHub CLI 2.108 requests expiring OAuth tokens by default",
+            "fr": "GitHub CLI 2.108 demande par défaut des tokens OAuth qui expirent"
+          },
+          "body_html": {
+            "es": "<p>Los logins nuevos con <code>gh auth login</code> usan tokens de corta vida que el CLI refresca solo. Tus credenciales actuales no cambian: hacé <code>gh auth logout</code> y volvé a entrar. Ojo con los scripts que cachean el token: pedilo con <code>gh auth token</code> cada vez, porque el CLI no puede actualizar una copia guardada. Para Git por HTTPS usá <code>gh auth setup-git</code> y Git 2.46+. El que lo necesite puede seguir con <code>--no-expiring</code>.</p>",
+            "en": "<p>New <code>gh auth login</code> sign-ins use short-lived tokens that the CLI refreshes on its own. Existing credentials don't change: run <code>gh auth logout</code> and sign in again. Watch scripts that cache the token: fetch it with <code>gh auth token</code> each time, because the CLI can't update a saved copy. For Git over HTTPS, use <code>gh auth setup-git</code> and Git 2.46+. <code>--no-expiring</code> remains as an opt-out.</p>",
+            "fr": "<p>Les nouvelles connexions via <code>gh auth login</code> utilisent des tokens à courte durée que le CLI rafraîchit lui-même. Les identifiants existants ne changent pas : faites <code>gh auth logout</code> puis reconnectez-vous. Attention aux scripts qui mettent le token en cache : récupérez-le avec <code>gh auth token</code> à chaque fois, car le CLI ne peut pas mettre à jour une copie sauvegardée. Pour Git en HTTPS, utilisez <code>gh auth setup-git</code> et Git 2.46+. <code>--no-expiring</code> reste disponible pour s'en passer.</p>"
+          },
+          "source": {
+            "url": "https://blog.github.com/changelog/2026-12-16-github-cli-expiring-tokens-by-default-for-new-logins-ga/",
+            "label": "github.blog/changelog"
+          }
+        }
+      ]
+    },
+    {
+      "id": "architecture",
+      "name": "Architecture & Best Practices",
+      "theme": "architecture",
+      "icon_emoji": "🏗️",
+      "anchor": "cloudwatch-otlp-delivery",
+      "updates": [
+        {
+          "id": "cloudwatch-otlp-delivery",
+          "tag": "notable",
+          "date": "16 Dec 2026",
+          "title": {
+            "es": "CloudWatch Logs entrega logs y trazas en OTLP nativo, sin Collector en el medio",
+            "en": "CloudWatch Logs delivers logs and traces as native OTLP, no Collector in between",
+            "fr": "CloudWatch Logs livre logs et traces en OTLP natif, sans Collector intermédiaire"
+          },
+          "body_html": {
+            "es": "<p>Los subscription filters ahora pueden apuntar directo a un endpoint OTLP por HTTP. Los logs que no venían en formato OpenTelemetry se convierten a log records OTLP y se enriquecen con su log group y stream, así podés saltar de una traza a sus logs en cualquier backend OTel. Si estandarizaste en OpenTelemetry, te ahorrás el Collector o la Lambda de conversión que mantenías solo para esto.</p>",
+            "en": "<p>Subscription filters can now point straight at an OTLP endpoint over HTTP. Logs not ingested in OpenTelemetry format are converted to OTLP log records and enriched with their log group and stream, so you can jump from a trace to its logs in any OTel backend. If you standardized on OpenTelemetry, you can drop the Collector or conversion Lambda you ran only for this.</p>",
+            "fr": "<p>Les subscription filters peuvent désormais viser directement un endpoint OTLP en HTTP. Les logs non ingérés au format OpenTelemetry sont convertis en log records OTLP et enrichis de leur log group et stream, pour passer d'une trace à ses logs dans n'importe quel backend OTel. Si vous avez standardisé sur OpenTelemetry, vous pouvez supprimer le Collector ou la Lambda de conversion maintenus uniquement pour cela.</p>"
+          },
+          "source": {
+            "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/cloudwatch-logs-otlp-delivery/",
+            "label": "aws.amazon.com"
+          }
+        },
+        {
+          "id": "k8s-sorona-statement",
+          "tag": "security",
+          "date": "15 Dec 2026",
+          "title": {
+            "es": "Kubernetes y etcd desconocen a sorona.xyz como canal de reporte de vulnerabilidades",
+            "en": "Kubernetes and etcd disown sorona.xyz as a vulnerability reporting channel",
+            "fr": "Kubernetes et etcd désavouent sorona.xyz comme canal de signalement de vulnérabilités"
+          },
+          "body_html": {
+            "es": "<p>Un sitio se presentaba como bug bounty de Kubernetes y etcd sin consentimiento de los proyectos, y sus términos le permiten revender los reportes a terceros, incluidos actores maliciosos. Los únicos canales válidos son el Security Response Committee (mail o HackerOne) y el formulario de GitHub de etcd. Lección para tu propio proyecto: publicá un <code>SECURITY.md</code> claro, porque si no lo hacés vos, alguien más va a armar el canal.</p>",
+            "en": "<p>A site presented itself as a Kubernetes and etcd bug bounty without the projects' consent, and its terms let it resell reports to third parties, bad actors included. The only valid channels are the Security Response Committee (email or HackerOne) and etcd's GitHub reporting form. The lesson for your own project: publish a clear <code>SECURITY.md</code>, because if you don't define the channel, someone else will.</p>",
+            "fr": "<p>Un site se présentait comme bug bounty de Kubernetes et etcd sans le consentement des projets, et ses conditions lui permettent de revendre les rapports à des tiers, acteurs malveillants compris. Les seuls canaux valides sont le Security Response Committee (e-mail ou HackerOne) et le formulaire GitHub d'etcd. Leçon pour votre propre projet : publiez un <code>SECURITY.md</code> clair, sinon quelqu'un d'autre définira le canal à votre place.</p>"
+          },
+          "source": {
+            "url": "https://kubernetes.io/blog/2026/12/15/sorona-statement/",
+            "label": "kubernetes.io"
+          }
+        },
+        {
+          "id": "microsoft-365-outage-analysis",
+          "tag": "notable",
+          "date": "14 Dec 2026",
+          "title": {
+            "es": "El outage de Microsoft 365: defecto latente, menos capacidad y un failover automático en cascada",
+            "en": "The Microsoft 365 outage: a latent defect, reduced capacity and a cascading automated failover",
+            "fr": "La panne Microsoft 365 : défaut latent, capacité réduite et failover automatique en cascade"
+          },
+          "body_html": {
+            "es": "<p>InfoQ analiza el post-incident report de la caída del 12 al 14 de noviembre: un defecto de performance no detectado en Windows, capacidad reducida y el failover automático de tráfico se combinaron en una falla global sobre Exchange, Outlook y Teams. Lo jugoso para un senior: más de 11.000 mensajes en 11 chats de Teams para coordinar la respuesta. Buen caso para revisar si tu failover puede empujar carga a una región que ya está al límite.</p>",
+            "en": "<p>InfoQ breaks down the post-incident report for the November 12-14 outage: an undetected Windows performance defect, reduced server capacity and automated traffic failover combined into a global failure across Exchange, Outlook and Teams. The part worth a senior's time: more than 11,000 messages across 11 Teams chats to coordinate the response. A good prompt to check whether your own failover can push load onto a region that is already at its limit.</p>",
+            "fr": "<p>InfoQ décortique le rapport post-incident de la panne du 12 au 14 novembre : un défaut de performance Windows non détecté, une capacité serveur réduite et le failover automatique du trafic se sont combinés en une panne mondiale touchant Exchange, Outlook et Teams. Le point qui intéresse un senior : plus de 11 000 messages dans 11 conversations Teams pour coordonner la réponse. Une bonne occasion de vérifier si votre propre failover peut envoyer de la charge vers une région déjà à sa limite.</p>"
+          },
+          "source": {
+            "url": "https://www.infoq.com/news/2026/12/microsoft-outage-resilience/",
+            "label": "infoq.com"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fullstack",
+      "name": "Fullstack",
+      "theme": "fullstack",
+      "icon_emoji": "🔗",
+      "anchor": "pnpm-12-30",
+      "updates": [
+        {
+          "id": "pnpm-12-30",
+          "tag": "release",
+          "date": "16 Dec 2026",
+          "title": {
+            "es": "pnpm 12.30.0: dependencias como tools, parches de seguridad vía configDependencies",
+            "en": "pnpm 12.30.0: dependencies as tools, security patches via configDependencies",
+            "fr": "pnpm 12.30.0 : dépendances en tant qu'outils, correctifs de sécurité via configDependencies"
+          },
+          "body_html": {
+            "es": "<p>Con <code>pnpm add --save-tool</code> (o <code>dependenciesMeta.&lt;name&gt;.tool</code>) un paquete de <code>devDependencies</code> solo linkea sus comandos en <code>node_modules/.bin</code>: tu código no lo puede importar y no hoistea nada. Los runtimes como <code>node@runtime:24</code> y las tools <code>crate:</code>, <code>aqua:</code> y <code>gh-release:</code> se instalan igual. Para monorepos: <code>configDependencies</code> ahora distribuye <code>patchedDependencies</code> con un campo <code>fixes</code> de IDs GHSA que <code>pnpm audit</code> silencia, y <code>pnpm permissions approve --capability=build</code> funciona sin prompt en CI. Ojo: <code>pnpm install</code> ahora falla si no puede resolver una optional dependency de un proyecto.</p>",
+            "en": "<p>With <code>pnpm add --save-tool</code> (or <code>dependenciesMeta.&lt;name&gt;.tool</code>), a <code>devDependencies</code> package links only its commands into <code>node_modules/.bin</code>: your code cannot import it and nothing gets hoisted. Runtimes such as <code>node@runtime:24</code> and <code>crate:</code>, <code>aqua:</code> and <code>gh-release:</code> tools install the same way. For monorepos, <code>configDependencies</code> can now distribute <code>patchedDependencies</code> with a <code>fixes</code> list of GHSA IDs that <code>pnpm audit</code> suppresses, and <code>pnpm permissions approve --capability=build</code> works without a prompt in CI. Heads-up: <code>pnpm install</code> now fails when it cannot resolve a project's optional dependency.</p>",
+            "fr": "<p>Avec <code>pnpm add --save-tool</code> (ou <code>dependenciesMeta.&lt;name&gt;.tool</code>), un paquet de <code>devDependencies</code> ne lie que ses commandes dans <code>node_modules/.bin</code> : votre code ne peut pas l'importer et rien n'est hoisté. Les runtimes comme <code>node@runtime:24</code> et les outils <code>crate:</code>, <code>aqua:</code> et <code>gh-release:</code> s'installent de la même façon. Pour les monorepos, <code>configDependencies</code> distribue désormais des <code>patchedDependencies</code> avec une liste <code>fixes</code> d'IDs GHSA que <code>pnpm audit</code> ignore, et <code>pnpm permissions approve --capability=build</code> fonctionne sans prompt en CI. Attention : <code>pnpm install</code> échoue désormais s'il ne peut pas résoudre une dépendance optionnelle d'un projet.</p>"
+          },
+          "source": {
+            "url": "https://github.com/pnpm/pnpm/releases/tag/v12.30.0",
+            "label": "github.com/pnpm/pnpm"
+          }
+        },
+        {
+          "id": "turborepo-2-11-17",
+          "tag": "minor",
+          "date": "17 Dec 2026",
+          "title": {
+            "es": "Turborepo 2.11.17: filtros por rango de git y variables de Azure workload identity",
+            "en": "Turborepo 2.11.17: git-range filters and Azure workload identity variables",
+            "fr": "Turborepo 2.11.17 : filtres par plage git et variables Azure workload identity"
+          },
+          "body_html": {
+            "es": "<p>Los filtros de dependientes por rango de git ya no pierden las semillas de dependencias cambiadas, y las variables de Azure workload identity pasan por defecto, así el CI en Azure no se rompe en modo strict. Patch tranquilo, sin breaking changes.</p>",
+            "en": "<p>Git-range dependent filters no longer drop changed dependency seeds, and Azure workload identity variables now pass through by default, so Azure CI doesn't break in strict env mode. A quiet patch with nothing breaking.</p>",
+            "fr": "<p>Les filtres de dépendants par plage git ne perdent plus les graines de dépendances modifiées, et les variables Azure workload identity passent par défaut, pour que la CI sur Azure ne casse pas en mode strict. Patch tranquille, sans breaking change.</p>"
+          },
+          "source": {
+            "url": "https://github.com/vercel/turborepo/releases/tag/v2.11.17",
+            "label": "github.com/vercel/turborepo"
+          }
+        }
+      ]
+    }
+  ],
+  "notable_trends": [
+    {
+      "es": "Credenciales de corta vida por todos lados: Cloudflare saca las claves del código del Worker, AWS CODA reemplaza roles cross-account hechos a mano y GitHub CLI pasa a tokens que expiran por defecto.",
+      "en": "Short-lived credentials everywhere: Cloudflare keeps keys out of Worker code, AWS CODA replaces hand-built cross-account roles and GitHub CLI switches to expiring tokens by default.",
+      "fr": "Des identifiants à courte durée partout : Cloudflare sort les clés du code des Workers, AWS CODA remplace les rôles cross-account faits à la main et GitHub CLI passe par défaut aux tokens qui expirent."
+    },
+    {
+      "es": "Los dev servers siguen siendo superficie de ataque: después de Convex, ahora Vite publica un RCE para servidores expuestos con --host. Nunca dejes un dev server abierto a la red.",
+      "en": "Dev servers remain an attack surface: after Convex, Vite now discloses an RCE for servers exposed with --host. Never leave a dev server open to the network.",
+      "fr": "Les serveurs de dev restent une surface d'attaque : après Convex, Vite divulgue un RCE pour les serveurs exposés avec --host. Ne laissez jamais un serveur de dev ouvert au réseau."
+    },
+    {
+      "es": "Kubernetes y AWS empujan cargas de agentes de IA al centro del diseño: Dynamic Pods en K8s 1.38 y FT.HYBRID en Valkey Search para memoria de agentes.",
+      "en": "Kubernetes and AWS put AI agent workloads at the center of their designs: Dynamic Pods in K8s 1.38 and FT.HYBRID in Valkey Search for agent memory.",
+      "fr": "Kubernetes et AWS placent les charges d'agents IA au cœur de leur conception : Dynamic Pods dans K8s 1.38 et FT.HYBRID dans Valkey Search pour la mémoire d'agents."
+    }
+  ]
+}
